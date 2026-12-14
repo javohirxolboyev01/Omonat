@@ -1,0 +1,654 @@
+// TOPDIM database schema. PostgreSQL is the source of truth for all structured data.
+// Media bytes live in Telegram (see docs/storage.md); only identifiers and metadata are stored here.
+// Enums must stay in sync with packages/constants/src/enums.ts (enforced by enums-sync.spec.ts).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm]
+}
+
+// ------------------------------------------------------------------ Enums
+
+enum UserRole {
+  USER
+  MODERATOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum Language {
+  UZ_LATN
+  UZ_CYRL
+  RU
+  EN
+}
+
+enum ListingType {
+  LOST
+  FOUND
+}
+
+enum ListingStatus {
+  DRAFT
+  PENDING_PAYMENT
+  PENDING_MODERATION
+  CHANGES_REQUESTED
+  ACTIVE
+  MATCHED
+  RESOLVED
+  REJECTED
+  EXPIRED
+  ARCHIVED
+}
+
+enum RegionType {
+  REGION
+  CITY
+  DISTRICT
+}
+
+enum MediaType {
+  IMAGE
+}
+
+enum PaymentPurpose {
+  LOST_LISTING_PUBLICATION
+}
+
+enum PaymentProvider {
+  CARD_TRANSFER
+  SANDBOX
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  CANCELLED
+  EXPIRED
+  REFUNDED
+}
+
+enum NotificationType {
+  LISTING_PUBLISHED
+  LISTING_SUBMITTED
+  PAYMENT_CONFIRMED
+  MATCH_FOUND
+  LISTING_EXPIRING
+  LISTING_EXPIRED
+  LISTING_STATUS_CHANGED
+  MODERATION_APPROVED
+  MODERATION_REJECTED
+  MODERATION_CHANGES_REQUESTED
+  PAYMENT_REJECTED
+  CLAIM_RECEIVED
+  CLAIM_APPROVED
+  CLAIM_REJECTED
+  CONTACT_REQUEST
+  CONTACT_ACCEPTED
+  NEW_MESSAGE
+  ACCOUNT_SUSPENDED
+  SYSTEM
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum ReportReason {
+  FRAUD
+  SPAM
+  INAPPROPRIATE
+  PERSONAL_DATA
+  DUPLICATE
+  ABUSE
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+  DISMISSED
+}
+
+enum ConversationStatus {
+  PENDING
+  ACTIVE
+  DECLINED
+  CLOSED
+  BLOCKED
+}
+
+enum ClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+enum MatchStatus {
+  SUGGESTED
+  DISMISSED
+  CONFIRMED
+}
+
+enum PolicyApprovalStatus {
+  DRAFT
+  PENDING_SCHOLAR_REVIEW
+  APPROVED
+  CHANGES_REQUESTED
+  PRODUCT_APPROVED
+}
+
+// ------------------------------------------------------------------ Users & auth
+
+model User {
+  id                   String     @id @default(uuid()) @db.Uuid
+  telegramId           BigInt     @unique
+  firstName            String     @db.VarChar(128)
+  lastName             String?    @db.VarChar(128)
+  username             String?    @db.VarChar(64)
+  /// Only stored after the user shares it via Telegram's contact request (verified by the bot).
+  phoneNumber          String?    @db.VarChar(32)
+  avatarMediaId        String?    @db.Uuid
+  language             Language   @default(UZ_LATN)
+  role                 UserRole   @default(USER)
+  status               UserStatus @default(ACTIVE)
+  isVerified           Boolean    @default(false)
+  notificationsEnabled Boolean    @default(true)
+  /// Set when the user blocks the bot (Telegram 403); cleared on the next /start.
+  botBlockedAt         DateTime?
+  suspendedReason      String?    @db.VarChar(500)
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+  lastActiveAt         DateTime?
+
+  listings            Listing[]
+  media               Media[]                @relation("MediaUploader")
+  payments            Payment[]
+  paymentsReviewed    Payment[]              @relation("PaymentReviewer")
+  favorites           Favorite[]
+  notifications       Notification[]
+  refreshTokens       RefreshToken[]
+  reportsFiled        Report[]               @relation("ReportReporter")
+  reportsAgainst      Report[]               @relation("ReportedUser")
+  reportsModerated    Report[]               @relation("ReportModerator")
+  conversationsOwned  Conversation[]         @relation("ConversationOwner")
+  conversationsJoined Conversation[]         @relation("ConversationParticipant")
+  messages            ConversationMessage[]
+  claims              OwnershipClaim[]
+  auditLogs           AuditLog[]
+  blocking            UserBlock[]            @relation("Blocker")
+  blockedBy           UserBlock[]            @relation("Blocked")
+  statusChanges       ListingStatusHistory[]
+
+  @@index([role])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model RefreshToken {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @db.Uuid
+  /// SHA-256 of the opaque token; the token itself is never stored.
+  tokenHash    String    @unique @db.VarChar(64)
+  /// All tokens descending from one login share a family; reuse of a rotated token revokes the family.
+  familyId     String    @db.Uuid
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?   @db.Uuid
+  userAgent    String?   @db.VarChar(300)
+  ipAddress    String?   @db.VarChar(64)
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+model UserBlock {
+  id        String   @id @default(uuid()) @db.Uuid
+  blockerId String   @db.Uuid
+  blockedId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+// ------------------------------------------------------------------ Reference data
+
+model Category {
+  id                 String   @id @default(uuid()) @db.Uuid
+  /// LocalizedText: { "uz-Latn": "...", "uz-Cyrl": "...", "ru": "...", "en": "..." }
+  name               Json
+  slug               String   @unique @db.VarChar(80)
+  parentId           String?  @db.Uuid
+  icon               String?  @db.VarChar(40)
+  isActive           Boolean  @default(true)
+  isSensitive        Boolean  @default(false)
+  sortOrder          Int      @default(0)
+  /// VerificationField[]: questions a claimant must answer to prove ownership.
+  verificationFields Json     @default("[]")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Category[] @relation("CategoryTree")
+  listings Listing[]
+
+  @@index([parentId])
+  @@index([isActive, sortOrder])
+}
+
+model Region {
+  id        String     @id @default(uuid()) @db.Uuid
+  name      Json
+  slug      String     @unique @db.VarChar(80)
+  parentId  String?    @db.Uuid
+  type      RegionType
+  isActive  Boolean    @default(true)
+  sortOrder Int        @default(0)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  parent           Region?   @relation("RegionTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children         Region[]  @relation("RegionTree")
+  listingsRegion   Listing[] @relation("ListingRegion")
+  listingsDistrict Listing[] @relation("ListingDistrict")
+
+  @@index([parentId])
+  @@index([type, isActive])
+}
+
+// ------------------------------------------------------------------ Listings
+
+model Listing {
+  id                 String        @id @default(uuid()) @db.Uuid
+  userId             String        @db.Uuid
+  listingType        ListingType
+  title              String        @db.VarChar(120)
+  description        String        @db.VarChar(3000)
+  categoryId         String        @db.Uuid
+  regionId           String        @db.Uuid
+  districtId         String?       @db.Uuid
+  addressDescription String?       @db.VarChar(300)
+  latitude           Decimal?      @db.Decimal(9, 6)
+  longitude          Decimal?      @db.Decimal(9, 6)
+  eventDate          DateTime      @db.Date
+  status             ListingStatus @default(DRAFT)
+  /// Never shown publicly. Used by the author to check ownership claims.
+  privateDetails     String?       @db.VarChar(1000)
+  rewardEnabled      Boolean       @default(false)
+  /// Whole UZS. The reward is settled directly between people; TOPDIM never handles it.
+  rewardAmount       Int?
+  rewardCurrency     String        @default("UZS") @db.VarChar(3)
+  isModerated        Boolean       @default(false)
+  moderationNote     String?       @db.VarChar(500)
+  moderatedById      String?       @db.Uuid
+  moderatedAt        DateTime?
+  /// Normalized (lower-case, Latin-transliterated) title + description + category names, for trigram/FTS search.
+  searchText         String        @default("")
+  /// The confirmed publication payment (lost listings only). Unique: one payment publishes one listing.
+  paidPaymentId      String?       @unique @db.Uuid
+  publishedAt        DateTime?
+  expiresAt          DateTime?
+  expiryWarnedAt     DateTime?
+  resolvedAt         DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  user          User                   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  category      Category               @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  region        Region                 @relation("ListingRegion", fields: [regionId], references: [id], onDelete: Restrict)
+  district      Region?                @relation("ListingDistrict", fields: [districtId], references: [id], onDelete: Restrict)
+  media         Media[]
+  payments      Payment[]              @relation("ListingPayments")
+  paidPayment   Payment?               @relation("ListingPaidPayment", fields: [paidPaymentId], references: [id], onDelete: Restrict)
+  favorites     Favorite[]
+  reports       Report[]
+  conversations Conversation[]
+  claims        OwnershipClaim[]
+  statusHistory ListingStatusHistory[]
+  lostMatches   ListingMatch[]         @relation("MatchLost")
+  foundMatches  ListingMatch[]         @relation("MatchFound")
+
+  @@index([status, listingType, publishedAt(sort: Desc)])
+  @@index([status, categoryId])
+  @@index([status, regionId, districtId])
+  @@index([status, eventDate])
+  @@index([status, expiresAt])
+  @@index([userId, status])
+  @@index([searchText(ops: raw("gin_trgm_ops"))], type: Gin, map: "Listing_searchText_trgm_idx")
+}
+
+model ListingStatusHistory {
+  id         String         @id @default(uuid()) @db.Uuid
+  listingId  String         @db.Uuid
+  fromStatus ListingStatus?
+  toStatus   ListingStatus
+  actorId    String?        @db.Uuid
+  reason     String?        @db.VarChar(500)
+  createdAt  DateTime       @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([listingId, createdAt])
+}
+
+model Media {
+  id                   String    @id @default(uuid()) @db.Uuid
+  /// Null until the upload is attached to a listing. Orphans are cleaned up by a job.
+  listingId            String?   @db.Uuid
+  uploaderId           String    @db.Uuid
+  /// Largest photo size Telegram produced. Reusable with this bot only.
+  telegramFileId       String    @db.VarChar(255)
+  /// Stable across bots; NOT downloadable. Used for de-duplication only.
+  telegramFileUniqueId String    @db.VarChar(64)
+  /// Small preview (~320px) Telegram generated from the same upload.
+  telegramThumbFileId  String?   @db.VarChar(255)
+  telegramChatId       BigInt
+  telegramMessageId    Int
+  mimeType             String    @db.VarChar(64)
+  fileSize             Int
+  width                Int?
+  height               Int?
+  originalName         String?   @db.VarChar(255)
+  mediaType            MediaType @default(IMAGE)
+  sortOrder            Int       @default(0)
+  createdAt            DateTime  @default(now())
+
+  listing    Listing?  @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  uploader   User      @relation("MediaUploader", fields: [uploaderId], references: [id], onDelete: Cascade)
+  receiptFor Payment[] @relation("PaymentReceipt")
+
+  @@index([listingId, sortOrder])
+  @@index([uploaderId, createdAt])
+  @@index([telegramFileUniqueId])
+}
+
+model ListingMatch {
+  id             String      @id @default(uuid()) @db.Uuid
+  lostListingId  String      @db.Uuid
+  foundListingId String      @db.Uuid
+  /// 0..1 weighted score.
+  score          Float
+  /// MatchScoreBreakdown — every component and the weights used, so the score is explainable.
+  breakdown      Json
+  status         MatchStatus @default(SUGGESTED)
+  /// Set once both parties have been notified; prevents duplicate notifications.
+  notifiedAt     DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  lostListing  Listing @relation("MatchLost", fields: [lostListingId], references: [id], onDelete: Cascade)
+  foundListing Listing @relation("MatchFound", fields: [foundListingId], references: [id], onDelete: Cascade)
+
+  @@unique([lostListingId, foundListingId])
+  @@index([foundListingId])
+  @@index([score])
+}
+
+model OwnershipClaim {
+  id             String      @id @default(uuid()) @db.Uuid
+  listingId      String      @db.Uuid
+  claimantId     String      @db.Uuid
+  message        String      @db.VarChar(1000)
+  /// Answers to the category's verification fields.
+  answers        Json        @default("{}")
+  status         ClaimStatus @default(PENDING)
+  decisionNote   String?     @db.VarChar(500)
+  conversationId String?     @unique @db.Uuid
+  decidedAt      DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  listing      Listing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  claimant     User          @relation(fields: [claimantId], references: [id], onDelete: Cascade)
+  conversation Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+
+  @@index([listingId, status])
+  @@index([claimantId])
+}
+
+// ------------------------------------------------------------------ Payments
+
+model Payment {
+  id                    String          @id @default(uuid()) @db.Uuid
+  userId                String          @db.Uuid
+  listingId             String?         @db.Uuid
+  /// Whole UZS. For LOST_LISTING_PUBLICATION this is always BUSINESS_RULES.LOST_LISTING_FEE_UZS.
+  amount                Int
+  currency              String          @default("UZS") @db.VarChar(3)
+  purpose               PaymentPurpose
+  provider              PaymentProvider
+  /// Provider's transaction id, when a provider issues one (unused for card transfers).
+  providerTransactionId String?         @db.VarChar(128)
+  /// Short human code shown to the payer and the admin, e.g. "TD-3F9A1C".
+  reference             String          @unique @db.VarChar(16)
+  status                PaymentStatus   @default(PENDING)
+  idempotencyKey        String          @unique @db.VarChar(64)
+  /// Card transfer proof submitted by the payer.
+  receiptMediaId        String?         @db.Uuid
+  payerCardLast4        String?         @db.VarChar(4)
+  proofNote             String?         @db.VarChar(300)
+  proofSubmittedAt      DateTime?
+  /// Admin who confirmed or rejected the payment.
+  reviewedById          String?         @db.Uuid
+  reviewedAt            DateTime?
+  /// Rejection reason shown to the payer.
+  failureReason         String?         @db.VarChar(500)
+  paidAt                DateTime?
+  cancelledAt           DateTime?
+  expiresAt             DateTime?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  user       User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  reviewedBy User?          @relation("PaymentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  receipt    Media?         @relation("PaymentReceipt", fields: [receiptMediaId], references: [id], onDelete: SetNull)
+  listing    Listing?       @relation("ListingPayments", fields: [listingId], references: [id], onDelete: SetNull)
+  publishes  Listing?       @relation("ListingPaidPayment")
+  events     PaymentEvent[]
+
+  @@unique([provider, providerTransactionId])
+  @@index([listingId, status])
+  @@index([userId, createdAt])
+  @@index([status, expiresAt])
+  @@index([status, proofSubmittedAt])
+}
+
+/// Append-only log of every provider callback and state change, for auditing and dispute resolution.
+model PaymentEvent {
+  id        String          @id @default(uuid()) @db.Uuid
+  paymentId String?         @db.Uuid
+  provider  PaymentProvider
+  type      String          @db.VarChar(64)
+  /// Sanitized callback payload (no credentials).
+  payload   Json
+  createdAt DateTime        @default(now())
+
+  payment Payment? @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@index([paymentId, createdAt])
+  @@index([provider, createdAt])
+}
+
+// ------------------------------------------------------------------ Engagement
+
+model Favorite {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  listingId String   @db.Uuid
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, listingId])
+  @@index([listingId])
+}
+
+model Notification {
+  id                String             @id @default(uuid()) @db.Uuid
+  userId            String             @db.Uuid
+  type              NotificationType
+  title             String             @db.VarChar(200)
+  message           String             @db.VarChar(2000)
+  payload           Json?
+  isRead            Boolean            @default(false)
+  /// Same event never notifies twice (e.g. "match:<matchId>:<userId>").
+  dedupeKey         String?            @unique @db.VarChar(200)
+  deliveryStatus    NotificationStatus @default(PENDING)
+  deliveryAttempts  Int                @default(0)
+  deliveryError     String?            @db.VarChar(500)
+  telegramMessageId Int?
+  sentAt            DateTime?
+  createdAt         DateTime           @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@index([deliveryStatus, createdAt])
+}
+
+model Report {
+  id             String       @id @default(uuid()) @db.Uuid
+  reporterId     String       @db.Uuid
+  listingId      String?      @db.Uuid
+  reportedUserId String?      @db.Uuid
+  conversationId String?      @db.Uuid
+  reason         ReportReason
+  description    String?      @db.VarChar(1000)
+  status         ReportStatus @default(OPEN)
+  moderatorId    String?      @db.Uuid
+  resolutionNote String?      @db.VarChar(500)
+  resolvedAt     DateTime?
+  createdAt      DateTime     @default(now())
+
+  reporter     User          @relation("ReportReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  listing      Listing?      @relation(fields: [listingId], references: [id], onDelete: SetNull)
+  reportedUser User?         @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: SetNull)
+  moderator    User?         @relation("ReportModerator", fields: [moderatorId], references: [id], onDelete: SetNull)
+  conversation Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([listingId])
+  @@index([reportedUserId])
+  @@index([reporterId, createdAt])
+}
+
+// ------------------------------------------------------------------ Communication
+
+model Conversation {
+  id                     String             @id @default(uuid()) @db.Uuid
+  listingId              String             @db.Uuid
+  /// Listing author.
+  ownerId                String             @db.Uuid
+  /// The person who initiated contact.
+  participantId          String             @db.Uuid
+  status                 ConversationStatus @default(PENDING)
+  ownerSharedPhone       Boolean            @default(false)
+  participantSharedPhone Boolean            @default(false)
+  ownerLastReadAt        DateTime?
+  participantLastReadAt  DateTime?
+  lastMessageAt          DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  listing     Listing               @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  owner       User                  @relation("ConversationOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  participant User                  @relation("ConversationParticipant", fields: [participantId], references: [id], onDelete: Cascade)
+  messages    ConversationMessage[]
+  claim       OwnershipClaim?
+  reports     Report[]
+
+  @@unique([listingId, participantId])
+  @@index([ownerId, updatedAt])
+  @@index([participantId, updatedAt])
+}
+
+model ConversationMessage {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @db.Uuid
+  /// Null for system messages (e.g. "Contact request accepted").
+  senderId       String?  @db.Uuid
+  body           String   @db.VarChar(2000)
+  createdAt      DateTime @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User?        @relation(fields: [senderId], references: [id], onDelete: SetNull)
+
+  @@index([conversationId, createdAt])
+}
+
+// ------------------------------------------------------------------ Governance
+
+model Policy {
+  id             String               @id @default(uuid()) @db.Uuid
+  key            String               @db.VarChar(64)
+  title          Json
+  content        Json
+  version        Int
+  isReligious    Boolean              @default(false)
+  approvalStatus PolicyApprovalStatus @default(DRAFT)
+  /// Free text: names of the reviewing Hanafi scholars, or the product owner. Never a claim the system makes on its own.
+  approvedBy     String?              @db.VarChar(300)
+  approvedAt     DateTime?
+  reviewNotes    String?              @db.VarChar(2000)
+  effectiveAt    DateTime?
+  createdById    String?              @db.Uuid
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  @@unique([key, version])
+  @@index([key, approvalStatus])
+}
+
+model SystemSetting {
+  key         String   @id @db.VarChar(64)
+  value       Json
+  updatedById String?  @db.Uuid
+  updatedAt   DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String   @db.VarChar(64)
+  entityType String   @db.VarChar(64)
+  entityId   String?  @db.VarChar(64)
+  /// Never contains tokens, secrets or unnecessary personal data.
+  metadata   Json?
+  ipAddress  String?  @db.VarChar(64)
+  createdAt  DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+  @@index([createdAt])
+}

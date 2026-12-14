@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Telegram theme params are copied into --tg-* variables at runtime (shared/lib/telegram).
+ * The values below are fallbacks for regular browsers.
+ */
+:root {
+  --tg-bg: #ffffff;
+  --tg-secondary-bg: #f1f3f5;
+  --tg-section-bg: #ffffff;
+  --tg-text: #111827;
+  --tg-hint: #6b7280;
+  --tg-link: #0b7a56;
+  --tg-button: #0e9f6e;
+  --tg-button-text: #ffffff;
+  --tg-accent: #0b7a56;
+  --tg-destructive: #dc2626;
+  --tg-separator: #e5e7eb;
+  --tg-subtitle: #6b7280;
+
+  --brand: #0e9f6e;
+  --brand-strong: #0b7a56;
+  --brand-soft: #d1fae5;
+  --lost: #b45309;
+  --lost-soft: #fef3c7;
+  --found: #047857;
+  --found-soft: #d1fae5;
+
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-left: env(safe-area-inset-left, 0px);
+  --app-safe-right: env(safe-area-inset-right, 0px);
+  --app-content-safe-top: 0px;
+  --app-content-safe-bottom: 0px;
+}
+
+[data-theme='dark'] {
+  --tg-bg: #17212b;
+  --tg-secondary-bg: #0e1621;
+  --tg-section-bg: #17212b;
+  --tg-text: #f5f5f5;
+  --tg-hint: #8b9ba8;
+  --tg-link: #5eead4;
+  --tg-button: #10b981;
+  --tg-button-text: #ffffff;
+  --tg-accent: #5eead4;
+  --tg-destructive: #f87171;
+  --tg-separator: #24303c;
+  --tg-subtitle: #8b9ba8;
+
+  --brand: #10b981;
+  --brand-strong: #34d399;
+  --brand-soft: rgba(16, 185, 129, 0.16);
+  --lost: #fbbf24;
+  --lost-soft: rgba(245, 158, 11, 0.16);
+  --found: #34d399;
+  --found-soft: rgba(16, 185, 129, 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--tg-bg);
+  --color-surface: var(--tg-section-bg);
+  --color-muted: var(--tg-secondary-bg);
+  --color-fg: var(--tg-text);
+  --color-hint: var(--tg-hint);
+  --color-link: var(--tg-link);
+  --color-accent: var(--tg-accent);
+  --color-danger: var(--tg-destructive);
+  --color-separator: var(--tg-separator);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-lost: var(--lost);
+  --color-lost-soft: var(--lost-soft);
+  --color-found: var(--found);
+  --color-found-soft: var(--found-soft);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--tg-secondary-bg);
+    color: var(--tg-text);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  body {
+    @apply font-sans antialiased;
+    min-height: var(--app-viewport-height, 100dvh);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: calc(var(--app-safe-top) + var(--app-content-safe-top));
+  }
+  .pb-safe {
+    padding-bottom: calc(var(--app-safe-bottom) + var(--app-content-safe-bottom));
+  }
+  .px-safe {
+    padding-left: var(--app-safe-left);
+    padding-right: var(--app-safe-right);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .animate-fade-in {
+    animation: fade-in 180ms ease-out;
+  }
+  .animate-slide-up {
+    animation: slide-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

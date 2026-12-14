@@ -1,0 +1,25 @@
+{
+  "name": "topdim",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TOPDIM — Uzbekistan's unified lost & found platform (Telegram Bot + Mini App)",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/**' build && pnpm -r --filter './apps/**' build",
+    "build:packages": "pnpm -r --filter './packages/**' build",
+    "dev:api": "pnpm --filter @topdim/api dev",
+    "dev:web": "pnpm --filter @topdim/web dev",
+    "dev:bot": "pnpm --filter @topdim/bot dev",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "db:migrate": "pnpm --filter @topdim/api prisma:migrate:deploy",
+    "db:seed": "pnpm --filter @topdim/api db:seed"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,21 @@
+export default {
+  title: 'Possible matches',
+  score: '{{percent}}% match',
+  breakdown: 'Why it matches',
+  components: { category: 'Category', text: 'Description', location: 'Place', date: 'Date' },
+  reasons: {
+    sameCategory: 'Same category',
+    sameParentCategory: 'Similar category',
+    similarText: 'Similar description ({{percent}}%)',
+    sameDistrict: 'Same district',
+    sameRegion: 'Same region',
+    nearby: 'About {{km}} km apart',
+    sameDay: 'Same day',
+    dateClose: '{{days}} days apart',
+    generic: 'Similar details',
+  },
+  disclaimer: 'This is only a suggestion. Always verify ownership before returning an item.',
+  dismiss: 'Not it',
+  none: 'No matches yet',
+  noneHint: 'We will notify you in Telegram when a similar listing appears.',
+};
