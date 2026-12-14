@@ -101,10 +101,18 @@ describe('/start and deep links', () => {
   it('still answers /start with buttons when the API is down, in the Telegram language', async () => {
     const h = makeHarness({ api: { syncUser: vi.fn(async () => Promise.reject(new Error('down'))) } });
     const update = commandUpdate('/start');
-    (update.message!.from as { language_code?: string }).language_code = 'ru';
+    (update.message!.from as { language_code?: string }).language_code = 'uz';
     await h.bot.handleUpdate(update);
     const [msg] = h.sent();
-    expect(buttons(msg).some((x) => x.text === dictionaries.ru['btn.open'])).toBe(true);
+    expect(buttons(msg).some((x) => x.text === dictionaries['uz-Latn']['btn.open'])).toBe(true);
+  });
+
+  it('answers in Uzbek even when Telegram reports Russian', async () => {
+    const h = makeHarness({ api: { syncUser: vi.fn(async () => Promise.reject(new Error('down'))) } });
+    const update = commandUpdate('/start');
+    (update.message!.from as { language_code?: string }).language_code = 'ru';
+    await h.bot.handleUpdate(update);
+    expect(buttons(h.sent()[0]).some((x) => x.text === dictionaries['uz-Latn']['btn.open'])).toBe(true);
   });
 
   it('replies in the language stored in the profile, not the Telegram one', async () => {

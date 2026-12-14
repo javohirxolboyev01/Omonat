@@ -20,7 +20,13 @@ export default defineConfig({
     },
     dedupe: ['zod', 'react', 'react-dom'],
   },
-  server: { port: 5173, host: true },
+  server: {
+    port: 5173,
+    host: true,
+    // dev tunnel (Telegram Mini App needs https) + same-origin API
+    allowedHosts: ['.trycloudflare.com'],
+    proxy: { '/api': { target: 'http://localhost:3000', changeOrigin: true } },
+  },
   build: {
     target: 'es2022',
     sourcemap: true,

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api, errorMessage } from '@/shared/api';
 import { cn } from '@/shared/lib/cn';
 import { CameraIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageWithFallback, Spinner, toast } from '@/shared/ui';
+import { compressImage } from './compress';
 import { validateImageFile } from './validate';
 
 interface PendingUpload {
@@ -53,7 +54,8 @@ export function PhotoUploader({
       const upload: PendingUpload = { key, previewUrl: URL.createObjectURL(file) };
       setPending((p) => [...p, upload]);
       try {
-        const media = await api.media.upload(file, file.name);
+        const small = await compressImage(file);
+        const media = await api.media.upload(small, small.name);
         sessionUploads.current.add(media.id);
         onChange([...latest.current, media]);
       } catch (e) {

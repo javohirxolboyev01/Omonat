@@ -1,9 +1,15 @@
 import type { Server } from 'node:http';
+import { setDefaultResultOrder } from 'node:dns';
+import { setDefaultAutoSelectFamily } from 'node:net';
 import { ALLOWED_UPDATES, configureBotProfile, createBot } from './bot';
 import { HttpInternalApi } from './api-client';
 import { loadConfig, loadDevEnv } from './config';
 import { createLogger } from './logger';
 import { createWebhookServer, WEBHOOK_PATH } from './webhook-server';
+
+// Telegram over IPv6 is slow/unstable on some networks (uploads took 10s+ vs ~1s over IPv4): prefer IPv4.
+setDefaultResultOrder('ipv4first');
+setDefaultAutoSelectFamily(false);
 
 async function main(): Promise<void> {
   loadDevEnv();

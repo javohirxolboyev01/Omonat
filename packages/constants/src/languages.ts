@@ -29,13 +29,14 @@ export function isLanguage(value: unknown): value is Language {
   return typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value);
 }
 
-/** Map a Telegram `language_code` (IETF, e.g. "ru", "uz", "en-US") to a supported language. */
+/**
+ * Map a Telegram `language_code` to a supported language. The product is Uzbek-first, so only Uzbek codes
+ * are honoured here; Russian/English are chosen explicitly in the app settings, never guessed from Telegram.
+ */
 export function languageFromTelegram(code: string | undefined | null, fallback: Language = DEFAULT_LANGUAGE): Language {
   if (!code) return fallback;
   const lower = code.toLowerCase();
   if (lower.startsWith('uz')) return lower.includes('cyrl') ? 'uz-Cyrl' : 'uz-Latn';
-  if (lower.startsWith('ru')) return 'ru';
-  if (lower.startsWith('en')) return 'en';
   return fallback;
 }
 

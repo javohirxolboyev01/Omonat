@@ -10,6 +10,7 @@
   "scripts": {
     "build": "pnpm -r --filter './packages/**' build && pnpm -r --filter './apps/**' build",
     "build:packages": "pnpm -r --filter './packages/**' build",
+    "dev": "bash infrastructure/scripts/dev-tunnel.sh",
     "dev:api": "pnpm --filter @topdim/api dev",
     "dev:web": "pnpm --filter @topdim/web dev",
     "dev:bot": "pnpm --filter @topdim/bot dev",

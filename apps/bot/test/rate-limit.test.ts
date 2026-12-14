@@ -32,7 +32,7 @@ describe('rate limit middleware', () => {
     for (let i = 0; i < 5; i++) await h.bot.handleUpdate(commandUpdate('/start'));
     expect(h.api.syncUser).toHaveBeenCalledTimes(2);
     const texts = h.sent().map((c) => c.payload.text);
-    expect(texts.filter((t) => t === dictionaries.en['error.rateLimited'])).toHaveLength(1);
+    expect(texts.filter((t) => t === dictionaries['uz-Latn']['error.rateLimited'])).toHaveLength(1);
     expect(texts).toHaveLength(3);
   });
 });

@@ -16,6 +16,7 @@
     "prisma:migrate:dev": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",
     "db:seed": "ts-node --transpile-only src/database/seed/seed.ts",
+    "db:backup": "ts-node --transpile-only src/scripts/backup-db.ts",
     "dev:init-data": "ts-node --transpile-only src/scripts/dev-init-data.ts"
   },
   "prisma": {
