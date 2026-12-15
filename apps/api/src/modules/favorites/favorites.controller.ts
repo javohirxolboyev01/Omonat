@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
-import type { Language } from '@topdim/constants';
-import { paginationSchema, type PaginationQuery } from '@topdim/validation';
+import type { Language } from '@omonat/constants';
+import { paginationSchema, type PaginationQuery } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { ZodQuery } from '../../common/decorators/zod.decorators';

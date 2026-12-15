@@ -1,4 +1,4 @@
-import { ErrorCode, MEDIA_DEFAULTS, type AllowedImageMime } from '@topdim/constants';
+import { ErrorCode, MEDIA_DEFAULTS, type AllowedImageMime } from '@omonat/constants';
 import { imageSize } from 'image-size';
 import { AppException } from '../../common/exceptions/app.exception';
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { NotificationStatus } from '@topdim/constants';
+import { NotificationStatus } from '@omonat/constants';
 import { DAY_MS } from '../../common/utils/dates';
 import { PrismaService } from '../../database/prisma/prisma.service';
 import { BackgroundTasks } from '../../infrastructure/background/background-tasks.service';

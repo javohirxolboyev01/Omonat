@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { NotificationItem } from '@topdim/shared-types';
+import type { NotificationItem } from '@omonat/shared-types';
 import { api, qk } from '@/shared/api';
 
 export function useUnreadNotifications() {

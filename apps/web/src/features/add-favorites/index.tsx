@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ListingDetails } from '@topdim/shared-types';
+import type { ListingDetails } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage, qk } from '@/shared/api';
 import { haptic } from '@/shared/lib/telegram';

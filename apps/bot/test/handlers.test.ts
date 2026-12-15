@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { BUSINESS_RULES } from '@topdim/constants';
+import { BUSINESS_RULES } from '@omonat/constants';
 import { dictionaries } from '../src/i18n';
 import { buttons, callbackUpdate, chatMemberUpdate, commandUpdate, contactUpdate, makeHarness, textUpdate } from './harness';
 
@@ -116,7 +116,7 @@ describe('error handling', () => {
     h.bot.api.config.use(async (prev, method, payload, signal) => {
       const body = payload as { text?: string; caption?: string };
       // Both the verse photo and its plain-text fallback fail.
-      if ((body.text ?? body.caption)?.includes('TOPDIM')) throw new Error('boom');
+      if ((body.text ?? body.caption)?.includes('Omonat')) throw new Error('boom');
       return prev(method, payload, signal);
     });
     await expect(h.bot.handleUpdate(commandUpdate('/start'))).resolves.toBeUndefined();

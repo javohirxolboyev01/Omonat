@@ -1,5 +1,5 @@
 import type { Context } from 'grammy';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import type { Logger } from 'pino';
 import type { InternalApi, SyncedUser } from './api-client';
 import type { BotConfig } from './config';
@@ -11,12 +11,12 @@ export interface BotDeps {
   logger: Logger;
 }
 
-export interface TopdimContextFlavor {
+export interface OmonatContextFlavor {
   /** Language used for replies (from the API profile, else Telegram's language_code). */
   lang: Language;
   t: Translate;
-  /** The synced TOPDIM account, or null if the API could not be reached. */
+  /** The synced Omonat account, or null if the API could not be reached. */
   account: SyncedUser | null;
 }
 
-export type BotContext = Context & TopdimContextFlavor;
+export type BotContext = Context & OmonatContextFlavor;

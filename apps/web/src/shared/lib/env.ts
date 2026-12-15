@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGE, isLanguage, type Language } from '@topdim/constants';
+import { DEFAULT_LANGUAGE, isLanguage, type Language } from '@omonat/constants';
 
 const env = import.meta.env;
 

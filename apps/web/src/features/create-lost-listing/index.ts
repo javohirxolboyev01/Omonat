@@ -1,4 +1,4 @@
-import { ListingType, publicationFeeUzs } from '@topdim/constants';
+import { ListingType, publicationFeeUzs } from '@omonat/constants';
 
 /** Lost listings require the 5,000 UZS publication fee, paid and confirmed server-side before publication. */
 export const LOST_LISTING_FLOW = {

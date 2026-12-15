@@ -1,4 +1,4 @@
-import { BUSINESS_RULES, LIMITS } from '@topdim/constants';
+import { BUSINESS_RULES, LIMITS } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { FormField, GiftIcon, MoneyInput, Notice, Switch } from '@/shared/ui';
 
@@ -12,7 +12,7 @@ export function RewardNote() {
   );
 }
 
-/** Optional reward offered by the owner of a LOST item. TOPDIM never processes reward money. */
+/** Optional reward offered by the owner of a LOST item. Omonat never processes reward money. */
 export function RewardFields({
   enabled,
   amount,

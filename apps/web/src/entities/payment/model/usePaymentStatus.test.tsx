@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { PaymentStatus } from '@topdim/constants';
-import type { PaymentCheckout } from '@topdim/shared-types';
+import { PaymentStatus } from '@omonat/constants';
+import type { PaymentCheckout } from '@omonat/shared-types';
 import { api } from '@/shared/api';
 import { isTerminalPayment, PAYMENT_POLL_INTERVAL_MS, usePaymentStatus } from './usePaymentStatus';
 

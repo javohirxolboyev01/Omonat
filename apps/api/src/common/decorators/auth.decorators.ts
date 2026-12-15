@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext, SetMetadata } from '@nestjs/common';
-import type { UserRole } from '@topdim/constants';
+import type { UserRole } from '@omonat/constants';
 import type { AuthenticatedUser } from '../types/request-context';
 
 export const IS_PUBLIC_KEY = 'isPublic';

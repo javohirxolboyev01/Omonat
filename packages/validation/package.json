@@ -1,5 +1,5 @@
 {
-  "name": "@topdim/validation",
+  "name": "@omonat/validation",
   "version": "0.1.0",
   "private": true,
   "main": "dist/index.js",
@@ -10,6 +10,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src"
   },
-  "dependencies": { "@topdim/constants": "workspace:*", "zod": "^4.1.0" },
-  "devDependencies": { "@topdim/eslint-config": "workspace:*", "eslint": "^9.39.0", "typescript": "~5.9.3" }
+  "dependencies": { "@omonat/constants": "workspace:*", "zod": "^4.1.0" },
+  "devDependencies": { "@omonat/eslint-config": "workspace:*", "eslint": "^9.39.0", "typescript": "~5.9.3" }
 }

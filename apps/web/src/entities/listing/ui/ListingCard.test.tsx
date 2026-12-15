@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { ListingStatus, ListingType } from '@topdim/constants';
-import type { ListingSummary } from '@topdim/shared-types';
+import { ListingStatus, ListingType } from '@omonat/constants';
+import type { ListingSummary } from '@omonat/shared-types';
 import { setupI18n } from '@/test/i18n';
 import { ListingCard } from './ListingCard';
 

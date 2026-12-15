@@ -1,4 +1,4 @@
-import type { Category } from '@topdim/shared-types';
+import type { Category } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { buildCategoryTree, useCategories } from '@/entities/category';
 import { cn } from '@/shared/lib/cn';

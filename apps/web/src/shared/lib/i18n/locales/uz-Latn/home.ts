@@ -6,7 +6,7 @@ export default {
   tagline: 'Biror narsa yoʻqotdingizmi yoki topib oldingizmi? Uni egasiga qaytaramiz.',
   categories: 'Turkumlar',
   recentLost: 'Yaqinda yoʻqolganlar',
-  recentFound: 'Yaqinda topilganlar',
+  recentFound: 'Yaqinda topib olinganlar',
   nearYou: 'Sizga yaqin: {{region}}',
   safetyTitle: 'Xavfsizlik',
   safetyText: 'Gavjum joylarda uchrashing, buyumni topshirishdan oldin egasi ekanini tekshiring va hech qachon oldindan pul yubormang.',

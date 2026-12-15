@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { MediaSize } from '@topdim/constants';
+import type { MediaSize } from '@omonat/constants';
 import { AppConfig } from '../../config/app-config.service';
 import { hmacSha256, safeEqual } from '../../common/utils/crypto';
 

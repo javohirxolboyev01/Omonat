@@ -91,6 +91,56 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
   );
 });
 
+/** "901234567" → "90 123 45 67" (Uzbek mobile number without the +998 country code). */
+export function groupUzPhone(local: string): string {
+  return [local.slice(0, 2), local.slice(2, 5), local.slice(5, 7), local.slice(7, 9)].filter(Boolean).join(' ');
+}
+
+/** "+998901234567" → "+998 90 123 45 67". */
+export function formatUzPhone(full: string): string {
+  return full.startsWith('+998') ? `+998 ${groupUzPhone(full.slice(4))}` : full;
+}
+
+type PhoneInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type' | 'inputMode'> & {
+  /** Full number ("+998901234567") or null while empty. */
+  value: string | null | undefined;
+  onValueChange: (value: string | null) => void;
+};
+
+/**
+ * Uzbek phone number: "+998" is fixed in front, the user types only the 9 digits ("90 123 45 67").
+ * A pasted full number ("+998 90 123-45-67", "998901234567") is accepted too.
+ */
+export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function PhoneInput(
+  { value, onValueChange, className, ...rest },
+  ref,
+) {
+  const local = value?.startsWith('+998') ? value.slice(4) : '';
+  return (
+    <div className="relative">
+      <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-base font-medium text-fg" aria-hidden>
+        +998
+      </span>
+      <Input
+        {...rest}
+        ref={ref}
+        type="tel"
+        inputMode="numeric"
+        autoComplete="tel-national"
+        placeholder="90 123 45 67"
+        className={cn('pl-[4.25rem] tracking-wide', className)}
+        value={groupUzPhone(local)}
+        onChange={(e) => {
+          let digits = e.target.value.replace(/\D/g, '');
+          if (digits.length > 9 && digits.startsWith('998')) digits = digits.slice(3);
+          digits = digits.slice(0, 9);
+          onValueChange(digits ? `+998${digits}` : null);
+        }}
+      />
+    </div>
+  );
+});
+
 export const Textarea = forwardRef<
   HTMLTextAreaElement,
   TextareaHTMLAttributes<HTMLTextAreaElement>

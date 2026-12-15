@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Patch } from '@nestjs/common';
-import { updateMeSchema, type UpdateMeInput } from '@topdim/validation';
+import { updateMeSchema, type UpdateMeInput } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { ZodBody } from '../../common/decorators/zod.decorators';
 import { UuidPipe } from '../../common/pipes/parse-uuid.pipe';

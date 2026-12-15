@@ -3,7 +3,7 @@ import pino, { type Logger } from 'pino';
 export function createLogger(level: string): Logger {
   return pino({
     level,
-    base: { service: 'topdim-bot' },
+    base: { service: 'omonat-bot' },
     // Never log the bot token or the internal API token, even if they end up inside an error object.
     redact: {
       paths: ['token', '*.token', 'config.TELEGRAM_BOT_TOKEN', 'config.INTERNAL_API_TOKEN', 'headers["x-internal-token"]'],

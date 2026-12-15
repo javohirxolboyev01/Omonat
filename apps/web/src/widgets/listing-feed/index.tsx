@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ListingSummary, Paginated } from '@topdim/shared-types';
+import type { ListingSummary, Paginated } from '@omonat/shared-types';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListingCard, ListingCardSkeleton } from '@/entities/listing';

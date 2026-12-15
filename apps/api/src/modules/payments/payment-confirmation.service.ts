@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { BUSINESS_RULES, ErrorCode, ListingStatus, ListingType, NotificationType, PaymentProvider, PaymentStatus } from '@topdim/constants';
+import { BUSINESS_RULES, ErrorCode, ListingStatus, ListingType, NotificationType, PaymentProvider, PaymentStatus } from '@omonat/constants';
 import type { Listing, Payment } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { PrismaService, type Tx } from '../../database/prisma/prisma.service';

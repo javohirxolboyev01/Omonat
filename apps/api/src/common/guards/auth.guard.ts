@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import type { Request } from 'express';
 import { AppConfig } from '../../config/app-config.service';
 import { UserSessionService } from '../../modules/auth/user-session.service';

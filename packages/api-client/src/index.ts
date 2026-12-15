@@ -34,7 +34,7 @@ import type {
   ReportItem,
   SearchSuggestion,
   UnreadCount,
-} from '@topdim/shared-types';
+} from '@omonat/shared-types';
 import type {
   AdminUpdateUserInput,
   ConversationActionInput,
@@ -57,8 +57,8 @@ import type {
   UpsertCategoryInput,
   UpsertPolicyInput,
   UpsertRegionInput,
-} from '@topdim/validation';
-import type { ListingStatus, ListingType, Language } from '@topdim/constants';
+} from '@omonat/validation';
+import type { ListingStatus, ListingType, Language } from '@omonat/constants';
 
 export class ApiError extends Error {
   constructor(
@@ -366,4 +366,4 @@ function safeJson(text: string): unknown {
   }
 }
 
-export type * from '@topdim/shared-types';
+export type * from '@omonat/shared-types';

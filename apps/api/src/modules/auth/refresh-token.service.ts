@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import { randomUUID } from 'node:crypto';
 import { AppConfig } from '../../config/app-config.service';
 import { AppException } from '../../common/exceptions/app.exception';

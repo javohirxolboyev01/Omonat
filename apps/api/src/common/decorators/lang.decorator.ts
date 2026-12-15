@@ -1,5 +1,5 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { DEFAULT_LANGUAGE, isLanguage, type Language } from '@topdim/constants';
+import { DEFAULT_LANGUAGE, isLanguage, type Language } from '@omonat/constants';
 import type { AuthenticatedUser } from '../types/request-context';
 
 /**

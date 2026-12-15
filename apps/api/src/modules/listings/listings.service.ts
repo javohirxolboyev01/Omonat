@@ -10,9 +10,9 @@ import {
   UserRole,
   type Language,
   type LocalizedText,
-} from '@topdim/constants';
-import type { ListingDetails, ListingSummary, Paginated } from '@topdim/shared-types';
-import type { CreateListingData, MyListingsQuery, UpdateListingInput } from '@topdim/validation';
+} from '@omonat/constants';
+import type { ListingDetails, ListingSummary, Paginated } from '@omonat/shared-types';
+import type { CreateListingData, MyListingsQuery, UpdateListingInput } from '@omonat/validation';
 import type { Category, Listing, Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { hasRole } from '../../common/guards/roles.guard';
@@ -69,6 +69,7 @@ export class ListingsService {
           longitude: input.longitude ?? null,
           eventDate: parseDateOnly(input.eventDate),
           privateDetails: input.privateDetails ?? null,
+          contactPhone: input.contactPhone,
           rewardEnabled: input.type === ListingType.LOST ? input.rewardEnabled : false,
           rewardAmount: input.type === ListingType.LOST && input.rewardEnabled ? (input.rewardAmount ?? null) : null,
           searchText: await this.buildSearchText(input.title, input.description, category),
@@ -108,7 +109,13 @@ export class ListingsService {
 
     const title = input.title ?? listing.title;
     const description = input.description ?? listing.description;
-    const contentChanged = input.title !== undefined || input.description !== undefined || input.mediaIds !== undefined || input.categoryId !== undefined;
+    const contentChanged =
+      input.title !== undefined ||
+      input.description !== undefined ||
+      input.mediaIds !== undefined ||
+      input.categoryId !== undefined ||
+      // A new public phone number is re-checked too (it could be swapped for a scammer's).
+      (input.contactPhone !== undefined && input.contactPhone !== listing.contactPhone);
 
     const updated = await this.prisma.$transaction(async (tx) => {
       const row = await tx.listing.update({
@@ -124,6 +131,7 @@ export class ListingsService {
           longitude,
           eventDate: input.eventDate ? parseDateOnly(input.eventDate) : undefined,
           privateDetails: input.privateDetails !== undefined ? input.privateDetails : undefined,
+          contactPhone: input.contactPhone,
           rewardEnabled,
           rewardAmount: rewardEnabled ? (input.rewardAmount !== undefined ? input.rewardAmount : listing.rewardAmount) : null,
           searchText: await this.buildSearchText(title, description, category),

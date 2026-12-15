@@ -1,5 +1,5 @@
-import type { Language } from '@topdim/constants';
-import type { PaymentCheckout, PaymentProof, PaymentSummary } from '@topdim/shared-types';
+import type { Language } from '@omonat/constants';
+import type { PaymentCheckout, PaymentProof, PaymentSummary } from '@omonat/shared-types';
 import type { Media, Payment } from '@prisma/client';
 import type { PaymentProviderRegistry } from '../../infrastructure/payments/payment-provider.registry';
 import { toMediaItem } from '../media/media.mapper';

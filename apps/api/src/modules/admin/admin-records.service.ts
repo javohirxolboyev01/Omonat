@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, ReportStatus, type Language } from '@topdim/constants';
-import type { AdminListing, AdminPayment, AdminReport, AuditLogEntry, Paginated } from '@topdim/shared-types';
-import type { AdminListingsQuery, PaginationQuery, ResolveReportInput } from '@topdim/validation';
+import { ErrorCode, ReportStatus, type Language } from '@omonat/constants';
+import type { AdminListing, AdminPayment, AdminReport, AuditLogEntry, Paginated } from '@omonat/shared-types';
+import type { AdminListingsQuery, PaginationQuery, ResolveReportInput } from '@omonat/validation';
 import type { PaymentProvider, PaymentStatus, Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { paginated, toSkipTake } from '../../common/utils/pagination';
@@ -205,6 +205,7 @@ export class AdminRecordsService {
       ...toListingSummary({ ...r, media: r.media.slice(0, 1) }, { lang, signer: this.signer, privileged: true }),
       description: r.description,
       privateDetails: r.privateDetails,
+      contactPhone: r.contactPhone,
       isModerated: r.isModerated,
       moderationNote: r.moderationNote,
       categoryIsSensitive: r.category.isSensitive,

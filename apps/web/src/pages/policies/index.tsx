@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { PolicyApprovalStatus, type Language } from '@topdim/constants';
-import type { PolicyDocument } from '@topdim/shared-types';
+import { PolicyApprovalStatus, type Language } from '@omonat/constants';
+import type { PolicyDocument } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage, qk } from '@/shared/api';
 import { formatDate } from '@/shared/lib/format';

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { buildDeepLinkParam, type DeepLink } from '@topdim/constants';
+import { buildDeepLinkParam, type DeepLink } from '@omonat/constants';
 import { AppConfig } from '../../config/app-config.service';
 import { TelegramBotApiClient, type InlineButton, type TgMessage } from './telegram-bot-api.client';
 

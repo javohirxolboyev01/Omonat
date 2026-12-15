@@ -7,8 +7,8 @@ import {
   publicationFeeUzs,
   requiresPayment,
   type Language,
-} from '@topdim/constants';
-import type { ListingDetails, ListingOwnerAction, ListingSummary } from '@topdim/shared-types';
+} from '@omonat/constants';
+import type { ListingDetails, ListingOwnerAction, ListingSummary } from '@omonat/shared-types';
 import type { Category, Listing, Media, Prisma, Region, User } from '@prisma/client';
 import { formatDateOnly } from '../../common/utils/dates';
 import { maskSensitiveText } from '../../common/utils/sensitive-data';
@@ -99,6 +99,7 @@ export function toListingDetails(
     updatedAt: l.updatedAt.toISOString(),
     verificationFields: parseVerificationFields(l.category.verificationFields),
     privateDetails: ctx.privileged ? l.privateDetails : undefined,
+    contactPhone: l.contactPhone,
   };
 }
 

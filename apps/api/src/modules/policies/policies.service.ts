@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, pickLocalized, PolicyApprovalStatus, type Language } from '@topdim/constants';
-import type { AdminPolicy, PolicyDocument } from '@topdim/shared-types';
-import type { PolicyApprovalInput, UpsertPolicyInput } from '@topdim/validation';
+import { ErrorCode, pickLocalized, PolicyApprovalStatus, type Language } from '@omonat/constants';
+import type { AdminPolicy, PolicyDocument } from '@omonat/shared-types';
+import type { PolicyApprovalInput, UpsertPolicyInput } from '@omonat/validation';
 import type { Policy, Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { asLocalized } from '../../database/prisma/mappers';

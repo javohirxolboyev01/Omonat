@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ListingDetails } from '@topdim/shared-types';
-import type { CreateListingInput, UpdateListingInput } from '@topdim/validation';
+import type { ListingDetails } from '@omonat/shared-types';
+import type { CreateListingInput, UpdateListingInput } from '@omonat/validation';
 import { api, qk } from '@/shared/api';
 
 /** Owner actions on a listing. Status changes are explicit server actions, never a raw "status" field. */

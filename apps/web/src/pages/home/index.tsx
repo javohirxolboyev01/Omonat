@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ListingType } from '@topdim/constants';
+import { ListingType } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { useListingFeed } from '@/entities/listing';
 import { regionName, usePreferredRegion, useRegions } from '@/entities/location';

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, PUBLIC_LISTING_STATUSES, type Language } from '@topdim/constants';
-import type { FavoriteItem, Paginated } from '@topdim/shared-types';
+import { ErrorCode, PUBLIC_LISTING_STATUSES, type Language } from '@omonat/constants';
+import type { FavoriteItem, Paginated } from '@omonat/shared-types';
 import type { ListingStatus } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';

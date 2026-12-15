@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { pickLocalized, type Language } from '@topdim/constants';
-import type { Category, VerificationField } from '@topdim/shared-types';
+import { pickLocalized, type Language } from '@omonat/constants';
+import type { Category, VerificationField } from '@omonat/shared-types';
 import type { Category as DbCategory, Prisma } from '@prisma/client';
 import { CacheService } from '../../infrastructure/cache/cache.service';
 import { asLocalized } from '../../database/prisma/mappers';

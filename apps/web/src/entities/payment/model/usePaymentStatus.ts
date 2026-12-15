@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { PaymentStatus } from '@topdim/constants';
-import type { PaymentCheckout } from '@topdim/shared-types';
+import { PaymentStatus } from '@omonat/constants';
+import type { PaymentCheckout } from '@omonat/shared-types';
 import { api, qk } from '@/shared/api';
 
 export const TERMINAL_PAYMENT_STATUSES: readonly PaymentStatus[] = [

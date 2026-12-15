@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { NavLink, Outlet, useLocation } from 'react-router';
-import { UserRole } from '@topdim/constants';
+import { UserRole } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { RequireRole } from '../guards/RequireRole';
 import { isAdmin, useCurrentUser } from '@/entities/user';

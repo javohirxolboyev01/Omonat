@@ -1,5 +1,5 @@
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
-import { NotificationStatus, type DeepLink } from '@topdim/constants';
+import { NotificationStatus, type DeepLink } from '@omonat/constants';
 import { PrismaService } from '../../database/prisma/prisma.service';
 import { TelegramApiError } from '../../infrastructure/telegram/telegram-bot-api.client';
 import { escapeHtml, TelegramService } from '../../infrastructure/telegram/telegram.service';

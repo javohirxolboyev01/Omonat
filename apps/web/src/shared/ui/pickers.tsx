@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../lib/cn';
 import { WEEKDAYS_SHORT, formatDate, formatMonthYear, toIsoDay, todayIso } from '../lib/format';

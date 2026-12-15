@@ -44,8 +44,8 @@ export default {
   forbiddenTitle: 'Кириш тақиқланган',
   forbiddenText: 'Бу саҳифани кўриш учун рухсатингиз йўқ.',
   openInTelegram: 'Телеграмда очиш',
-  openInTelegramTitle: 'TOPDIM Telegram ичида ишлайди',
-  openInTelegramText: 'Хавфсиз кириш учун TOPDIM Mini App’ни Telegram ботимиз орқали очинг.',
+  openInTelegramTitle: 'Omonat Telegram ичида ишлайди',
+  openInTelegramText: 'Хавфсиз кириш учун Omonat Mini App’ни Telegram ботимиз орқали очинг.',
   suspendedTitle: 'Ҳисоб блокланган',
   suspendedText: 'Ҳисобингиз модераторлар томонидан блокланган. Агар бу хато деб ҳисобласангиз, қўллаб-қувватлаш хизматига ёзинг.',
 } satisfies Dictionary<typeof en>;

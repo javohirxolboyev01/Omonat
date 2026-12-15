@@ -1,4 +1,4 @@
-import type { MediaSize } from '@topdim/constants';
+import type { MediaSize } from '@omonat/constants';
 
 /**
  * Provider-independent media storage. Listing/media business logic depends only on this interface,

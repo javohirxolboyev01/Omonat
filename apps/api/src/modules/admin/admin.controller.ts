@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Put, Req } from '@nestjs/common';
-import { UserRole, type Language } from '@topdim/constants';
+import { UserRole, type Language } from '@omonat/constants';
 import {
   adminListingsQuerySchema,
   adminPaymentsQuerySchema,
@@ -25,7 +25,7 @@ import {
   type UpsertCategoryInput,
   type UpsertPolicyInput,
   type UpsertRegionInput,
-} from '@topdim/validation';
+} from '@omonat/validation';
 import type { Request } from 'express';
 import { CurrentUser, MinRole } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';

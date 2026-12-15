@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES } from '@topdim/constants';
+import { LANGUAGES } from '@omonat/constants';
 import { dictionaries, escapeHtml, formatUzs, translator } from '../src/i18n';
 
 const reference = dictionaries['uz-Latn'];

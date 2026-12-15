@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, languageFromTelegram, pickLocalized, PUBLIC_LISTING_STATUSES, UserStatus, type Language } from '@topdim/constants';
+import { ErrorCode, languageFromTelegram, pickLocalized, PUBLIC_LISTING_STATUSES, UserStatus, type Language } from '@omonat/constants';
 import { AppException } from '../../common/exceptions/app.exception';
 import { AppConfig } from '../../config/app-config.service';
 import { asLocalized, toDbLanguage, toLanguage } from '../../database/prisma/mappers';

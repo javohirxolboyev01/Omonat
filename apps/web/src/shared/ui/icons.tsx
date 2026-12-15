@@ -70,24 +70,10 @@ export const IdCardIcon = make(<><rect x="3" y="5" width="18" height="14" rx="2.
 export const LaptopIcon = make(<><rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M2.5 18.5h19" /></>);
 export const BriefcaseIcon = make(<><rect x="3" y="7.5" width="18" height="12.5" rx="2" /><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18" /></>);
 
+// Brand emblem (apps/web/public/logo.png): an Uzbek arch framing a gold pin, the city skyline and a
+// handshake: the moment an omonat (something entrusted) is returned to its owner.
 export const LogoMark = ({ size = 32 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-    <defs>
-      <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#12a06f" />
-        <stop offset="1" stopColor="#0a6b49" />
-      </linearGradient>
-    </defs>
-    <rect width="64" height="64" rx="18" fill="url(#logo-g)" />
-    {/* Eight-point star outline in gold, the app's ornament motif. */}
-    <g fill="none" stroke="#e2c27a" strokeWidth="1.6" opacity=".9">
-      <path d="M32 9 55 32 32 55 9 32z" />
-      <path d="M15.7 15.7h32.6v32.6H15.7z" />
-    </g>
-    <circle cx="29.5" cy="29.5" r="9" fill="none" stroke="#fff" strokeWidth="4.2" />
-    <path d="M36.3 36.3l7.2 7.2" stroke="#fff" strokeWidth="4.6" strokeLinecap="round" />
-    <path d="M25.6 29.6l3 3 5-6" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <img src="/logo.png" width={size} height={size} alt="" aria-hidden="true" className="shrink-0 rounded-[22%] bg-[#fcfbf7]" draggable={false} />
 );
 
 const CATEGORY_ICONS: Record<string, (p: IconProps) => React.ReactElement> = {

@@ -1,4 +1,4 @@
-import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@topdim/constants';
+import { DEFAULT_LANGUAGE, type Language, LANGUAGES } from '@omonat/constants';
 import en from './locales/en';
 import ru from './locales/ru';
 import uzCyrl from './locales/uz-Cyrl';

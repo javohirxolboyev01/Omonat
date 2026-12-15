@@ -1,5 +1,5 @@
-import type { AuthTokens } from '@topdim/shared-types';
-import type { TokenStore } from '@topdim/api-client';
+import type { AuthTokens } from '@omonat/shared-types';
+import type { TokenStore } from '@omonat/api-client';
 
 const KEY = 'topdim.auth';
 

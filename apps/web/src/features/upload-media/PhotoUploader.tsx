@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ErrorCode, MEDIA_DEFAULTS } from '@topdim/constants';
-import type { MediaItem } from '@topdim/shared-types';
+import { ErrorCode, MEDIA_DEFAULTS } from '@omonat/constants';
+import type { MediaItem } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage } from '@/shared/api';
 import { cn } from '@/shared/lib/cn';

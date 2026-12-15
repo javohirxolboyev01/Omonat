@@ -1,6 +1,6 @@
 import { HttpStatus, Inject, Injectable, Logger } from '@nestjs/common';
-import { ErrorCode, ListingStatus, PUBLIC_LISTING_STATUSES, UserRole, type MediaSize } from '@topdim/constants';
-import type { MediaItem } from '@topdim/shared-types';
+import { ErrorCode, ListingStatus, PUBLIC_LISTING_STATUSES, UserRole, type MediaSize } from '@omonat/constants';
+import type { MediaItem } from '@omonat/shared-types';
 import { AppConfig } from '../../config/app-config.service';
 import { AppException } from '../../common/exceptions/app.exception';
 import { hasRole } from '../../common/guards/roles.guard';

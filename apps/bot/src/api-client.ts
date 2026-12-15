@@ -1,4 +1,4 @@
-import type { Language, ListingStatus, ListingType, UserStatus } from '@topdim/constants';
+import type { Language, ListingStatus, ListingType, UserStatus } from '@omonat/constants';
 
 /** Payloads of the API's /internal/bot/* endpoints (authenticated with X-Internal-Token). */
 export interface TelegramUserPayload {

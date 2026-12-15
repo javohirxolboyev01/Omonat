@@ -1,5 +1,5 @@
 import { Controller, Get, Param } from '@nestjs/common';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { Public } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { PoliciesService } from './policies.service';

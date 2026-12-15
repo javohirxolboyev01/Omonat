@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Link } from 'react-router';
-import type { Language } from '@topdim/constants';
-import type { ListingSummary } from '@topdim/shared-types';
+import type { Language } from '@omonat/constants';
+import type { ListingSummary } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { formatDate, formatRelative } from '@/shared/lib/format';
 import { CalendarIcon, ImageWithFallback, MapPinIcon, Skeleton } from '@/shared/ui';

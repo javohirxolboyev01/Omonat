@@ -1,5 +1,5 @@
 import { Bot, type BotConfig as GrammyBotConfig, type BotError, GrammyError, HttpError } from 'grammy';
-import { type Language, languageFromTelegram } from '@topdim/constants';
+import { type Language, languageFromTelegram } from '@omonat/constants';
 import type { LanguageCode } from 'grammy/types';
 import type { BotContext, BotDeps } from './context';
 import { registerAbout } from './handlers/about';

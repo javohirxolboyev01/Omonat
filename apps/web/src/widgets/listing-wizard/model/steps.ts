@@ -1,10 +1,10 @@
-import type { CreateListingInput } from '@topdim/validation';
+import type { CreateListingInput } from '@omonat/validation';
 
 export type StepId = 'category' | 'details' | 'location' | 'photos' | 'reward' | 'review';
 
 export const STEP_FIELDS: Record<StepId, Array<keyof CreateListingInput>> = {
   category: ['categoryId'],
-  details: ['title', 'description', 'privateDetails'],
+  details: ['title', 'description', 'contactPhone', 'privateDetails'],
   location: ['regionId', 'districtId', 'addressDescription', 'latitude', 'longitude', 'eventDate'],
   photos: ['mediaIds'],
   reward: ['rewardEnabled', 'rewardAmount'],

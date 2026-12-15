@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { LIMITS, PUBLIC_LISTING_STATUSES, type Language } from '@topdim/constants';
-import type { ListingSummary, Paginated, SearchSuggestion } from '@topdim/shared-types';
-import type { SearchListingsQuery } from '@topdim/validation';
+import { LIMITS, PUBLIC_LISTING_STATUSES, type Language } from '@omonat/constants';
+import type { ListingSummary, Paginated, SearchSuggestion } from '@omonat/shared-types';
+import type { SearchListingsQuery } from '@omonat/validation';
 import { Prisma } from '@prisma/client';
 import type { AuthenticatedUser } from '../../common/types/request-context';
 import { parseDateOnly } from '../../common/utils/dates';

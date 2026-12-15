@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PUBLIC_LISTING_STATUSES, UserRole, type Language } from '@topdim/constants';
-import type { ListingSummary } from '@topdim/shared-types';
+import { PUBLIC_LISTING_STATUSES, UserRole, type Language } from '@omonat/constants';
+import type { ListingSummary } from '@omonat/shared-types';
 import { hasRole } from '../../common/guards/roles.guard';
 import type { AuthenticatedUser } from '../../common/types/request-context';
 import { PrismaService } from '../../database/prisma/prisma.service';

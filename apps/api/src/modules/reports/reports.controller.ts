@@ -1,6 +1,6 @@
 import { Controller, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { createReportSchema, type CreateReportInput } from '@topdim/validation';
+import { createReportSchema, type CreateReportInput } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { ZodBody } from '../../common/decorators/zod.decorators';
 import type { AuthenticatedUser } from '../../common/types/request-context';

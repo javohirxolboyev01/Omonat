@@ -30,7 +30,7 @@ type BotInfo = NonNullable<GrammyBotConfig<BotContext>['botInfo']>;
 const botInfo = {
   id: 999,
   is_bot: true,
-  first_name: 'TOPDIM',
+  first_name: 'Omonat',
   username: 'topdim_test_bot',
   can_join_groups: false,
   can_read_all_group_messages: false,

@@ -1,7 +1,7 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import type { Language } from '@topdim/constants';
-import { createPaymentSchema, submitPaymentProofSchema, type CreatePaymentInput, type SubmitPaymentProofInput } from '@topdim/validation';
+import type { Language } from '@omonat/constants';
+import { createPaymentSchema, submitPaymentProofSchema, type CreatePaymentInput, type SubmitPaymentProofInput } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { ZodBody } from '../../common/decorators/zod.decorators';

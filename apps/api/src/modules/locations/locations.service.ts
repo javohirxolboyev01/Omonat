@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { pickLocalized, RegionType, type Language } from '@topdim/constants';
-import type { Region } from '@topdim/shared-types';
+import { pickLocalized, RegionType, type Language } from '@omonat/constants';
+import type { Region } from '@omonat/shared-types';
 import type { Region as DbRegion } from '@prisma/client';
 import { CacheService } from '../../infrastructure/cache/cache.service';
 import { asLocalized } from '../../database/prisma/mappers';

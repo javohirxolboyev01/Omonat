@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { type Composer, InputFile } from 'grammy';
-import { type DeepLink, type Language, parseDeepLink } from '@topdim/constants';
+import { type DeepLink, type Language, parseDeepLink } from '@omonat/constants';
 import type { BotContext, BotDeps } from '../context';
 import { listingKeyboard, mainMenuKeyboard, singleAppKeyboard, webAppUrl } from '../keyboards';
 import { HTML, replyIfRestricted } from './shared';

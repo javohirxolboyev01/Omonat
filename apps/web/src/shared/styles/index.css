@@ -3,7 +3,7 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /*
- * TOPDIM design language: a white, calm surface with an emerald accent, gold ornament and
+ * Omonat design language: a white, calm surface with an emerald accent, gold ornament and
  * Samarkand-turquoise for "found". The app is always light (see applyTheme), so these are the
  * only palette; --tg-* names are kept because every component reads them through the Tailwind theme.
  */

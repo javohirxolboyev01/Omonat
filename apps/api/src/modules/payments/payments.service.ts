@@ -10,9 +10,9 @@ import {
   PaymentStatus,
   UserRole,
   type Language,
-} from '@topdim/constants';
-import type { PaymentCheckout, PaymentProviderInfo, PaymentSummary } from '@topdim/shared-types';
-import type { CreatePaymentInput, SubmitPaymentProofInput } from '@topdim/validation';
+} from '@omonat/constants';
+import type { PaymentCheckout, PaymentProviderInfo, PaymentSummary } from '@omonat/shared-types';
+import type { CreatePaymentInput, SubmitPaymentProofInput } from '@omonat/validation';
 import { Prisma } from '@prisma/client';
 import { randomBytes } from 'node:crypto';
 import { AppException } from '../../common/exceptions/app.exception';

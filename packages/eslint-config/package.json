@@ -1,5 +1,5 @@
 {
-  "name": "@topdim/eslint-config",
+  "name": "@omonat/eslint-config",
   "version": "0.1.0",
   "private": true,
   "main": "index.mjs",

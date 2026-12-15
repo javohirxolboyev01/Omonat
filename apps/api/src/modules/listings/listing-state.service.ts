@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { canTransition, ErrorCode, ListingStatus, type TransitionActor } from '@topdim/constants';
+import { canTransition, ErrorCode, ListingStatus, type TransitionActor } from '@omonat/constants';
 import type { Listing, Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { addDays } from '../../common/utils/dates';
@@ -16,7 +16,7 @@ export interface TransitionOptions {
 }
 
 /**
- * The only place that changes Listing.status. Enforces the state machine from @topdim/constants,
+ * The only place that changes Listing.status. Enforces the state machine from @omonat/constants,
  * uses an optimistic `WHERE status = from` guard against concurrent changes, and records history.
  */
 @Injectable()

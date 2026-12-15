@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { MediaItem } from '@topdim/shared-types';
+import type { MediaItem } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { MediaImage } from '@/entities/media';
 import { cn } from '@/shared/lib/cn';

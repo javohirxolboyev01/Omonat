@@ -54,8 +54,8 @@ for f in .env apps/api/.env; do
     "$f"
 done
 
-"${PNPM[@]}" --filter @topdim/api dev >"$LOGS/api.log" 2>&1 & PIDS+=($!)
-"${PNPM[@]}" --filter @topdim/web dev --port "$WEB_PORT" --strictPort >"$LOGS/web.log" 2>&1 & PIDS+=($!)
+"${PNPM[@]}" --filter @omonat/api dev >"$LOGS/api.log" 2>&1 & PIDS+=($!)
+"${PNPM[@]}" --filter @omonat/web dev --port "$WEB_PORT" --strictPort >"$LOGS/web.log" 2>&1 & PIDS+=($!)
 
 printf "API kutilmoqda"
 for _ in $(seq 1 90); do
@@ -64,7 +64,7 @@ for _ in $(seq 1 90); do
 done
 echo
 # Bot starts after the API so its first /start never hits a cold API.
-"${PNPM[@]}" --filter @topdim/bot dev >"$LOGS/bot.log" 2>&1 & PIDS+=($!)
+"${PNPM[@]}" --filter @omonat/bot dev >"$LOGS/bot.log" 2>&1 & PIDS+=($!)
 
 echo "Tayyor."
 echo "  Mini App: $URL"

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { BUSINESS_RULES, type Language } from '@topdim/constants';
+import { BUSINESS_RULES, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { ENV } from '@/shared/lib/env';
 import { formatMoney } from '@/shared/lib/format';

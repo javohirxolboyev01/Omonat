@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import type { MediaSize } from '@topdim/constants';
+import type { MediaSize } from '@omonat/constants';
 import { AppConfig } from '../../config/app-config.service';
 import { CacheService } from '../cache/cache.service';
 import {

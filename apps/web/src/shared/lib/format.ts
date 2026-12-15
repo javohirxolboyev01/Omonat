@@ -1,4 +1,4 @@
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 
 /** Intl locale used for each interface language. */
 export const INTL_LOCALE: Record<Language, string> = {

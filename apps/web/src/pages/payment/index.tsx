@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { ListingStatus, PaymentProvider, PaymentStatus, type Language } from '@topdim/constants';
-import type { MediaItem, PaymentCheckout } from '@topdim/shared-types';
+import { ListingStatus, PaymentProvider, PaymentStatus, type Language } from '@omonat/constants';
+import type { MediaItem, PaymentCheckout } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { useListing } from '@/entities/listing';
 import { MediaImage } from '@/entities/media';

@@ -10,7 +10,7 @@ export const BUSINESS_RULES = {
   LOST_LISTING_FEE_UZS: 5000,
   /** Publication fee for a FOUND listing. Always free. */
   FOUND_LISTING_FEE_UZS: 0,
-  /** TOPDIM never takes a share of rewards. Rewards are settled directly between people. */
+  /** Omonat never takes a share of rewards. Rewards are settled directly between people. */
   REWARD_COMMISSION_PERCENT: 0,
   CURRENCY: 'UZS',
 } as const;

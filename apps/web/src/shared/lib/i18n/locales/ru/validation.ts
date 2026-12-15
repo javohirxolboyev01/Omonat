@@ -20,4 +20,5 @@ export default {
   weightsSum: 'Сумма весов должна быть равна 1',
   approverRequired: 'Укажите, кто утвердил',
   cardLast4: 'Введите ровно 4 цифры',
+  phoneUz: 'Введите 9 цифр после +998',
 } satisfies Dictionary<typeof en>;

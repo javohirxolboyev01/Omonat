@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ListingType } from '@topdim/constants';
-import { SEARCH_SORTS } from '@topdim/validation';
+import { ListingType } from '@omonat/constants';
+import { SEARCH_SORTS } from '@omonat/validation';
 import { useTranslation } from 'react-i18next';
 import { buildCategoryTree, useCategories } from '@/entities/category';
 import { RegionSelector } from '@/widgets/region-selector';

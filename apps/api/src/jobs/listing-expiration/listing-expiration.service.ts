@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ListingStatus, NotificationType } from '@topdim/constants';
+import { ListingStatus, NotificationType } from '@omonat/constants';
 import { DAY_MS } from '../../common/utils/dates';
 import { PrismaService } from '../../database/prisma/prisma.service';
 import { ListingStateService } from '../../modules/listings/listing-state.service';

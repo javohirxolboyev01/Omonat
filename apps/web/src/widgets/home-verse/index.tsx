@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { HOME_VERSE, type Language, pickLocalized } from '@topdim/constants';
+import { HOME_VERSE, type Language, pickLocalized } from '@omonat/constants';
 
 const CHAR_DELAY_MS = 45;
 

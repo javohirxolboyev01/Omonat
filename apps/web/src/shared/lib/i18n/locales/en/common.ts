@@ -41,8 +41,8 @@ export default {
   forbiddenTitle: 'Access denied',
   forbiddenText: 'You do not have permission to view this page.',
   openInTelegram: 'Open in Telegram',
-  openInTelegramTitle: 'TOPDIM works inside Telegram',
-  openInTelegramText: 'Open the TOPDIM Mini App from our Telegram bot to sign in securely.',
+  openInTelegramTitle: 'Omonat works inside Telegram',
+  openInTelegramText: 'Open the Omonat Mini App from our Telegram bot to sign in securely.',
   suspendedTitle: 'Account suspended',
   suspendedText: 'Your account has been suspended by moderators. If you think this is a mistake, please contact support.',
 };

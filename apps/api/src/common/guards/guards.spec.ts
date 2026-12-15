@@ -1,6 +1,6 @@
 import type { ExecutionContext } from '@nestjs/common';
 import type { Reflector } from '@nestjs/core';
-import { ErrorCode, UserRole } from '@topdim/constants';
+import { ErrorCode, UserRole } from '@omonat/constants';
 import type { AppConfig } from '../../config/app-config.service';
 import type { UserSessionService } from '../../modules/auth/user-session.service';
 import { IS_INTERNAL_KEY, IS_PUBLIC_KEY, MIN_ROLE_KEY } from '../decorators/auth.decorators';

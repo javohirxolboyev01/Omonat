@@ -11,7 +11,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-2xl items-center gap-2 px-3">
         <Link to="/" className="pressable flex items-center gap-2.5 rounded-xl py-1 pr-2" aria-label={t('common:home')}>
           <LogoMark size={34} />
-          <span className="text-[20px] font-black tracking-[-0.03em] text-brand-strong">TOPDIM</span>
+          <span className="text-[20px] font-black tracking-[-0.03em] text-brand-strong">Omonat</span>
         </Link>
         <div className="ml-auto flex items-center">
           <IconButton label={t('conversations:title')} onClick={() => navigate('/conversations')}>

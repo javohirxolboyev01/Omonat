@@ -2,14 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Controller, useForm, useWatch, type UseFormReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ApiError } from '@topdim/api-client';
-import { ListingType, type Language } from '@topdim/constants';
-import type { Category, ListingDetails, MediaItem } from '@topdim/shared-types';
+import { ApiError } from '@omonat/api-client';
+import { ListingType, type Language } from '@omonat/constants';
+import type { Category, ListingDetails, MediaItem } from '@omonat/shared-types';
 import {
   createListingSchema,
   type CreateListingData,
   type CreateListingInput,
-} from '@topdim/validation';
+} from '@omonat/validation';
 import { useTranslation } from 'react-i18next';
 import { buildCategoryTree, findCategory, useCategories } from '@/entities/category';
 import { regionName, usePreferredRegion, useRegions } from '@/entities/location';
@@ -33,7 +33,9 @@ import {
   Input,
   MapPinIcon,
   Notice,
+  PhoneInput,
   ShieldIcon,
+  formatUzPhone,
   Textarea,
   toast,
 } from '@/shared/ui';
@@ -49,6 +51,8 @@ function valuesFromListing(l: ListingDetails): CreateListingInput {
     title: l.title,
     description: l.description,
     privateDetails: l.privateDetails ?? null,
+    // Listings made before the phone field existed: the author fills it in when editing.
+    contactPhone: l.contactPhone ?? '',
     regionId: l.region.id,
     districtId: l.district?.id ?? null,
     addressDescription: l.addressDescription,
@@ -346,6 +350,29 @@ function DetailsStep({ form, type }: { form: Form; type: ListingType }) {
         {(p) => <Textarea {...p} {...form.register('description')} rows={5} maxLength={3000} />}
       </FormField>
       <FormField
+        label={t('create:contactPhone')}
+        error={errors.contactPhone?.message}
+        hint={t(`create:contactPhoneHint.${type}`)}
+        required
+      >
+        {(p) => (
+          <Controller
+            control={form.control}
+            name="contactPhone"
+            render={({ field }) => (
+              <PhoneInput
+                {...p}
+                ref={field.ref}
+                name={field.name}
+                value={field.value}
+                onBlur={field.onBlur}
+                onValueChange={(v) => field.onChange(v ?? '')}
+              />
+            )}
+          />
+        )}
+      </FormField>
+      <FormField
         label={t('create:privateDetails')}
         error={errors.privateDetails?.message}
         hint={t(`create:privateDetailsHint.${type}`)}
@@ -497,6 +524,7 @@ function ReviewStep({
     [t('common:category'), findCategory(categories, v.categoryId)?.name],
     [t('create:title'), v.title],
     [t('create:description'), v.description],
+    [t('create:contactPhone'), v.contactPhone ? formatUzPhone(v.contactPhone) : null],
     [
       t('common:region'),
       [regionName(regions, v.districtId), regionName(regions, v.regionId)]

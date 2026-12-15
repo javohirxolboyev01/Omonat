@@ -38,13 +38,13 @@ importers:
       '@prisma/client':
         specifier: ^6.19.0
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../../packages/constants
-      '@topdim/shared-types':
+      '@omonat/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
-      '@topdim/validation':
+      '@omonat/validation':
         specifier: workspace:*
         version: link:../../packages/validation
       helmet:
@@ -84,7 +84,7 @@ importers:
       '@nestjs/testing':
         specifier: ^11.1.0
         version: 11.2.12(@nestjs/common@11.2.12(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.12)(@nestjs/platform-express@11.2.12)
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
       '@types/express':
@@ -129,10 +129,10 @@ importers:
 
   apps/bot:
     dependencies:
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../../packages/constants
-      '@topdim/validation':
+      '@omonat/validation':
         specifier: workspace:*
         version: link:../../packages/validation
       grammy:
@@ -145,7 +145,7 @@ importers:
         specifier: ^4.1.0
         version: 4.6.7
     devDependencies:
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
       '@types/node':
@@ -172,16 +172,16 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.90.0
         version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
-      '@topdim/api-client':
+      '@omonat/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../../packages/constants
-      '@topdim/shared-types':
+      '@omonat/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
-      '@topdim/validation':
+      '@omonat/validation':
         specifier: workspace:*
         version: link:../../packages/validation
       i18next:
@@ -218,7 +218,7 @@ importers:
       '@testing-library/react':
         specifier: ^16.3.0
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
       '@types/react':
@@ -251,17 +251,17 @@ importers:
 
   packages/api-client:
     dependencies:
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../constants
-      '@topdim/shared-types':
+      '@omonat/shared-types':
         specifier: workspace:*
         version: link:../shared-types
-      '@topdim/validation':
+      '@omonat/validation':
         specifier: workspace:*
         version: link:../validation
     devDependencies:
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -275,7 +275,7 @@ importers:
 
   packages/constants:
     devDependencies:
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -305,11 +305,11 @@ importers:
 
   packages/shared-types:
     dependencies:
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../constants
     devDependencies:
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -321,14 +321,14 @@ importers:
 
   packages/validation:
     dependencies:
-      '@topdim/constants':
+      '@omonat/constants':
         specifier: workspace:*
         version: link:../constants
       zod:
         specifier: ^4.1.0
         version: 4.6.7
     devDependencies:
-      '@topdim/eslint-config':
+      '@omonat/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:

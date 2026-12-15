@@ -221,10 +221,10 @@ const POLICIES: Array<{ key: string; title: L; content: L }> = [
       'Terms of use',
     ),
     content: t(
-      'TOPDIM — yo‘qolgan va topilgan buyumlarni egasiga qaytarishga yordam beruvchi xizmat. E‘lonlar to‘g‘ri va halol bo‘lishi kerak. Soxta e‘lon, firibgarlik va boshqalarning shaxsiy ma‘lumotlarini oshkor qilish taqiqlanadi. Qoidabuzar e‘lonlar o‘chiriladi, foydalanuvchi bloklanishi mumkin.',
-      'TOPDIM — йўқолган ва топилган буюмларни эгасига қайтаришга ёрдам берувчи хизмат. Эълонлар тўғри ва ҳалол бўлиши керак. Сохта эълон, фирибгарлик ва бошқаларнинг шахсий маълумотларини ошкор қилиш тақиқланади. Қоидабузар эълонлар ўчирилади, фойдаланувчи блокланиши мумкин.',
-      'TOPDIM — сервис, помогающий вернуть потерянные и найденные вещи владельцам. Объявления должны быть правдивыми. Запрещены фейковые объявления, мошенничество и раскрытие чужих персональных данных. Нарушающие объявления удаляются, пользователь может быть заблокирован.',
-      'TOPDIM helps return lost and found items to their owners. Listings must be truthful. Fake listings, fraud and disclosing other people’s personal data are prohibited. Violating listings are removed and the user may be blocked.',
+      'Omonat («omonat» — egasiga qaytarilishi kerak bo‘lgan narsa) — yo‘qolgan va topib olingan buyumlarni egasiga qaytarishga yordam beruvchi xizmat. E‘lonlar to‘g‘ri va halol bo‘lishi kerak. Soxta e‘lon, firibgarlik va boshqalarning shaxsiy ma‘lumotlarini oshkor qilish taqiqlanadi. Qoidabuzar e‘lonlar o‘chiriladi, foydalanuvchi bloklanishi mumkin.',
+      'Omonat («омонат» — эгасига қайтарилиши керак бўлган нарса) — йўқолган ва топиб олинган буюмларни эгасига қайтаришга ёрдам берувчи хизмат. Эълонлар тўғри ва ҳалол бўлиши керак. Сохта эълон, фирибгарлик ва бошқаларнинг шахсий маълумотларини ошкор қилиш тақиқланади. Қоидабузар эълонлар ўчирилади, фойдаланувчи блокланиши мумкин.',
+      'Omonat (по-узбекски «омонат» — вверенная вещь, которую нужно вернуть владельцу) — сервис, помогающий вернуть потерянные и найденные вещи владельцам. Объявления должны быть правдивыми. Запрещены фейковые объявления, мошенничество и раскрытие чужих персональных данных. Нарушающие объявления удаляются, пользователь может быть заблокирован.',
+      'Omonat (Uzbek for “something entrusted that must be returned to its owner”) helps return lost and found items to their owners. Listings must be truthful. Fake listings, fraud and disclosing other people’s personal data are prohibited. Violating listings are removed and the user may be blocked.',
     ),
   },
   {

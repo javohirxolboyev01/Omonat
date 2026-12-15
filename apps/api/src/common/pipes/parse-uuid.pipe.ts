@@ -1,5 +1,5 @@
 import { Injectable, PipeTransform } from '@nestjs/common';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import { AppException } from '../exceptions/app.exception';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

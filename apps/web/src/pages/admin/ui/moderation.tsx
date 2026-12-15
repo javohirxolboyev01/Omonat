@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { LISTING_STATUSES, ListingStatus, ListingType, ModerationAction, type Language } from '@topdim/constants';
-import type { AdminListing } from '@topdim/shared-types';
+import { LISTING_STATUSES, ListingStatus, ListingType, ModerationAction, type Language } from '@omonat/constants';
+import type { AdminListing } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { ListingStatusBadge, ListingTypeBadge } from '@/entities/listing';
 import { MediaImage } from '@/entities/media';

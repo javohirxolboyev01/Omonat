@@ -1,4 +1,4 @@
-import { parseDeepLink, type DeepLink } from '@topdim/constants';
+import { parseDeepLink, type DeepLink } from '@omonat/constants';
 
 /** Maps a validated deep link to an in-app route. */
 export function deepLinkToPath(link: DeepLink | null | undefined): string | null {

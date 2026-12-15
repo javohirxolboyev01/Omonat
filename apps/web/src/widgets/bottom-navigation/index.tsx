@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
-import { BUSINESS_RULES, type Language } from '@topdim/constants';
+import { BUSINESS_RULES, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '@/shared/lib/format';
 import { cn } from '@/shared/lib/cn';

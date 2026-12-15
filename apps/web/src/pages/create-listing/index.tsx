@@ -1,5 +1,5 @@
 import { Navigate, useParams } from 'react-router';
-import { ListingType } from '@topdim/constants';
+import { ListingType } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { useListing } from '@/entities/listing';
 import { ListingWizard } from '@/widgets/listing-wizard';

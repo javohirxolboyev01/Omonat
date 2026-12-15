@@ -1,5 +1,5 @@
 {
-  "name": "@topdim/bot",
+  "name": "@omonat/bot",
   "version": "0.1.0",
   "private": true,
   "main": "dist/main.js",
@@ -12,14 +12,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@topdim/constants": "workspace:*",
-    "@topdim/validation": "workspace:*",
+    "@omonat/constants": "workspace:*",
+    "@omonat/validation": "workspace:*",
     "grammy": "^1.38.0",
     "pino": "^9.9.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
-    "@topdim/eslint-config": "workspace:*",
+    "@omonat/eslint-config": "workspace:*",
     "@types/node": "^22.18.0",
     "eslint": "^9.39.0",
     "tsx": "^4.20.0",

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Renders the welcome verse images (assets/verse-uz-Latn.png, assets/verse-uz-Cyrl.png) with headless Chrome.
- * The PNGs are committed, so run this only after changing HOME_VERSE in @topdim/constants:
- *   pnpm --filter @topdim/constants build && node apps/bot/scripts/render-verse-image.mjs
+ * The PNGs are committed, so run this only after changing HOME_VERSE in @omonat/constants:
+ *   pnpm --filter @omonat/constants build && node apps/bot/scripts/render-verse-image.mjs
  * Set CHROME to the browser binary if it is not at the default macOS path.
  */
 import { execFileSync } from 'node:child_process';
@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { HOME_VERSE } = require('@topdim/constants');
+const { HOME_VERSE } = require('@omonat/constants');
 
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');

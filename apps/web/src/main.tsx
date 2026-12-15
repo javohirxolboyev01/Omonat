@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { languageFromTelegram } from '@topdim/constants';
+import { languageFromTelegram } from '@omonat/constants';
 import { App } from './app/App';
 import { ENV } from './shared/lib/env';
 import { initI18n } from './shared/lib/i18n';

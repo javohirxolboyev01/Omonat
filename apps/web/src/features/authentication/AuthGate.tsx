@@ -1,7 +1,7 @@
 import { useCallback, useEffect, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ErrorCode, type Language } from '@topdim/constants';
-import type { AuthResponse } from '@topdim/shared-types';
+import { ErrorCode, type Language } from '@omonat/constants';
+import type { AuthResponse } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, isApiError, qk, setReauthenticate, errorMessage } from '@/shared/api';
 import { ENV, miniAppLink } from '@/shared/lib/env';

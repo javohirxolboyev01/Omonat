@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import { AppConfig } from '../../config/app-config.service';
 import { AppException } from '../../common/exceptions/app.exception';
 import { hmacSha256, safeEqual } from '../../common/utils/crypto';

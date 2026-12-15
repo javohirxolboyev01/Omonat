@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ClaimStatus, pickLocalized, type Language } from '@topdim/constants';
-import type { OwnershipClaim, VerificationField } from '@topdim/shared-types';
+import { ClaimStatus, pickLocalized, type Language } from '@omonat/constants';
+import type { OwnershipClaim, VerificationField } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage, qk } from '@/shared/api';
 import { formatRelative } from '@/shared/lib/format';

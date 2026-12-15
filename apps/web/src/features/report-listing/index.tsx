@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { ReportReason } from '@topdim/constants';
-import type { CreateReportInput } from '@topdim/validation';
+import { ReportReason } from '@omonat/constants';
+import type { CreateReportInput } from '@omonat/validation';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage } from '@/shared/api';
 import { Button, ChipGroup, FormField, Sheet, Textarea, toast } from '@/shared/ui';

@@ -1,4 +1,4 @@
-import type { Language, UserRole } from '@topdim/constants';
+import type { Language, UserRole } from '@omonat/constants';
 
 export interface AuthenticatedUser {
   id: string;

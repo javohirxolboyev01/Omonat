@@ -1,4 +1,4 @@
-import { ErrorCode, ListingStatus } from '@topdim/constants';
+import { ErrorCode, ListingStatus } from '@omonat/constants';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { Tx } from '../../database/prisma/prisma.service';
 import { ListingStateService } from './listing-state.service';

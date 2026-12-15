@@ -1,4 +1,4 @@
-import type { MatchingWeights } from '@topdim/constants';
+import type { MatchingWeights } from '@omonat/constants';
 import { categoryScore, dateScore, distanceKm, locationScore, scoreMatch, type MatchSide } from './scoring';
 
 const side = (over: Partial<MatchSide> = {}): MatchSide => ({

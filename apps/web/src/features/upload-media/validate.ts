@@ -1,4 +1,4 @@
-import { ErrorCode, MEDIA_DEFAULTS } from '@topdim/constants';
+import { ErrorCode, MEDIA_DEFAULTS } from '@omonat/constants';
 
 const ALLOWED = MEDIA_DEFAULTS.ALLOWED_MIME_TYPES as readonly string[];
 const IMAGE_EXT = /\.(jpe?g|png|webp|heic|heif|avif|gif|bmp)$/i;

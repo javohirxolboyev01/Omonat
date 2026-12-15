@@ -1,5 +1,5 @@
 import { InlineKeyboard, Keyboard } from 'grammy';
-import { buildDeepLinkParam, type DeepLink } from '@topdim/constants';
+import { buildDeepLinkParam, type DeepLink } from '@omonat/constants';
 import type { BotConfig } from './config';
 import type { Translate } from './i18n';
 
@@ -48,7 +48,7 @@ export function mainMenuKeyboard(t: Translate, config: LinkConfig): InlineKeyboa
   return kb;
 }
 
-/** One Mini App button (optionally followed by "Open TOPDIM"). */
+/** One Mini App button (optionally followed by "Open Omonat"). */
 export function singleAppKeyboard(
   t: Translate,
   config: LinkConfig,
@@ -65,7 +65,7 @@ export function listingKeyboard(t: Translate, config: LinkConfig, listingId: str
   const link: DeepLink = { kind: 'listing', listingId };
   const kb = appButton(new InlineKeyboard(), config, t('btn.openListing'), webAppUrl(config, link)).row();
   // A plain t.me link, so it can be forwarded/shared to people who never opened the bot.
-  kb.url('🔗 TOPDIM', directLink(config, link));
+  kb.url('🔗 Omonat', directLink(config, link));
   return kb;
 }
 

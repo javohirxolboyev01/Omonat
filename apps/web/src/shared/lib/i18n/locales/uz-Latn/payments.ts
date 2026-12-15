@@ -13,7 +13,7 @@ export default {
   step3Title: 'Admin tasdiqlaydi',
   step3Text: 'Admin chekni tekshirib, toʻlovni tasdiqlaydi. Shundan soʻng eʼloningiz chiqadi va Telegram orqali xabar olasiz.',
   historyTitle: 'Toʻlovlar tarixi',
-  feeExplain: 'Bir marta toʻlanadi. Topilgan buyum eʼlonlari bepul.',
+  feeExplain: 'Bir marta toʻlanadi. Topib olingan buyum eʼlonlari bepul.',
   chooseProvider: 'Toʻlov usuli',
   continue: 'Davom etish',
   providers: { CARD_TRANSFER: 'Kartaga pul oʻtkazish', SANDBOX: 'Sinov toʻlovi (ishlab chiqish)' },

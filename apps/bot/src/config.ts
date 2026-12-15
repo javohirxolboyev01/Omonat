@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
-import { LANGUAGES } from '@topdim/constants';
+import { LANGUAGES } from '@omonat/constants';
 
 /** Load the monorepo root .env in development (no dotenv dependency). Real env vars win. */
 export function loadDevEnv(): void {

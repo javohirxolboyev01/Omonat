@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Patch, Post } from '@nestjs/common';
-import { paginationSchema, type PaginationQuery } from '@topdim/validation';
+import { paginationSchema, type PaginationQuery } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { ZodQuery } from '../../common/decorators/zod.decorators';
 import { UuidPipe } from '../../common/pipes/parse-uuid.pipe';
