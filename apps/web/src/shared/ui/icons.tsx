@@ -37,6 +37,7 @@ export const BellIcon = make(<><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-
 export const ChatIcon = make(<path d="M4 5h16v11H8l-4 4z" />);
 export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />);
 export const ChevronLeftIcon = make(<path d="m15 6-6 6 6 6" />);
+export const ArrowLeftIcon = make(<path d="M19 12H5m6-6-6 6 6 6" />);
 export const ChevronDownIcon = make(<path d="m6 9 6 6 6-6" />);
 export const CloseIcon = make(<path d="M6 6l12 12M18 6 6 18" />);
 export const FilterIcon = make(<path d="M4 5h16M7 12h10M10 19h4" />);

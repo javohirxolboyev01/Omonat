@@ -25,6 +25,7 @@ import { cn } from '@/shared/lib/cn';
 import { formatDate, formatMoney, todayIso } from '@/shared/lib/format';
 import { getCurrentLocation, haptic, useMainButton } from '@/shared/lib/telegram';
 import {
+  ArrowLeftIcon,
   Button,
   Card,
   ChipGroup,
@@ -249,6 +250,7 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
             className="flex-1"
             onClick={() => setStep((s) => s - 1)}
             disabled={submitting}
+            leftIcon={<ArrowLeftIcon size={18} />}
           >
             {t('create:back')}
           </Button>
