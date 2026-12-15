@@ -45,7 +45,7 @@ describe('telegram wrapper outside Telegram', () => {
   it('boot, theme and haptics are safe no-ops', () => {
     expect(() => initTelegram()).not.toThrow();
     expect(() => applyTheme()).not.toThrow();
-    expect(['light', 'dark']).toContain(document.documentElement.dataset.theme);
+    expect(document.documentElement.dataset.theme).toBe('light');
     expect(() => {
       haptic.impact();
       haptic.success();
@@ -84,6 +84,8 @@ describe('telegram wrapper inside Telegram', () => {
       isVersionAtLeast: () => true,
       ready: vi.fn(),
       expand: vi.fn(),
+      setHeaderColor: vi.fn(),
+      setBackgroundColor: vi.fn(),
       onEvent: vi.fn(),
       openLink: vi.fn(),
       showConfirm: vi.fn((_m: string, cb: (ok: boolean) => void) => cb(false)),
@@ -95,8 +97,10 @@ describe('telegram wrapper inside Telegram', () => {
     expect(getStartParam()).toBe('lost');
     initTelegram();
     expect(app.ready).toHaveBeenCalled();
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    expect(document.documentElement.style.getPropertyValue('--tg-bg')).toBe('#111111');
+    // The app is always light and paints Telegram's chrome white, whatever the client theme is.
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(app.setHeaderColor).toHaveBeenCalledWith('#ffffff');
+    expect(app.setBackgroundColor).toHaveBeenCalledWith('#ffffff');
     openLink('https://example.com');
     expect(app.openLink).toHaveBeenCalledWith('https://example.com');
     await expect(confirmDialog('Sure?')).resolves.toBe(false);

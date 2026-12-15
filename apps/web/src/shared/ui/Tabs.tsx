@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn';
+import { haptic } from '../lib/telegram';
 
 export function Tabs<T extends string>({
   tabs,
@@ -12,7 +13,7 @@ export function Tabs<T extends string>({
   ariaLabel: string;
 }) {
   return (
-    <div role="tablist" aria-label={ariaLabel} className="no-scrollbar flex gap-1 overflow-x-auto rounded-xl bg-muted p-1">
+    <div role="tablist" aria-label={ariaLabel} className="no-scrollbar flex gap-1 overflow-x-auto rounded-2xl bg-muted p-1">
       {tabs.map((tab) => {
         const active = tab.value === value;
         return (
@@ -21,10 +22,13 @@ export function Tabs<T extends string>({
             role="tab"
             type="button"
             aria-selected={active}
-            onClick={() => onChange(tab.value)}
+            onClick={() => {
+              if (!active) haptic.selection();
+              onChange(tab.value);
+            }}
             className={cn(
-              'min-h-9 shrink-0 rounded-lg px-3 text-sm whitespace-nowrap transition',
-              active ? 'bg-surface font-semibold shadow-sm' : 'text-hint',
+              'pressable min-h-10 flex-1 shrink-0 rounded-xl px-3.5 text-sm font-semibold whitespace-nowrap',
+              active ? 'bg-surface text-brand-strong shadow-[0_1px_3px_rgba(20,35,28,0.12)]' : 'text-hint',
             )}
           >
             {tab.label}

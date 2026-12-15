@@ -1,5 +1,6 @@
-import type { Composer } from 'grammy';
-import { type DeepLink, parseDeepLink } from '@topdim/constants';
+import { join } from 'node:path';
+import { type Composer, InputFile } from 'grammy';
+import { type DeepLink, type Language, parseDeepLink } from '@topdim/constants';
 import type { BotContext, BotDeps } from '../context';
 import { listingKeyboard, mainMenuKeyboard, singleAppKeyboard, webAppUrl } from '../keyboards';
 import { HTML, replyIfRestricted } from './shared';
@@ -9,9 +10,33 @@ export function welcomeText(ctx: BotContext): string {
   return [ctx.t('start.greeting', { name }), ctx.t('start.intro'), `<i>${ctx.t('start.principles')}</i>`].join('\n\n');
 }
 
+/**
+ * The main menu is sent as a photo of the Niso 4:58 verse (HOME_VERSE) with the welcome text as its caption.
+ * The images are pre-rendered by scripts/render-verse-image.mjs; Russian/English users get the Latin one.
+ */
+const ASSETS_DIR = join(__dirname, '..', '..', 'assets');
+type VerseScript = 'uz-Latn' | 'uz-Cyrl';
+const verseFileIds = new Map<VerseScript, string>(); // Telegram file_id after the first upload
+
+function verseScript(lang: Language): VerseScript {
+  return lang === 'uz-Cyrl' ? 'uz-Cyrl' : 'uz-Latn';
+}
+
 export async function sendMainMenu(ctx: BotContext, deps: BotDeps, prefix?: string): Promise<void> {
   const text = prefix ? `${prefix}\n\n${welcomeText(ctx)}` : welcomeText(ctx);
-  await ctx.reply(text, { ...HTML, reply_markup: mainMenuKeyboard(ctx.t, deps.config) });
+  const reply_markup = mainMenuKeyboard(ctx.t, deps.config);
+  const script = verseScript(ctx.lang);
+  try {
+    const photo = verseFileIds.get(script) ?? new InputFile(join(ASSETS_DIR, `verse-${script}.png`));
+    const msg = await ctx.replyWithPhoto(photo, { caption: text, parse_mode: 'HTML', reply_markup });
+    const fileId = msg.photo?.at(-1)?.file_id;
+    if (fileId) verseFileIds.set(script, fileId);
+  } catch (err) {
+    // Never lose the menu over the picture: drop a stale file_id and fall back to plain text.
+    verseFileIds.delete(script);
+    deps.logger.warn({ err }, 'verse photo failed, sending text menu');
+    await ctx.reply(text, { ...HTML, reply_markup });
+  }
 }
 
 async function handleDeepLink(ctx: BotContext, deps: BotDeps, link: DeepLink): Promise<void> {

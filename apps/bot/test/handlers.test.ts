@@ -114,7 +114,9 @@ describe('error handling', () => {
   it('a failing Telegram call is caught and does not throw out of handleUpdate', async () => {
     const h = makeHarness();
     h.bot.api.config.use(async (prev, method, payload, signal) => {
-      if (method === 'sendMessage' && (payload as { text?: string }).text?.includes('TOPDIM')) throw new Error('boom');
+      const body = payload as { text?: string; caption?: string };
+      // Both the verse photo and its plain-text fallback fail.
+      if ((body.text ?? body.caption)?.includes('TOPDIM')) throw new Error('boom');
       return prev(method, payload, signal);
     });
     await expect(h.bot.handleUpdate(commandUpdate('/start'))).resolves.toBeUndefined();

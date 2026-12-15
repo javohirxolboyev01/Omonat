@@ -5,7 +5,7 @@ type Tone = 'neutral' | 'brand' | 'lost' | 'found' | 'danger' | 'warning' | 'suc
 
 const TONES: Record<Tone, string> = {
   neutral: 'bg-muted text-hint',
-  brand: 'bg-brand-soft text-brand-strong',
+  brand: 'bg-gold-soft text-[#8a6a1f]',
   lost: 'bg-lost-soft text-lost',
   found: 'bg-found-soft text-found',
   danger: 'bg-danger/10 text-danger',
@@ -15,7 +15,7 @@ const TONES: Record<Tone, string> = {
 
 export function Badge({ tone = 'neutral', icon, children, className }: { tone?: Tone; icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap', TONES[tone], className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-md px-1.5 py-[3px] text-[11px] leading-none font-bold tracking-wide whitespace-nowrap', TONES[tone], className)}>
       {icon}
       {children}
     </span>

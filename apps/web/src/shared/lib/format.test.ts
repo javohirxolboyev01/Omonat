@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatMoney } from './format';
+import { formatDate, formatMoney, formatRelative } from './format';
 
 describe('formatMoney', () => {
   it('formats UZS in all four languages', () => {
@@ -32,5 +32,27 @@ describe('formatDate', () => {
 
   it('returns an empty string for invalid input', () => {
     expect(formatDate('not a date', 'ru')).toBe('');
+  });
+});
+
+describe('formatRelative', () => {
+  const now = new Date('2026-12-15T12:00:00Z');
+  const ago = (sec: number) => new Date(now.getTime() - sec * 1000);
+
+  it('writes Uzbek Latin by hand instead of trusting Intl', () => {
+    expect(formatRelative(ago(20), 'uz-Latn', now)).toBe('hozirgina');
+    expect(formatRelative(ago(5 * 60), 'uz-Latn', now)).toBe('5 daqiqa oldin');
+    expect(formatRelative(ago(21 * 3600), 'uz-Latn', now)).toBe('21 soat oldin');
+    expect(formatRelative(ago(30 * 3600), 'uz-Latn', now)).toBe('kecha');
+    expect(formatRelative(ago(3 * 86400), 'uz-Latn', now)).toBe('3 kun oldin');
+  });
+
+  it('has Uzbek Cyrillic too', () => {
+    expect(formatRelative(ago(2 * 3600), 'uz-Cyrl', now)).toBe('2 соат олдин');
+    expect(formatRelative(ago(30 * 3600), 'uz-Cyrl', now)).toBe('кеча');
+  });
+
+  it('falls back to the date after a week', () => {
+    expect(formatRelative(ago(8 * 86400), 'uz-Latn', now)).toBe(formatDate(ago(8 * 86400), 'uz-Latn'));
   });
 });

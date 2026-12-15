@@ -66,14 +66,19 @@ export function makeHarness(
   );
   // Intercept every outgoing Bot API call — no network in tests.
   bot.api.config.use(async (_prev, method, payload) => {
-    calls.push({ method, payload: payload as Record<string, unknown> });
+    const p = payload as Record<string, unknown>;
+    // Photos carry their text as `caption`; expose it as `text` so assertions treat both kinds alike.
+    calls.push({ method, payload: method === 'sendPhoto' ? { ...p, text: p.caption } : p });
+    const message = { message_id: calls.length, date: 0, chat: { id: 1, type: 'private', first_name: 'x' } };
     const result =
       method === 'sendMessage'
-        ? { message_id: calls.length, date: 0, chat: { id: 1, type: 'private', first_name: 'x' } }
-        : true;
+        ? message
+        : method === 'sendPhoto'
+          ? { ...message, photo: [{ file_id: 'verse-file-id', file_unique_id: 'u', width: 1280, height: 720 }] }
+          : true;
     return { ok: true, result } as never;
   });
-  const sent = () => calls.filter((c) => c.method === 'sendMessage');
+  const sent = () => calls.filter((c) => c.method === 'sendMessage' || c.method === 'sendPhoto');
   return { bot, api, calls, sent, config };
 }
 

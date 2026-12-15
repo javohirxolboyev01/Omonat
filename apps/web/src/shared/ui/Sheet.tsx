@@ -45,7 +45,7 @@ export function Sheet({
   if (!open) return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-      <div className="animate-fade-in absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
+      <div className="animate-fade-in absolute inset-0 bg-[#0b1a13]/45 backdrop-blur-[2px]" onClick={onClose} aria-hidden="true" />
       <div
         ref={panel}
         role="dialog"
@@ -53,23 +53,24 @@ export function Sheet({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'animate-slide-up relative flex max-h-[88vh] w-full flex-col bg-surface shadow-xl focus:outline-none sm:max-w-lg sm:rounded-2xl',
-          variant === 'sheet' ? 'rounded-t-3xl pb-safe' : 'mx-4 rounded-2xl',
+          'animate-slide-up relative flex max-h-[88vh] w-full flex-col bg-surface shadow-[0_-12px_40px_-12px_rgba(11,26,19,0.35)] focus:outline-none sm:max-w-lg sm:rounded-3xl',
+          variant === 'sheet' ? 'rounded-t-[28px] pb-safe' : 'mx-4 rounded-3xl',
         )}
       >
-        <div className="flex items-center justify-between gap-2 border-b border-separator px-4 py-3">
-          <h2 className="text-base font-semibold">{title}</h2>
+        {variant === 'sheet' ? <span aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-[#dfe4de] sm:hidden" /> : null}
+        <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-2">
+          <h2 className="text-[18px] font-bold tracking-[-0.02em]">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('common:close')}
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-muted"
+            className="pressable flex h-10 w-10 items-center justify-center rounded-full bg-muted text-hint active:bg-[#e3e8e2]"
           >
             <CloseIcon size={20} />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-4 py-4">{children}</div>
-        {footer ? <div className="border-t border-separator px-4 py-3">{footer}</div> : null}
+        <div className="flex-1 overscroll-contain overflow-y-auto px-5 py-3">{children}</div>
+        {footer ? <div className="border-t border-separator px-5 py-3">{footer}</div> : null}
       </div>
     </div>,
     document.body,
@@ -108,7 +109,7 @@ export function ConfirmDialog({
       variant="dialog"
       footer={
         <div className="flex gap-2">
-          <button type="button" onClick={onCancel} className="min-h-11 flex-1 rounded-xl bg-muted text-[15px] font-medium">
+          <button type="button" onClick={onCancel} className="pressable min-h-12 flex-1 rounded-2xl bg-muted text-[15px] font-semibold">
             {cancelLabel}
           </button>
           <button
@@ -116,8 +117,8 @@ export function ConfirmDialog({
             onClick={onConfirm}
             disabled={loading}
             className={cn(
-              'min-h-11 flex-1 rounded-xl text-[15px] font-medium text-white disabled:opacity-50',
-              danger ? 'bg-red-600' : 'bg-brand',
+              'pressable min-h-12 flex-1 rounded-2xl text-[15px] font-semibold text-white disabled:opacity-50',
+              danger ? 'bg-danger' : 'bg-brand',
             )}
           >
             {confirmLabel}

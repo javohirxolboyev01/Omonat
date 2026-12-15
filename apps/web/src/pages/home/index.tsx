@@ -8,6 +8,7 @@ import { useCurrentUser } from '@/entities/user';
 import { SearchInput } from '@/features/search-listings';
 import { LostFoundChoice } from '@/widgets/bottom-navigation';
 import { CategoryGrid } from '@/widgets/category-grid';
+import { HomeVerse } from '@/widgets/home-verse';
 import { ListingStrip } from '@/widgets/listing-feed';
 import { Card, ChevronRightIcon, Section, ShieldIcon } from '@/shared/ui';
 
@@ -29,6 +30,8 @@ export function HomePage() {
         <h1 className="text-2xl font-extrabold tracking-tight">{t('home:greeting', { name: user?.firstName ?? '' })}</h1>
         <p className="text-sm text-hint">{t('home:tagline')}</p>
       </div>
+
+      <HomeVerse />
 
       <SearchInput
         value={q}

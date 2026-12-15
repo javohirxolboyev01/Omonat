@@ -4,7 +4,6 @@ import type { Language } from '@topdim/constants';
 import type { ListingSummary } from '@topdim/shared-types';
 import { useTranslation } from 'react-i18next';
 import { formatDate, formatRelative } from '@/shared/lib/format';
-import { cn } from '@/shared/lib/cn';
 import { CalendarIcon, ImageWithFallback, MapPinIcon, Skeleton } from '@/shared/ui';
 import { ListingStatusBadge, ListingTypeBadge, RewardBadge } from './badges';
 
@@ -26,13 +25,45 @@ export const ListingCard = memo(function ListingCard({
   const place = [listing.district?.name, listing.region.name].filter(Boolean).join(', ');
   const tile = layout === 'tile';
 
+  if (tile) {
+    return (
+      <Link
+        to={`/listings/${listing.id}`}
+        className="pressable group block w-[164px] shrink-0 overflow-hidden rounded-3xl border border-separator bg-surface"
+        aria-label={`${t(`listing:type.${listing.type}`)}: ${listing.title}`}
+      >
+        <div className="relative">
+          <ImageWithFallback
+            src={listing.coverImage?.thumbUrl}
+            alt={listing.title}
+            width={listing.coverImage?.width ?? undefined}
+            height={listing.coverImage?.height ?? undefined}
+            className="aspect-square w-full"
+          />
+          <span className="absolute top-2 left-2 flex gap-1">
+            <ListingTypeBadge type={listing.type} />
+          </span>
+          {listing.rewardEnabled ? (
+            <span className="absolute right-2 bottom-2">
+              <RewardBadge />
+            </span>
+          ) : null}
+        </div>
+        <div className="space-y-1 p-3">
+          <h3 className="line-clamp-2 min-h-[2.5em] text-[14px] leading-tight font-semibold">{listing.title}</h3>
+          <p className="flex items-center gap-1 truncate text-[12px] text-hint">
+            <MapPinIcon size={12} className="shrink-0" />
+            <span className="truncate">{place}</span>
+          </p>
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       to={`/listings/${listing.id}`}
-      className={cn(
-        'group block overflow-hidden rounded-2xl bg-surface transition hover:shadow-md focus-visible:shadow-md',
-        tile ? 'w-44 shrink-0' : 'flex gap-3 p-2.5',
-      )}
+      className="group -mx-2 flex gap-3.5 rounded-2xl px-2 py-3.5 transition-colors active:bg-muted"
       aria-label={`${t(`listing:type.${listing.type}`)}: ${listing.title}`}
     >
       <ImageWithFallback
@@ -40,30 +71,29 @@ export const ListingCard = memo(function ListingCard({
         alt={listing.title}
         width={listing.coverImage?.width ?? undefined}
         height={listing.coverImage?.height ?? undefined}
-        className={cn(tile ? 'aspect-[4/3] w-full' : 'h-24 w-24 shrink-0 rounded-xl')}
+        className="h-[104px] w-[104px] shrink-0 rounded-2xl border border-black/[0.04]"
       />
-      <div className={cn('min-w-0 flex-1', tile && 'p-2.5')}>
-        <div className="mb-1 flex flex-wrap items-center gap-1">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h3 className="line-clamp-2 text-[16px] leading-snug font-semibold tracking-[-0.01em]">{listing.title}</h3>
+        <p className="mt-1 flex min-w-0 items-center gap-1 text-[13px] text-hint">
+          <span className="truncate">{place}</span>
+          {listing.publishedAt ? (
+            <>
+              <span aria-hidden>·</span>
+              <span className="shrink-0">{formatRelative(listing.publishedAt, lang)}</span>
+            </>
+          ) : null}
+        </p>
+        <p className="mt-0.5 flex min-w-0 items-center gap-1 text-[13px] text-hint">
+          <CalendarIcon size={13} className="shrink-0" />
+          <span className="truncate">{listing.category.name}</span>
+          <span aria-hidden>·</span>
+          <span className="shrink-0">{formatDate(listing.eventDate, lang)}</span>
+        </p>
+        <div className="mt-auto flex flex-wrap items-center gap-1 pt-2">
           <ListingTypeBadge type={listing.type} />
           {listing.rewardEnabled ? <RewardBadge /> : null}
           {showStatus ? <ListingStatusBadge status={listing.status} /> : null}
-        </div>
-        <h3 className="line-clamp-2 text-[15px] leading-snug font-semibold">{listing.title}</h3>
-        <p className="truncate text-xs text-hint">{listing.category.name}</p>
-        <div className="mt-1 space-y-0.5 text-xs text-hint">
-          <p className="flex items-center gap-1 truncate">
-            <MapPinIcon size={13} className="shrink-0" />
-            <span className="truncate">{place}</span>
-          </p>
-          {!tile ? (
-            <p className="flex items-center gap-1">
-              <CalendarIcon size={13} className="shrink-0" />
-              <span>{formatDate(listing.eventDate, lang)}</span>
-              {listing.publishedAt ? (
-                <span className="ml-auto">{formatRelative(listing.publishedAt, lang)}</span>
-              ) : null}
-            </p>
-          ) : null}
         </div>
       </div>
     </Link>
@@ -73,22 +103,23 @@ export const ListingCard = memo(function ListingCard({
 export function ListingCardSkeleton({ layout = 'row' }: { layout?: 'row' | 'tile' }) {
   if (layout === 'tile') {
     return (
-      <div className="w-44 shrink-0 overflow-hidden rounded-2xl bg-surface">
-        <Skeleton className="aspect-[4/3] w-full rounded-none" />
-        <div className="space-y-2 p-2.5">
-          <Skeleton className="h-4 w-16" />
+      <div className="w-[164px] shrink-0 overflow-hidden rounded-3xl border border-separator bg-surface">
+        <Skeleton className="aspect-square w-full rounded-none" />
+        <div className="space-y-2 p-3">
           <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-3 w-2/3" />
         </div>
       </div>
     );
   }
   return (
-    <div className="flex gap-3 rounded-2xl bg-surface p-2.5">
-      <Skeleton className="h-24 w-24 rounded-xl" />
+    <div className="flex gap-3.5 py-3.5">
+      <Skeleton className="h-[104px] w-[104px] rounded-2xl" />
       <div className="flex-1 space-y-2 py-1">
-        <Skeleton className="h-4 w-20" />
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-3 w-2/3" />
+        <Skeleton className="h-3 w-1/2" />
+        <Skeleton className="mt-3 h-4 w-16" />
       </div>
     </div>
   );

@@ -60,7 +60,7 @@ export function SearchInput({
         (document.activeElement as HTMLElement | null)?.blur();
       }}
     >
-      <SearchIcon size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-hint" />
+      <SearchIcon size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-hint" />
       <input
         type="search"
         value={value}
@@ -76,7 +76,7 @@ export function SearchInput({
         role="combobox"
         maxLength={100}
         enterKeyHint="search"
-        className="min-h-12 w-full rounded-2xl border border-separator bg-surface pr-11 pl-11 text-[15px] placeholder:text-hint focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-[52px] w-full rounded-2xl border border-transparent bg-muted pr-12 pl-12 text-base caret-brand transition-[background-color,border-color,box-shadow] duration-150 placeholder:text-hint/80 focus:border-brand focus:bg-surface focus:shadow-[0_0_0_4px_rgba(15,138,95,0.12)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
       />
       {value ? (
         <button
@@ -86,13 +86,13 @@ export function SearchInput({
             onChange('');
             onCommit('');
           }}
-          className="absolute top-1/2 right-1.5 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-hint hover:bg-muted"
+          className="pressable absolute top-1/2 right-2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#e3e8e2] text-fg/70"
         >
           <CloseIcon size={18} />
         </button>
       ) : null}
       {showList ? (
-        <ul id={listId} role="listbox" className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-2xl bg-surface shadow-lg">
+        <ul id={listId} role="listbox" className="animate-fade-in absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-separator bg-surface shadow-[0_16px_40px_-16px_rgba(11,26,19,0.35)]">
           {items.map((s) => (
             <li key={`${s.text}-${s.categoryId ?? ''}`} role="option" aria-selected={false}>
               <button
@@ -103,7 +103,7 @@ export function SearchInput({
                   onCommit(s.text);
                   setFocused(false);
                 }}
-                className="flex min-h-11 w-full items-center gap-2 px-4 text-left text-[15px] hover:bg-muted"
+                className="flex min-h-12 w-full items-center gap-3 px-4 text-left text-[15px] hover:bg-muted active:bg-[#eaeee9]"
               >
                 <SearchIcon size={16} className="text-hint" />
                 {s.text}

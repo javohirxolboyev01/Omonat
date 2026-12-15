@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { api, isApiError, qk, setReauthenticate, errorMessage } from '@/shared/api';
 import { ENV, miniAppLink } from '@/shared/lib/env';
 import { setLanguage } from '@/shared/lib/i18n';
+import { hideSplash } from '@/shared/lib/splash';
 import { getInitData } from '@/shared/lib/telegram';
 import { Button, ErrorState, LogoMark, PageSpinner, ShieldIcon } from '@/shared/ui';
 import { useAuthStore } from './auth-store';
@@ -60,6 +61,11 @@ export function AuthGate({ children }: { children: ReactNode }) {
     void run();
     return () => setReauthenticate(null);
   }, [authenticate, run]);
+
+  // The launch splash covers the first sign-in; drop it once there is something to show.
+  useEffect(() => {
+    if (status !== 'loading') hideSplash();
+  }, [status]);
 
   if (status === 'authenticated') return <>{children}</>;
   if (status === 'loading') return <PageSpinner />;

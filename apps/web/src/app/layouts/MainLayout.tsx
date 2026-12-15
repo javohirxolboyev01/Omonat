@@ -15,7 +15,7 @@ export function MainLayout() {
     <div className="min-h-[var(--app-viewport-height,100dvh)] px-safe">
       <DeepLinkHandler />
       <Header />
-      <main className="mx-auto max-w-2xl px-4 pt-4 pb-[calc(5.5rem+var(--app-safe-bottom))]">
+      <main className="mx-auto max-w-2xl px-4 pt-4 pb-[calc(6.5rem+var(--app-safe-bottom))]">
         <ErrorBoundary key={location.pathname}>
           <Suspense fallback={<PageSpinner />}>
             <Outlet />

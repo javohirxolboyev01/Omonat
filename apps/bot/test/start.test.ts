@@ -23,6 +23,17 @@ describe('/start and deep links', () => {
     expect(b.find((x) => x.text === en['btn.support'])?.url).toBe('https://t.me/topdim_support');
   });
 
+  it('plain /start sends the verse picture with the welcome text as its caption', async () => {
+    const h = makeHarness();
+    await h.bot.handleUpdate(commandUpdate('/start'));
+    await h.bot.handleUpdate(commandUpdate('/start'));
+    const photos = h.calls.filter((c) => c.method === 'sendPhoto');
+    expect(photos).toHaveLength(2);
+    expect(photos[0]?.payload.caption).toContain('<b>TOPDIM</b>');
+    expect(photos[0]?.payload.parse_mode).toBe('HTML');
+    expect(photos[1]?.payload.photo).toBe('verse-file-id'); // re-uses Telegram's file_id, no second upload
+  });
+
   it('/start always re-syncs (bypasses the cache) so a returning user unblocks the bot', async () => {
     const h = makeHarness();
     await h.bot.handleUpdate(commandUpdate('/start'));

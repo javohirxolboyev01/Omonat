@@ -99,9 +99,10 @@ export function PaymentPage() {
     <div className="space-y-4">
       <PageHeader title={t('payments:pageTitle')} subtitle={l.title} />
       <Card className="space-y-2">
-        <div className="flex items-center justify-between text-lg font-bold">
-          <span>{t('payments:publicationFee')}</span>
-          <span>{formatMoney(fee, lang)}</span>
+        <div className="flex items-start justify-between gap-3 text-lg font-bold">
+          <span className="min-w-0">{t('payments:publicationFee')}</span>
+          {/* The amount never wraps: "5 000" and "so'm" stay on one line. */}
+          <span className="shrink-0 whitespace-nowrap text-brand-strong">{formatMoney(fee, lang)}</span>
         </div>
         <p className="text-sm text-hint">{t('payments:feeExplain')}</p>
       </Card>

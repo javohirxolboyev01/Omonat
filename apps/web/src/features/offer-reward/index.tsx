@@ -1,6 +1,6 @@
 import { BUSINESS_RULES, LIMITS } from '@topdim/constants';
 import { useTranslation } from 'react-i18next';
-import { FormField, GiftIcon, Input, Notice, Switch } from '@/shared/ui';
+import { FormField, GiftIcon, MoneyInput, Notice, Switch } from '@/shared/ui';
 
 /** Reminder shown wherever a reward is displayed or offered. */
 export function RewardNote() {
@@ -33,16 +33,12 @@ export function RewardFields({
       {enabled ? (
         <FormField label={t('create:rewardAmount')} hint={t('create:rewardAmountHint')} error={error}>
           {(p) => (
-            <Input
+            <MoneyInput
               {...p}
-              inputMode="numeric"
-              placeholder="100000"
-              value={amount ?? ''}
-              onChange={(e) => {
-                const digits = e.target.value.replace(/\D/g, '');
-                const n = digits ? Math.min(Number(digits), LIMITS.REWARD_MAX_UZS) : null;
-                onAmountChange(n);
-              }}
+              placeholder="100 000"
+              value={amount}
+              max={LIMITS.REWARD_MAX_UZS}
+              onValueChange={onAmountChange}
             />
           )}
         </FormField>

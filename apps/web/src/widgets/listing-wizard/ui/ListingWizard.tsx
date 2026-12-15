@@ -5,7 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { ApiError } from '@topdim/api-client';
 import { ListingType, type Language } from '@topdim/constants';
 import type { Category, ListingDetails, MediaItem } from '@topdim/shared-types';
-import { createListingSchema, type CreateListingData, type CreateListingInput } from '@topdim/validation';
+import {
+  createListingSchema,
+  type CreateListingData,
+  type CreateListingInput,
+} from '@topdim/validation';
 import { useTranslation } from 'react-i18next';
 import { buildCategoryTree, findCategory, useCategories } from '@/entities/category';
 import { regionName, usePreferredRegion, useRegions } from '@/entities/location';
@@ -20,7 +24,19 @@ import { applyFieldErrors, errorMessage } from '@/shared/api';
 import { cn } from '@/shared/lib/cn';
 import { formatDate, formatMoney, todayIso } from '@/shared/lib/format';
 import { getCurrentLocation, haptic, useMainButton } from '@/shared/lib/telegram';
-import { Button, Card, ChipGroup, FormField, Input, MapPinIcon, Notice, ShieldIcon, Textarea, toast } from '@/shared/ui';
+import {
+  Button,
+  Card,
+  ChipGroup,
+  DateField,
+  FormField,
+  Input,
+  MapPinIcon,
+  Notice,
+  ShieldIcon,
+  Textarea,
+  toast,
+} from '@/shared/ui';
 import { useDraftStore } from '../model/draft-store';
 import { buildSteps, STEP_FIELDS, stepForFields } from '../model/steps';
 
@@ -60,8 +76,12 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
   const saveDraft = useDraftStore((s) => s.save);
   const clearDraft = useDraftStore((s) => s.clear);
 
-  const [step, setStep] = useState(() => (editing ? 0 : Math.min(draft?.step ?? 0, steps.length - 1)));
-  const [media, setMedia] = useState<MediaItem[]>(() => (listing ? listing.media : (draft?.media ?? [])));
+  const [step, setStep] = useState(() =>
+    editing ? 0 : Math.min(draft?.step ?? 0, steps.length - 1),
+  );
+  const [media, setMedia] = useState<MediaItem[]>(() =>
+    listing ? listing.media : (draft?.media ?? []),
+  );
 
   const form: Form = useForm<CreateListingInput, unknown, CreateListingData>({
     resolver: zodResolver(createListingSchema),
@@ -80,7 +100,9 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
   // Keep the session draft in sync (create mode only).
   useEffect(() => {
     if (editing) return;
-    const sub = form.watch((values) => saveDraft(type, { values: values as Partial<CreateListingInput> }));
+    const sub = form.watch((values) =>
+      saveDraft(type, { values: values as Partial<CreateListingInput> }),
+    );
     return () => sub.unsubscribe();
   }, [editing, form, saveDraft, type]);
 
@@ -122,7 +144,12 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
             onSuccess: (saved) => {
               haptic.success();
               toast.success(t('create:saved'));
-              navigate(saved.status === 'PENDING_PAYMENT' ? `/listings/${saved.id}/pay` : `/listings/${saved.id}`, { replace: true });
+              navigate(
+                saved.status === 'PENDING_PAYMENT'
+                  ? `/listings/${saved.id}/pay`
+                  : `/listings/${saved.id}`,
+                { replace: true },
+              );
             },
             onError: onServerError,
           },
@@ -130,12 +157,18 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
         return;
       }
       create.mutate(
-        { input: data, draftId: draft?.draftId ?? null, onDraftCreated: (id) => saveDraft(type, { draftId: id }) },
+        {
+          input: data,
+          draftId: draft?.draftId ?? null,
+          onDraftCreated: (id) => saveDraft(type, { draftId: id }),
+        },
         {
           onSuccess: (saved) => {
             haptic.success();
             clearDraft(type);
-            toast.success(t(saved.status === 'PENDING_PAYMENT' ? 'create:submittedPay' : 'create:submitted'));
+            toast.success(
+              t(saved.status === 'PENDING_PAYMENT' ? 'create:submittedPay' : 'create:submitted'),
+            );
             navigate(flow.afterSubmit(saved.id, saved.status), { replace: true });
           },
           onError: onServerError,
@@ -173,11 +206,15 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
     <div className="space-y-4 pb-6">
       <div className="space-y-2 px-1">
         <p className="text-xs font-medium text-hint">
-          {t('create:stepOf', { step: step + 1, total: steps.length })} · {t(`create:steps.${current}`)}
+          {t('create:stepOf', { step: step + 1, total: steps.length })} ·{' '}
+          {t(`create:steps.${current}`)}
         </p>
         <div className="flex gap-1" aria-hidden="true">
           {steps.map((s, i) => (
-            <span key={s} className={cn('h-1 flex-1 rounded-full', i <= step ? 'bg-brand' : 'bg-separator')} />
+            <span
+              key={s}
+              className={cn('h-1 flex-1 rounded-full', i <= step ? 'bg-brand' : 'bg-separator')}
+            />
           ))}
         </div>
       </div>
@@ -189,17 +226,26 @@ export function ListingWizard({ type, listing }: { type: ListingType; listing?: 
         {current === 'photos' && (
           <div className="space-y-3">
             <h2 className="font-semibold">{t('create:photosTitle')}</h2>
-            <p className="text-sm text-hint">{t(type === ListingType.FOUND ? 'create:photosFoundHint' : 'create:photosLostHint')}</p>
+            <p className="text-sm text-hint">
+              {t(type === ListingType.FOUND ? 'create:photosFoundHint' : 'create:photosLostHint')}
+            </p>
             <PhotoUploader value={media} onChange={setMedia} />
           </div>
         )}
         {current === 'reward' && <RewardStep form={form} />}
-        {current === 'review' && <ReviewStep form={form} type={type} media={media} editing={editing} />}
+        {current === 'review' && (
+          <ReviewStep form={form} type={type} media={media} editing={editing} />
+        )}
       </Card>
 
       <div className="flex gap-2">
         {step > 0 ? (
-          <Button variant="secondary" className="flex-1" onClick={() => setStep((s) => s - 1)} disabled={submitting}>
+          <Button
+            variant="secondary"
+            className="flex-1"
+            onClick={() => setStep((s) => s - 1)}
+            disabled={submitting}
+          >
             {t('create:back')}
           </Button>
         ) : null}
@@ -218,15 +264,18 @@ function CategoryStep({ form }: { form: Form }) {
   const { data } = useCategories();
   const categoryId = useWatch({ control: form.control, name: 'categoryId' });
   const tree = buildCategoryTree(data ?? []);
-  const root = tree.find((c) => c.id === categoryId || c.children?.some((ch) => ch.id === categoryId));
+  const root = tree.find(
+    (c) => c.id === categoryId || c.children?.some((ch) => ch.id === categoryId),
+  );
   const error = form.formState.errors.categoryId?.message;
 
-  const select = (c: Category) => form.setValue('categoryId', c.id, { shouldValidate: true, shouldDirty: true });
+  const select = (c: Category) =>
+    form.setValue('categoryId', c.id, { shouldValidate: true, shouldDirty: true });
 
   return (
     <div className="space-y-4">
       <h2 className="font-semibold">{t('create:categoryTitle')}</h2>
-      <CategoryGrid selectedId={categoryId ?? null} onSelect={select} />
+      <CategoryGrid columns={3} selectedId={categoryId ?? null} onSelect={select} />
       {root?.children?.length ? (
         <div className="space-y-2">
           <p className="px-1 text-sm font-medium">{t('create:subcategory')}</p>
@@ -234,11 +283,18 @@ function CategoryStep({ form }: { form: Form }) {
             ariaLabel={t('create:subcategory')}
             value={categoryId}
             onChange={(v) => form.setValue('categoryId', v ?? root.id, { shouldValidate: true })}
-            options={[{ value: root.id, label: t('create:generalCategory') }, ...root.children.map((c) => ({ value: c.id, label: c.name }))]}
+            options={[
+              { value: root.id, label: t('create:generalCategory') },
+              ...root.children.map((c) => ({ value: c.id, label: c.name })),
+            ]}
           />
         </div>
       ) : null}
-      {root?.isSensitive ? <Notice tone="warning" icon={<ShieldIcon size={18} />}>{t('create:sensitiveCategory')}</Notice> : null}
+      {root?.isSensitive ? (
+        <Notice tone="warning" icon={<ShieldIcon size={18} />}>
+          {t('create:sensitiveCategory')}
+        </Notice>
+      ) : null}
       {error ? (
         <p className="text-xs text-danger" role="alert">
           {t(error, { defaultValue: t('validation:required') })}
@@ -251,16 +307,49 @@ function CategoryStep({ form }: { form: Form }) {
 function DetailsStep({ form, type }: { form: Form; type: ListingType }) {
   const { t } = useTranslation();
   const { errors } = form.formState;
+  const { data: categories } = useCategories();
+  const categoryId = useWatch({ control: form.control, name: 'categoryId' });
+  // A subcategory takes its root's example; unknown categories fall back to the generic one.
+  const picked = categories?.find((c) => c.id === categoryId);
+  const rootSlug = (picked?.parentId ? categories?.find((c) => c.id === picked.parentId) : picked)
+    ?.slug;
+  const titlePlaceholder = t(`create:titlePlaceholderByCategory.${rootSlug}.${type}`, {
+    defaultValue: t(`create:titlePlaceholder.${type}`),
+  });
+  const titleExample = t(`create:titleExampleByCategory.${rootSlug}.${type}`, {
+    defaultValue: t(`create:titleExample.${type}`),
+  });
   return (
     <div className="space-y-4">
       <h2 className="font-semibold">{t('create:detailsTitle')}</h2>
-      <FormField label={t('create:title')} error={errors.title?.message} hint={t(`create:titleHint.${type}`)} required>
-        {(p) => <Input {...p} {...form.register('title')} maxLength={120} placeholder={t(`create:titlePlaceholder.${type}`)} />}
+      <FormField
+        label={t('create:title')}
+        error={errors.title?.message}
+        hint={t(`create:titleHint.${type}`, { example: titleExample })}
+        required
+      >
+        {(p) => (
+          <Input
+            {...p}
+            {...form.register('title')}
+            maxLength={120}
+            placeholder={titlePlaceholder}
+          />
+        )}
       </FormField>
-      <FormField label={t('create:description')} error={errors.description?.message} hint={t('create:descriptionHint')} required>
+      <FormField
+        label={t('create:description')}
+        error={errors.description?.message}
+        hint={t('create:descriptionHint')}
+        required
+      >
         {(p) => <Textarea {...p} {...form.register('description')} rows={5} maxLength={3000} />}
       </FormField>
-      <FormField label={t('create:privateDetails')} error={errors.privateDetails?.message} hint={t(`create:privateDetailsHint.${type}`)}>
+      <FormField
+        label={t('create:privateDetails')}
+        error={errors.privateDetails?.message}
+        hint={t(`create:privateDetailsHint.${type}`)}
+      >
         {(p) => <Textarea {...p} {...form.register('privateDetails')} rows={3} maxLength={1000} />}
       </FormField>
       <Notice icon={<ShieldIcon size={18} />}>{t('create:privacyNote')}</Notice>
@@ -273,7 +362,10 @@ function LocationStep({ form, type }: { form: Form; type: ListingType }) {
   const setPreferredRegion = usePreferredRegion((s) => s.setRegionId);
   const [locating, setLocating] = useState(false);
   const { errors } = form.formState;
-  const [regionId, districtId, latitude] = useWatch({ control: form.control, name: ['regionId', 'districtId', 'latitude'] });
+  const [regionId, districtId, latitude] = useWatch({
+    control: form.control,
+    name: ['regionId', 'districtId', 'latitude'],
+  });
 
   const locate = async () => {
     setLocating(true);
@@ -300,11 +392,28 @@ function LocationStep({ form, type }: { form: Form; type: ListingType }) {
           if (v.regionId) setPreferredRegion(v.regionId);
         }}
       />
-      <FormField label={t('create:address')} error={errors.addressDescription?.message} hint={t('create:addressHint')}>
-        {(p) => <Input {...p} {...form.register('addressDescription')} maxLength={300} placeholder={t('create:addressPlaceholder')} />}
+      <FormField
+        label={t('create:address')}
+        error={errors.addressDescription?.message}
+        hint={t('create:addressHint')}
+      >
+        {(p) => (
+          <Input
+            {...p}
+            {...form.register('addressDescription')}
+            maxLength={300}
+            placeholder={t('create:addressPlaceholder')}
+          />
+        )}
       </FormField>
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="sm" leftIcon={<MapPinIcon size={16} />} loading={locating} onClick={() => void locate()}>
+        <Button
+          variant="outline"
+          size="sm"
+          leftIcon={<MapPinIcon size={16} />}
+          loading={locating}
+          onClick={() => void locate()}
+        >
           {latitude != null ? t('create:updateLocation') : t('create:useMyLocation')}
         </Button>
         {latitude != null ? (
@@ -325,7 +434,15 @@ function LocationStep({ form, type }: { form: Form; type: ListingType }) {
           <Controller
             control={form.control}
             name="eventDate"
-            render={({ field }) => <Input {...p} type="date" max={todayIso()} value={field.value ?? ''} onChange={field.onChange} onBlur={field.onBlur} />}
+            render={({ field }) => (
+              <DateField
+                a11y={p}
+                title={t(`create:eventDate.${type}`)}
+                max={todayIso()}
+                value={field.value}
+                onChange={(v) => field.onChange(v ?? '')}
+              />
+            )}
           />
         )}
       </FormField>
@@ -335,7 +452,10 @@ function LocationStep({ form, type }: { form: Form; type: ListingType }) {
 
 function RewardStep({ form }: { form: Form }) {
   const { t } = useTranslation();
-  const [enabled, amount] = useWatch({ control: form.control, name: ['rewardEnabled', 'rewardAmount'] });
+  const [enabled, amount] = useWatch({
+    control: form.control,
+    name: ['rewardEnabled', 'rewardAmount'],
+  });
   return (
     <div className="space-y-4">
       <h2 className="font-semibold">{t('create:rewardTitle')}</h2>
@@ -347,13 +467,25 @@ function RewardStep({ form }: { form: Form }) {
           form.setValue('rewardEnabled', v, { shouldDirty: true });
           if (!v) form.setValue('rewardAmount', null);
         }}
-        onAmountChange={(v) => form.setValue('rewardAmount', v, { shouldDirty: true, shouldValidate: true })}
+        onAmountChange={(v) =>
+          form.setValue('rewardAmount', v, { shouldDirty: true, shouldValidate: true })
+        }
       />
     </div>
   );
 }
 
-function ReviewStep({ form, type, media, editing }: { form: Form; type: ListingType; media: MediaItem[]; editing: boolean }) {
+function ReviewStep({
+  form,
+  type,
+  media,
+  editing,
+}: {
+  form: Form;
+  type: ListingType;
+  media: MediaItem[];
+  editing: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Language;
   const { data: categories } = useCategories();
@@ -365,7 +497,12 @@ function ReviewStep({ form, type, media, editing }: { form: Form; type: ListingT
     [t('common:category'), findCategory(categories, v.categoryId)?.name],
     [t('create:title'), v.title],
     [t('create:description'), v.description],
-    [t('common:region'), [regionName(regions, v.districtId), regionName(regions, v.regionId)].filter(Boolean).join(', ')],
+    [
+      t('common:region'),
+      [regionName(regions, v.districtId), regionName(regions, v.regionId)]
+        .filter(Boolean)
+        .join(', '),
+    ],
     [t('create:address'), v.addressDescription],
     [t(`create:eventDate.${type}`), v.eventDate ? formatDate(v.eventDate, lang) : null],
     [t('create:photosTitle'), t('create:photosCount', { count: media.length })],
@@ -373,7 +510,11 @@ function ReviewStep({ form, type, media, editing }: { form: Form; type: ListingT
   if (type === ListingType.LOST) {
     rows.push([
       t('listing:reward'),
-      v.rewardEnabled ? (v.rewardAmount ? formatMoney(v.rewardAmount, lang) : t('listing:rewardNegotiable')) : t('create:noReward'),
+      v.rewardEnabled
+        ? v.rewardAmount
+          ? formatMoney(v.rewardAmount, lang)
+          : t('listing:rewardNegotiable')
+        : t('create:noReward'),
     ]);
   }
 
@@ -398,12 +539,19 @@ function ReviewStep({ form, type, media, editing }: { form: Form; type: ListingT
         ) : null}
       </dl>
       {!editing ? (
-        <div className={cn('rounded-xl p-3', type === ListingType.LOST ? 'bg-lost-soft' : 'bg-found-soft')}>
+        <div
+          className={cn(
+            'rounded-xl p-3',
+            type === ListingType.LOST ? 'bg-lost-soft' : 'bg-found-soft',
+          )}
+        >
           <div className="flex items-center justify-between font-semibold">
             <span>{t('create:publicationFee')}</span>
             <span>{fee > 0 ? formatMoney(fee, lang) : t('create:free')}</span>
           </div>
-          <p className="mt-1 text-xs text-hint">{t(type === ListingType.LOST ? 'create:feeLostNote' : 'create:feeFoundNote')}</p>
+          <p className="mt-1 text-xs text-hint">
+            {t(type === ListingType.LOST ? 'create:feeLostNote' : 'create:feeFoundNote')}
+          </p>
         </div>
       ) : null}
       <p className="text-xs text-hint">{t('create:agreeRules')}</p>
