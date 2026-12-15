@@ -3,6 +3,7 @@ import { isLanguage, type Language } from '@omonat/constants';
 import i18n from 'i18next';
 import { ENV } from '../lib/env';
 import { createTokenStore } from './token-store';
+import { apiFetch } from './xhr-fetch';
 
 export const tokenStore = createTokenStore();
 
@@ -14,6 +15,7 @@ export function setReauthenticate(fn: (() => Promise<boolean>) | null): void {
 
 export const api = new ApiClient({
   baseUrl: ENV.apiBaseUrl,
+  fetchImpl: apiFetch,
   tokens: tokenStore,
   getLanguage: () => (isLanguage(i18n.language) ? (i18n.language as Language) : ENV.defaultLanguage),
   onSessionExpired: () => (reauthenticate ? reauthenticate() : Promise.resolve(false)),
