@@ -118,6 +118,20 @@ function toQueryString(query?: Query): string {
   return s ? `?${s}` : '';
 }
 
+/** True when a JWT access token expires within `marginSeconds`. An unreadable token counts as fresh: the 401 path handles it. */
+export function accessTokenExpiresSoon(token: string | undefined, marginSeconds = 30, nowMs = Date.now()): boolean {
+  if (!token) return false;
+  try {
+    const part = token.split('.')[1];
+    if (!part) return false;
+    const json = atob(part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '='));
+    const exp = (JSON.parse(json) as { exp?: unknown }).exp;
+    return typeof exp === 'number' && exp * 1000 - nowMs < marginSeconds * 1000;
+  } catch {
+    return false;
+  }
+}
+
 export class ApiClient {
   private refreshing: Promise<boolean> | null = null;
   private readonly fetchImpl: typeof fetch;
@@ -135,6 +149,12 @@ export class ApiClient {
     if (lang) headers['Accept-Language'] = lang;
     const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
     if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
+    // Refresh an access token that is about to expire before sending, not after a 401. For uploads
+    // this matters: the API rejects an expired token before reading the body, and iOS WebKit reports
+    // that early 401 as a network failure ("Load failed"), so the 401 retry below never runs.
+    if (auth && !retried && accessTokenExpiresSoon(this.opts.tokens.get()?.accessToken)) {
+      await this.refreshSession();
+    }
     const tokens = this.opts.tokens.get();
     if (auth && tokens) headers.Authorization = `Bearer ${tokens.accessToken}`;
 
@@ -148,6 +168,12 @@ export class ApiClient {
       });
     } catch (e) {
       if ((e as { name?: string }).name === 'AbortError') throw e;
+      // An upload cut off mid-body is usually an early rejection or a dropped mobile connection:
+      // refresh the session and send it once more.
+      if (isForm && !retried) {
+        if (auth && tokens) await this.refreshSession();
+        return this.request<T>(method, path, options, true);
+      }
       throw ApiError.network(e);
     }
 
