@@ -1,5 +1,7 @@
 import 'reflect-metadata';
 import { setDefaultResultOrder } from 'node:dns';
+import { existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { setDefaultAutoSelectFamily } from 'node:net';
 import { RequestMethod, VersioningType } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
@@ -29,6 +31,8 @@ async function bootstrap(): Promise<void> {
   if (hops > 0) app.set('trust proxy', hops);
   app.disable('x-powered-by');
 
+  serveWebApp(app);
+
   app.use(
     helmet({
       // The API serves JSON and images only.
@@ -53,6 +57,31 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
   await app.listen(config.get('API_PORT'), '0.0.0.0');
   app.get(Logger).log(`Omonat API listening on :${config.get('API_PORT')} (workers: ${config.get('WORKERS_ENABLED')})`);
+}
+
+/**
+ * In production the Mini App (apps/web/dist) is served by this process, so the whole product runs
+ * on one domain and the web calls the API same-origin. Registered before helmet: the API's strict
+ * CSP would block the page's scripts. Skipped when the web build is absent (local dev uses Vite).
+ */
+function serveWebApp(app: NestExpressApplication): void {
+  const dist = resolve(__dirname, '../../web/dist');
+  const indexHtml = join(dist, 'index.html');
+  if (!existsSync(indexHtml)) return;
+
+  app.useStaticAssets(dist, {
+    index: false,
+    setHeaders: (res, path) => {
+      // Vite puts content-hashed files in /assets; everything else may change between deploys.
+      res.setHeader('Cache-Control', path.includes('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    },
+  });
+  // Client-side routes: any other GET outside /api gets the SPA shell.
+  app.use((req: { method: string; path: string }, res: { setHeader(k: string, v: string): void; sendFile(p: string): void }, next: () => void) => {
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || req.path.startsWith('/api')) return next();
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(indexHtml);
+  });
 }
 
 bootstrap().catch((err: unknown) => {
