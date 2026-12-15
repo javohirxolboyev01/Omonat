@@ -3,16 +3,16 @@ import { formatDate, formatMoney, formatRelative } from './format';
 
 describe('formatMoney', () => {
   it('formats UZS in all four languages', () => {
-    expect(formatMoney(5000, 'uz-Latn')).toBe("5 000 so'm");
-    expect(formatMoney(5000, 'uz-Cyrl')).toBe('5 000 сўм');
-    expect(formatMoney(5000, 'ru')).toBe('5 000 сум');
-    expect(formatMoney(5000, 'en')).toBe('5 000 UZS');
+    expect(formatMoney(5000, 'uz-Latn')).toBe("5\u00a0000\u00a0so'm");
+    expect(formatMoney(5000, 'uz-Cyrl')).toBe('5\u00a0000\u00a0сўм');
+    expect(formatMoney(5000, 'ru')).toBe('5\u00a0000\u00a0сум');
+    expect(formatMoney(5000, 'en')).toBe('5\u00a0000\u00a0UZS');
   });
 
-  it('groups large amounts with regular spaces and drops fractions', () => {
-    expect(formatMoney(1250000, 'ru')).toBe('1 250 000 сум');
-    expect(formatMoney(999.6, 'en')).toBe('1 000 UZS');
-    expect(formatMoney(0, 'uz-Latn')).toBe("0 so'm");
+  it('groups large amounts with non-breaking spaces and drops fractions', () => {
+    expect(formatMoney(1250000, 'ru')).toBe('1\u00a0250\u00a0000\u00a0сум');
+    expect(formatMoney(999.6, 'en')).toBe('1\u00a0000\u00a0UZS');
+    expect(formatMoney(0, 'uz-Latn')).toBe("0\u00a0so'm");
   });
 });
 

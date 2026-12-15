@@ -19,8 +19,9 @@ const CURRENCY_SUFFIX: Record<Language, string> = {
 export function formatMoney(amount: number, lang: Language): string {
   const grouped = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 })
     .format(amount)
-    .replace(/[\u00a0\u202f]/g, ' ');
-  return `${grouped} ${CURRENCY_SUFFIX[lang]}`;
+    .replace(/[\u00a0\u202f\s]/g, '\u00a0');
+  // Non-breaking spaces: "5 000 so'm" never splits across lines.
+  return `${grouped}\u00a0${CURRENCY_SUFFIX[lang]}`;
 }
 
 function toDate(value: string | Date): Date {
