@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ErrorCode, MEDIA_DEFAULTS } from '@omonat/constants';
 import type { MediaItem } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
-import { api, errorMessage } from '@/shared/api';
+import { api, errorMessage, readBytes } from '@/shared/api';
 import { cn } from '@/shared/lib/cn';
 import { CameraIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageWithFallback, Spinner, toast } from '@/shared/ui';
 import { compressImage } from './compress';
@@ -11,6 +11,8 @@ import { precheckImageFile, validateImageFile } from './validate';
 interface PendingUpload {
   key: string;
   previewUrl: string;
+  /** 0..1 once pieces start arriving. */
+  progress?: number;
 }
 
 /**
@@ -61,7 +63,10 @@ export function PhotoUploader({
           toast.error(t(`errors:${invalid}`, { max }));
           continue;
         }
-        const media = await api.media.upload(small, small.name);
+        const bytes = await readBytes(small);
+        const media = await api.media.uploadInChunks(bytes, small.name, {
+          onProgress: (progress) => setPending((p) => p.map((x) => (x.key === key ? { ...x, progress } : x))),
+        });
         sessionUploads.current.add(media.id);
         onChange([...latest.current, media]);
       } catch (e) {
@@ -136,7 +141,11 @@ export function PhotoUploader({
           <div key={p.key} className="relative aspect-square overflow-hidden rounded-xl" aria-busy="true">
             <img src={p.previewUrl} alt="" className="h-full w-full object-cover opacity-50" />
             <div className="absolute inset-0 flex items-center justify-center text-white">
-              <Spinner />
+              {p.progress ? (
+                <span className="rounded-md bg-black/60 px-1.5 text-sm font-medium">{Math.round(p.progress * 100)}%</span>
+              ) : (
+                <Spinner />
+              )}
               <span className="sr-only">{t('create:uploading')}</span>
             </div>
           </div>

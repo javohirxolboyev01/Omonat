@@ -132,6 +132,29 @@ export function accessTokenExpiresSoon(token: string | undefined, marginSeconds 
   }
 }
 
+/** Below one 16 KB HTTP/2 frame: on iOS the first ~16 KB of a body went through, then it stalled. */
+const CHUNK_BYTES = 15 * 1024;
+const CHUNK_CONCURRENCY = 4;
+const CHUNK_ATTEMPTS = 4;
+const CHUNK_TIMEOUT_MS = 20_000;
+
+export interface ChunkedUploadOptions {
+  chunkSize?: number;
+  concurrency?: number;
+  /** Called with 0..1 as pieces arrive. */
+  onProgress?: (fraction: number) => void;
+}
+
+function randomUuid(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  const b = new Uint8Array(16);
+  crypto.getRandomValues(b);
+  b[6] = (b[6]! & 0x0f) | 0x40;
+  b[8] = (b[8]! & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
 export class ApiClient {
   private refreshing: Promise<boolean> | null = null;
   private readonly fetchImpl: typeof fetch;
@@ -148,7 +171,8 @@ export class ApiClient {
     const lang = this.opts.getLanguage?.();
     if (lang) headers['Accept-Language'] = lang;
     const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
-    if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
+    const isBinary = body instanceof ArrayBuffer;
+    if (body !== undefined && !isForm) headers['Content-Type'] = isBinary ? 'application/octet-stream' : 'application/json';
     // Refresh an access token that is about to expire before sending, not after a 401. For uploads
     // this matters: the API rejects an expired token before reading the body, and iOS WebKit reports
     // that early 401 as a network failure ("Load failed"), so the 401 retry below never runs.
@@ -163,7 +187,7 @@ export class ApiClient {
       res = await this.fetchImpl(`${this.opts.baseUrl}${path}${toQueryString(query)}`, {
         method,
         headers,
-        body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
+        body: body === undefined ? undefined : isForm || isBinary ? (body as BodyInit) : JSON.stringify(body),
         signal,
       });
     } catch (e) {
@@ -306,6 +330,45 @@ export class ApiClient {
       const form = new FormData();
       form.append('file', file, filename);
       return this.request<MediaItem>('POST', '/media/upload', { body: form });
+    },
+    /**
+     * Sends the photo as small pieces, a few at a time, each retried on its own. iOS Telegram WebView
+     * stalls on a large request body (a few KB/s, then the request is dropped) but sends small
+     * requests at once.
+     */
+    uploadInChunks: async (bytes: ArrayBuffer, filename: string, opts: ChunkedUploadOptions = {}) => {
+      const chunkSize = opts.chunkSize ?? CHUNK_BYTES;
+      const count = Math.max(1, Math.ceil(bytes.byteLength / chunkSize));
+      const uploadId = randomUuid();
+      let next = 0;
+      let done = 0;
+      const sendChunk = async (index: number) => {
+        const body = bytes.slice(index * chunkSize, (index + 1) * chunkSize);
+        for (let attempt = 1; ; attempt++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), CHUNK_TIMEOUT_MS);
+          try {
+            await this.request<void>('PUT', `/media/chunks/${uploadId}/${index}`, { body, signal: ctrl.signal });
+            return;
+          } catch (e) {
+            const retryable = !(e instanceof ApiError) || e.status === 0 || e.status === 429 || e.status >= 500;
+            if (!retryable || attempt >= CHUNK_ATTEMPTS) {
+              throw e instanceof ApiError ? e : ApiError.network(e);
+            }
+            await new Promise((r) => setTimeout(r, 500 * attempt));
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+      };
+      const worker = async () => {
+        while (next < count) {
+          await sendChunk(next++);
+          opts.onProgress?.(++done / count);
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(opts.concurrency ?? CHUNK_CONCURRENCY, count) }, worker));
+      return this.request<MediaItem>('POST', `/media/chunks/${uploadId}/complete`, { body: { count, filename } });
     },
     byId: (id: string) => this.get<MediaItem>(`/media/${id}`),
     remove: (id: string) => this.del<void>(`/media/${id}`),

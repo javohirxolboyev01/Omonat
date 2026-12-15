@@ -26,6 +26,8 @@ async function bootstrap(): Promise<void> {
 
   app.useBodyParser('json', { limit: '256kb' });
   app.useBodyParser('urlencoded', { extended: false, limit: '64kb' });
+  // Photo pieces for chunked uploads (PUT /media/chunks/:uploadId/:index).
+  app.useBodyParser('raw', { type: 'application/octet-stream', limit: '64kb' });
 
   const hops = config.get('TRUST_PROXY_HOPS');
   if (hops > 0) app.set('trust proxy', hops);

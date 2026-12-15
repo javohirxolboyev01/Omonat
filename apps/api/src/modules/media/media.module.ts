@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { MulterModule } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { AppConfig } from '../../config/app-config.service';
+import { MediaChunkStore } from './media-chunk.store';
 import { MediaController } from './media.controller';
 import { MediaUrlSigner } from './media-url.signer';
 import { MediaService } from './media.service';
@@ -17,7 +18,7 @@ import { MediaService } from './media.service';
     }),
   ],
   controllers: [MediaController],
-  providers: [MediaService, MediaUrlSigner],
+  providers: [MediaService, MediaUrlSigner, MediaChunkStore],
   exports: [MediaService, MediaUrlSigner],
 })
 export class MediaModule {}

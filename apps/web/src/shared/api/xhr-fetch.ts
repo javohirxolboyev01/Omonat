@@ -41,7 +41,7 @@ async function inMemoryForm(form: FormData): Promise<FormData> {
 }
 
 /** FileReader rather than Blob.arrayBuffer(): the latter is missing on older iOS WebViews. */
-function readBytes(blob: Blob): Promise<ArrayBuffer> {
+export function readBytes(blob: Blob): Promise<ArrayBuffer> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as ArrayBuffer);
