@@ -4,7 +4,8 @@ const shared = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   moduleFileExtensions: ['ts', 'js', 'json'],
-  transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json', isolatedModules: true }] },
+  // Transpile-only (fast; `pnpm typecheck` does the type checking) via isolatedModules in tsconfig.spec.json.
+  transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.spec.json' }] },
 };
 
 const config: Config = {

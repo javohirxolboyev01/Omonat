@@ -18,13 +18,18 @@ export class HealthController {
   /** Readiness: the database is reachable. */
   @Get('ready')
   async ready() {
+    let timer: NodeJS.Timeout | undefined;
     try {
       await Promise.race([
         this.prisma.$queryRaw`SELECT 1`,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000)),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('timeout')), 2000);
+        }),
       ]);
     } catch {
       throw new ServiceUnavailableException('database=down');
+    } finally {
+      clearTimeout(timer);
     }
     return { status: 'ok', database: 'up' };
   }

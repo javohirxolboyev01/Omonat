@@ -24,7 +24,8 @@ export function maskSensitiveText(text: string): string {
 export function looksLikeSecret(text: string): boolean {
   const digits = text.replace(/[\s-]/g, '');
   if (/\d{13,19}/.test(digits) && luhnValidAnywhere(digits)) return true;
-  if (/\b(pin|cvv|cvc|parol|пароль|пин|kod|код|sms)\b[^\n]{0,15}\d{3,8}/i.test(text)) return true;
+  // Unicode-aware word boundaries: `\b` treats Cyrillic letters as non-word characters, so it never matched "пароль"/"код".
+  if (/(?<![\p{L}\p{N}])(pin|cvv|cvc|parol|пароль|пин|kod|код|смс|sms)(?![\p{L}\p{N}])[^\n]{0,15}\d{3,8}/iu.test(text)) return true;
   return false;
 }
 
