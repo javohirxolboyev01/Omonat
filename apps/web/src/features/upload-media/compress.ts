@@ -1,9 +1,10 @@
+import { MEDIA_DEFAULTS } from '@omonat/constants';
 import { isAllowedType } from './validate';
 
-const MAX_SIDE = 1600;
-const QUALITY = 0.82;
-/** Below this size resizing is not worth the quality loss. */
-const SKIP_BELOW_BYTES = 300 * 1024;
+const MAX_SIDE = 2560;
+const QUALITY = 0.9;
+/** Never let a slow or stuck decoder keep the upload spinning: give up and send the original. */
+const COMPRESS_TIMEOUT_MS = 8000;
 
 type Drawable = { source: CanvasImageSource; width: number; height: number; release: () => void };
 
@@ -30,13 +31,26 @@ async function decode(file: File): Promise<Drawable> {
 }
 
 /**
- * Downscales and re-encodes a photo as JPEG in the browser before upload (phone photos are 3–15 MB; the
- * listing only needs ~1600px). Formats the API does not take (HEIC, empty type) are always converted.
- * Any failure falls back to the original file; validation after this step reports what is still wrong.
+ * Photos are uploaded as they are. Only when the API would reject the original (a format it does not
+ * take, such as HEIC, or a file over the size limit) is it re-encoded as JPEG in the browser.
+ * Any failure or timeout falls back to the original file; validation after this step reports what is
+ * still wrong.
  */
 export async function compressImage(file: File): Promise<File> {
   const mustConvert = !isAllowedType(file.type);
-  if (!mustConvert && file.size < SKIP_BELOW_BYTES) return file;
+  if (!mustConvert && file.size <= MEDIA_DEFAULTS.MAX_FILE_SIZE_BYTES) return file;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<File>((resolve) => {
+    timer = setTimeout(() => resolve(file), COMPRESS_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([reencode(file, mustConvert), timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function reencode(file: File, mustConvert: boolean): Promise<File> {
   try {
     const img = await decode(file);
     const scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height));
