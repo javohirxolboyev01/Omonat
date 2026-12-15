@@ -134,7 +134,7 @@ export function accessTokenExpiresSoon(token: string | undefined, marginSeconds 
 
 /** Below one 16 KB HTTP/2 frame: on iOS the first ~16 KB of a body went through, then it stalled. */
 const CHUNK_BYTES = 15 * 1024;
-const CHUNK_CONCURRENCY = 4;
+const CHUNK_CONCURRENCY = 6;
 const CHUNK_ATTEMPTS = 4;
 const CHUNK_TIMEOUT_MS = 20_000;
 

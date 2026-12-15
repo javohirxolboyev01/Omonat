@@ -1,8 +1,10 @@
-import { MEDIA_DEFAULTS } from '@omonat/constants';
 import { isAllowedType } from './validate';
 
-const MAX_SIDE = 2560;
-const QUALITY = 0.9;
+/** Telegram's own photo size: sharp on any phone screen, a few hundred KB at most. */
+const MAX_SIDE = 1280;
+const QUALITY = 0.8;
+/** Smaller files go as they are: re-encoding them would not make the upload noticeably faster. */
+const SEND_AS_IS_BYTES = 200 * 1024;
 /** Never let a slow or stuck decoder keep the upload spinning: give up and send the original. */
 const COMPRESS_TIMEOUT_MS = 8000;
 
@@ -31,14 +33,14 @@ async function decode(file: File): Promise<Drawable> {
 }
 
 /**
- * Photos are uploaded as they are. Only when the API would reject the original (a format it does not
- * take, such as HEIC, or a file over the size limit) is it re-encoded as JPEG in the browser.
+ * Shrinks photos to at most 1280 px JPEG before upload: phone uplinks to the API can be a few KB/s,
+ * so a 3 MB original would take minutes. Small files in a format the API takes go as they are.
  * Any failure or timeout falls back to the original file; validation after this step reports what is
  * still wrong.
  */
 export async function compressImage(file: File): Promise<File> {
   const mustConvert = !isAllowedType(file.type);
-  if (!mustConvert && file.size <= MEDIA_DEFAULTS.MAX_FILE_SIZE_BYTES) return file;
+  if (!mustConvert && file.size <= SEND_AS_IS_BYTES) return file;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<File>((resolve) => {
     timer = setTimeout(() => resolve(file), COMPRESS_TIMEOUT_MS);
