@@ -29,7 +29,7 @@ export function PageSpinner() {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-lg bg-muted', className)} aria-hidden="true" />;
+  return <div className={cn('animate-pulse rounded-xl bg-muted', className)} aria-hidden="true" />;
 }
 
 export function EmptyState({
@@ -45,8 +45,13 @@ export function EmptyState({
 }) {
   return (
     <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted text-hint">{icon ?? <BoxIcon />}</div>
-      <p className="text-base font-semibold">{title}</p>
+      <div className="relative flex h-20 w-20 items-center justify-center">
+        <span aria-hidden className="bg-girih absolute inset-0 rounded-full opacity-40" />
+        <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-separator bg-surface text-brand">
+          {icon ?? <BoxIcon />}
+        </span>
+      </div>
+      <p className="text-[17px] font-bold">{title}</p>
       {description ? <p className="max-w-xs text-sm text-hint">{description}</p> : null}
       {action}
     </div>
@@ -66,7 +71,7 @@ export function ErrorState({ message, onRetry }: { message?: string; onRetry?: (
         <button
           type="button"
           onClick={onRetry}
-          className="min-h-11 rounded-xl bg-muted px-4 text-[15px] font-medium hover:brightness-95"
+          className="pressable min-h-12 rounded-2xl bg-muted px-5 text-[15px] font-semibold"
         >
           {t('common:retry')}
         </button>
@@ -85,13 +90,13 @@ export function Notice({
   icon?: ReactNode;
 }) {
   const tones = {
-    info: 'bg-brand-soft text-fg',
+    info: 'bg-brand-soft text-fg border border-brand/10',
     warning: 'bg-lost-soft text-fg',
     success: 'bg-found-soft text-fg',
     danger: 'bg-danger/10 text-fg',
   } as const;
   return (
-    <div className={cn('flex gap-3 rounded-xl p-3 text-sm leading-relaxed', tones[tone])} role={tone === 'danger' ? 'alert' : 'note'}>
+    <div className={cn('flex gap-3 rounded-2xl p-3.5 text-sm leading-relaxed', tones[tone])} role={tone === 'danger' ? 'alert' : 'note'}>
       {icon ? <span className="mt-0.5 shrink-0">{icon}</span> : null}
       <div className="min-w-0">{children}</div>
     </div>

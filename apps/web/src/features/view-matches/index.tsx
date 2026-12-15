@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ListingMatch } from '@topdim/shared-types';
+import type { ListingMatch } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { ListingCard } from '@/entities/listing';
 import { api, errorMessage, qk } from '@/shared/api';

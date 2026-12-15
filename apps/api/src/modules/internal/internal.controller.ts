@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { Internal } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { ZodBody } from '../../common/decorators/zod.decorators';

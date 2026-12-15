@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { DEFAULT_SETTINGS, ErrorCode, SETTING_KEYS, type SettingKey, type SystemSettings } from '@topdim/constants';
-import type { AdminSetting } from '@topdim/shared-types';
-import { settingValueSchemas } from '@topdim/validation';
+import { DEFAULT_SETTINGS, ErrorCode, SETTING_KEYS, type SettingKey, type SystemSettings } from '@omonat/constants';
+import type { AdminSetting } from '@omonat/shared-types';
+import { settingValueSchemas } from '@omonat/validation';
 import type { Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { CacheService } from '../../infrastructure/cache/cache.service';

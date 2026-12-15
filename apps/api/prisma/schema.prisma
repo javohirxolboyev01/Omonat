@@ -1,4 +1,4 @@
-// TOPDIM database schema. PostgreSQL is the source of truth for all structured data.
+// Omonat database schema. PostgreSQL is the source of truth for all structured data.
 // Media bytes live in Telegram (see docs/storage.md); only identifiers and metadata are stored here.
 // Enums must stay in sync with packages/constants/src/enums.ts (enforced by enums-sync.spec.ts).
 
@@ -297,11 +297,13 @@ model Listing {
   latitude           Decimal?      @db.Decimal(9, 6)
   longitude          Decimal?      @db.Decimal(9, 6)
   eventDate          DateTime      @db.Date
+  /// "+998XXXXXXXXX". Public: shown on the listing so people can call the author. Null on listings made before it existed.
+  contactPhone       String?       @db.VarChar(16)
   status             ListingStatus @default(DRAFT)
   /// Never shown publicly. Used by the author to check ownership claims.
   privateDetails     String?       @db.VarChar(1000)
   rewardEnabled      Boolean       @default(false)
-  /// Whole UZS. The reward is settled directly between people; TOPDIM never handles it.
+  /// Whole UZS. The reward is settled directly between people; Omonat never handles it.
   rewardAmount       Int?
   rewardCurrency     String        @default("UZS") @db.VarChar(3)
   isModerated        Boolean       @default(false)

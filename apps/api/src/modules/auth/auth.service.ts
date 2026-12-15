@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { ErrorCode, languageFromTelegram, parseDeepLink, UserStatus } from '@topdim/constants';
-import type { AuthResponse, AuthTokens } from '@topdim/shared-types';
+import { ErrorCode, languageFromTelegram, parseDeepLink, UserStatus } from '@omonat/constants';
+import type { AuthResponse, AuthTokens } from '@omonat/shared-types';
 import type { User } from '@prisma/client';
 import { AppConfig } from '../../config/app-config.service';
 import { AppException } from '../../common/exceptions/app.exception';
@@ -28,7 +28,7 @@ export class AuthService {
   ) {}
 
   /**
-   * Exchange verified Telegram initData for TOPDIM tokens. The Telegram user id comes ONLY from
+   * Exchange verified Telegram initData for Omonat tokens. The Telegram user id comes ONLY from
    * the signed initData; nothing else the client sends is used as identity.
    */
   async loginWithTelegram(initData: string, meta: RequestMeta): Promise<AuthResponse> {

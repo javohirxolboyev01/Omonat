@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { UserRole } from '@topdim/constants';
+import type { UserRole } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { hasRole, useCurrentUser } from '@/entities/user';
 import { EmptyState, ShieldIcon } from '@/shared/ui';

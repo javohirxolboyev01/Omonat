@@ -1,5 +1,5 @@
 import type { InfiniteData } from '@tanstack/react-query';
-import type { ListingSummary, Paginated } from '@topdim/shared-types';
+import type { ListingSummary, Paginated } from '@omonat/shared-types';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListingCard, ListingCardSkeleton } from '@/entities/listing';
@@ -28,7 +28,7 @@ export function ListingFeed({
   const { t } = useTranslation();
   if (query.isLoading) {
     return (
-      <div className="space-y-2" aria-busy="true">
+      <div className="divide-y divide-separator" aria-busy="true">
         {Array.from({ length: 5 }, (_, i) => (
           <ListingCardSkeleton key={i} />
         ))}
@@ -46,7 +46,7 @@ export function ListingFeed({
         if (query.hasNextPage && !query.isFetchingNextPage) void query.fetchNextPage();
       }}
     >
-      <ul className="space-y-2">
+      <ul className="divide-y divide-separator">
         {items.map((l) => (
           <li key={l.id}>
             <ListingCard listing={l} showStatus={showStatus} />
@@ -78,7 +78,7 @@ export function ListingStrip({
     );
   }
   return (
-    <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto scroll-px-4 px-4 pb-1 [&>*]:snap-start">
       {isLoading
         ? Array.from({ length: 3 }, (_, i) => <ListingCardSkeleton key={i} layout="tile" />)
         : items?.length

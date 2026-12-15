@@ -1,5 +1,5 @@
-import { ListingType } from '@topdim/constants';
-import { SEARCH_SORTS, type SearchListingsInput, type SearchSort } from '@topdim/validation';
+import { ListingType } from '@omonat/constants';
+import { SEARCH_SORTS, type SearchListingsInput, type SearchSort } from '@omonat/validation';
 
 export type SearchFilters = Omit<SearchListingsInput, 'page' | 'pageSize'>;
 

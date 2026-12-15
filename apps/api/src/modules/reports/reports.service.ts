@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, ReportStatus } from '@topdim/constants';
-import type { ReportItem } from '@topdim/shared-types';
-import type { CreateReportInput } from '@topdim/validation';
+import { ErrorCode, ReportStatus } from '@omonat/constants';
+import type { ReportItem } from '@omonat/shared-types';
+import type { CreateReportInput } from '@omonat/validation';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';
 import { PrismaService } from '../../database/prisma/prisma.service';

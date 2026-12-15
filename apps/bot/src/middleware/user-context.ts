@@ -1,5 +1,5 @@
 import type { MiddlewareFn } from 'grammy';
-import { type Language, languageFromTelegram } from '@topdim/constants';
+import { type Language, languageFromTelegram } from '@omonat/constants';
 import type { SyncedUser } from '../api-client';
 import type { BotContext, BotDeps } from '../context';
 import { translator } from '../i18n';

@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Prisma, type NotificationType } from '@prisma/client';
-import type { NotificationItem, Paginated, UnreadCount } from '@topdim/shared-types';
+import type { NotificationItem, Paginated, UnreadCount } from '@omonat/shared-types';
 import { paginated, toSkipTake, type PageParams } from '../../common/utils/pagination';
 import { toLanguage } from '../../database/prisma/mappers';
 import { PrismaService } from '../../database/prisma/prisma.service';

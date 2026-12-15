@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Throttle } from '@nestjs/throttler';
-import { ErrorCode, MEDIA_SIZES, type MediaSize } from '@topdim/constants';
+import { ErrorCode, MEDIA_SIZES, type MediaSize } from '@omonat/constants';
 import type { Response } from 'express';
 import { CurrentUser, OptionalUser, Public, RawResponse } from '../../common/decorators/auth.decorators';
 import { AppException } from '../../common/exceptions/app.exception';

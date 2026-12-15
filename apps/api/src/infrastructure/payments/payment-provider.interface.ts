@@ -1,10 +1,10 @@
-import type { Language, PaymentProvider } from '@topdim/constants';
-import type { CardTransferDetails } from '@topdim/shared-types';
+import type { Language, PaymentProvider } from '@omonat/constants';
+import type { CardTransferDetails } from '@omonat/shared-types';
 import type { Payment } from '@prisma/client';
 
 /**
  * Payment provider abstraction. Business logic (PaymentsService, PaymentConfirmationService) never
- * depends on a concrete provider. Today TOPDIM uses a manual card transfer confirmed by an admin;
+ * depends on a concrete provider. Today Omonat uses a manual card transfer confirmed by an admin;
  * an online provider can be added later as another adapter without touching listing logic.
  */
 export interface PaymentProviderAdapter {

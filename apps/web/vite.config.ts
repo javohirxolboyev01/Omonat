@@ -13,10 +13,10 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@topdim/constants': pkg('constants'),
-      '@topdim/validation': pkg('validation'),
-      '@topdim/shared-types': pkg('shared-types'),
-      '@topdim/api-client': pkg('api-client'),
+      '@omonat/constants': pkg('constants'),
+      '@omonat/validation': pkg('validation'),
+      '@omonat/shared-types': pkg('shared-types'),
+      '@omonat/api-client': pkg('api-client'),
     },
     dedupe: ['zod', 'react', 'react-dom'],
   },

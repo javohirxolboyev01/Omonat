@@ -1,4 +1,4 @@
-import { ListingType } from '@topdim/constants';
+import { ListingType } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { useInfiniteListings } from '@/entities/listing';
 import { ListingFeed } from '@/widgets/listing-feed';

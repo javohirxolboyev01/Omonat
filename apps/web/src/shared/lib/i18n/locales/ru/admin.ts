@@ -2,7 +2,7 @@ import type { Dictionary } from '../../types';
 import type en from '../en/admin';
 
 export default {
-  title: 'Админка TOPDIM',
+  title: 'Админка Omonat',
   nav: {
     dashboard: 'Сводка',
     moderation: 'Модерация',

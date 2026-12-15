@@ -6,23 +6,23 @@
 const uzLatn = {
   'start.greeting': 'Assalomu alaykum, {name}! 👋',
   'start.intro':
-    '<b>TOPDIM</b> — Oʻzbekiston boʻylab yoʻqolgan va topilgan buyumlar uchun yagona platforma.\n\nBu yerda siz:\n• yoʻqotgan narsangiz haqida eʼlon bera olasiz;\n• topib olgan buyumning egasini topa olasiz;\n• mos eʼlonlarni qidirib, egasi bilan xavfsiz bogʻlana olasiz.',
-  'start.principles': 'Tamoyillarimiz: halollik, ishonch va topilgan narsani egasiga qaytarish.',
+    '<b>Omonat</b> («omonat» — egasiga qaytarilishi kerak boʻlgan narsa) — Oʻzbekiston boʻylab yoʻqolgan va topib olingan buyumlar uchun yagona platforma.\n\nBu yerda siz:\n• yoʻqotgan narsangiz haqida eʼlon bera olasiz;\n• topib olgan buyumning egasini topa olasiz;\n• mos eʼlonlarni qidirib, egasi bilan xavfsiz bogʻlana olasiz.',
+  'start.principles': 'Tamoyillarimiz: halollik, ishonch va topib olingan narsani egasiga qaytarish.',
   'start.invalidLink': 'Bu havola notoʻgʻri yoki eskirgan. Quyidagi tugmalar orqali davom etishingiz mumkin.',
   'start.lostIntro': 'Nimanidir yoʻqotdingizmi? Eʼlon yaratish uchun quyidagi tugmani bosing.',
   'start.foundIntro': 'Biror narsa topib oldingizmi? Eʼlon joylash bepul — quyidagi tugmani bosing.',
-  'start.searchIntro': 'Yoʻqolgan va topilgan buyumlarni qidirish uchun quyidagi tugmani bosing.',
+  'start.searchIntro': 'Yoʻqolgan va topib olingan buyumlarni qidirish uchun quyidagi tugmani bosing.',
   'start.listingIntro': '{typeLabel}: <b>{title}</b>\n📍 {region}\n\nEʼlonni toʻliq koʻrish uchun quyidagi tugmani bosing.',
   'start.listingUnavailable': 'Bu eʼlon topilmadi yoki hozircha mavjud emas.',
   'start.conversationIntro': 'Suhbatni ochish uchun quyidagi tugmani bosing.',
   'type.LOST': 'Yoʻqolgan',
-  'type.FOUND': 'Topilgan',
-  'btn.open': '📱 TOPDIMni ochish',
+  'type.FOUND': 'Topib olingan',
+  'btn.open': '📱 Omonatni ochish',
   'btn.lost': '😟 Narsamni yoʻqotdim',
   'btn.found': '🤲 Narsa topib oldim',
   'btn.search': '🔍 Qidirish',
   'btn.help': '❓ Yordam',
-  'btn.about': 'ℹ️ TOPDIM haqida',
+  'btn.about': 'ℹ️ Omonat haqida',
   'btn.support': '💬 Qoʻllab-quvvatlash',
   'btn.privacy': '🔒 Maxfiylik siyosati',
   'btn.openListing': '📄 Eʼlonni ochish',
@@ -32,9 +32,9 @@ const uzLatn = {
   'btn.cancel': '❌ Bekor qilish',
   'btn.back': '⬅️ Orqaga',
   'help.text':
-    '<b>TOPDIM qanday ishlaydi?</b>\n\n1️⃣ <b>Topilgan</b> buyum haqida eʼlon joylash — <b>bepul</b>.\n2️⃣ <b>Yoʻqolgan</b> buyum haqida eʼlon joylash — <b>{fee}</b>. Eʼlon toʻlov tasdiqlangandan keyingina eʼlon qilinadi.\n3️⃣ Tizim mos eʼlonlarni izlaydi va sizga xabar beradi.\n4️⃣ Buyum egasi oʻziga xos belgilarni aytib, egaligini tasdiqlaydi, soʻng qaytarish kelishiladi.\n\n<b>Mukofot</b> — ixtiyoriy. U egasi va topuvchi oʻrtasida bevosita kelishiladi va toʻlanadi. TOPDIM komissiyasi — <b>{commission}%</b>.\n\n<b>Xavfsizlik qoidalari:</b>\n• Hech kimga karta PIN-kodi, parol yoki SMS-kodni aytmang.\n• Uchrashuvni gavjum va xavfsiz joyda belgilang.\n• Buyumni berishdan oldin egasi ekanini tekshiring.\n• Shubhali eʼlonlar haqida shikoyat qiling.',
+    '<b>Omonat qanday ishlaydi?</b>\n\n1️⃣ <b>Topib olingan</b> buyum haqida eʼlon joylash — <b>bepul</b>.\n2️⃣ <b>Yoʻqolgan</b> buyum haqida eʼlon joylash — <b>{fee}</b>. Eʼlon toʻlov tasdiqlangandan keyingina eʼlon qilinadi.\n3️⃣ Tizim mos eʼlonlarni izlaydi va sizga xabar beradi.\n4️⃣ Buyum egasi oʻziga xos belgilarni aytib, egaligini tasdiqlaydi, soʻng qaytarish kelishiladi.\n\n<b>Mukofot</b> — ixtiyoriy. U egasi va topuvchi oʻrtasida bevosita kelishiladi va toʻlanadi. Omonat komissiyasi — <b>{commission}%</b>.\n\n<b>Xavfsizlik qoidalari:</b>\n• Hech kimga karta PIN-kodi, parol yoki SMS-kodni aytmang.\n• Uchrashuvni gavjum va xavfsiz joyda belgilang.\n• Buyumni berishdan oldin egasi ekanini tekshiring.\n• Shubhali eʼlonlar haqida shikoyat qiling.',
   'about.text':
-    '<b>TOPDIM</b> — yoʻqolgan narsalarni egasiga qaytarishga yordam beruvchi xizmat.\n\nTOPDIM halollik, omonatdorlik va boshqalar mulkini hurmat qilish kabi axloqiy qadriyatlar asosida yaratilgan. Xizmat dini va kelib chiqishidan qatʼi nazar, hamma uchun ochiq.\n\n• Topilgan buyum haqida eʼlon — bepul.\n• Yoʻqolgan buyum haqida eʼlon — {fee}.\n• Mukofotdan komissiya — {commission}%.',
+    '<b>Omonat</b> («omonat» — egasiga qaytarilishi kerak boʻlgan narsa) — yoʻqolgan narsalarni egasiga qaytarishga yordam beruvchi xizmat.\n\nOmonat halollik, omonatdorlik va boshqalar mulkini hurmat qilish kabi axloqiy qadriyatlar asosida yaratilgan. Xizmat dini va kelib chiqishidan qatʼi nazar, hamma uchun ochiq.\n\n• Topib olingan buyum haqida eʼlon — bepul.\n• Yoʻqolgan buyum haqida eʼlon — {fee}.\n• Mukofotdan komissiya — {commission}%.',
   'support.text':
     'Savol, taklif yoki muammo boʻlsa, qoʻllab-quvvatlash xizmatiga yozing: @{username}\n\nImkon qadar tezroq javob beramiz.',
   'privacy.text':
@@ -52,13 +52,13 @@ const uzLatn = {
   'error.generic': 'Nimadir xato ketdi. Iltimos, birozdan soʻng qayta urinib koʻring.',
   'error.rateLimited': 'Soʻrovlar juda koʻp. Iltimos, biroz kuting.',
   'command.start': 'Botni ishga tushirish',
-  'command.help': 'TOPDIM qanday ishlaydi',
-  'command.about': 'TOPDIM haqida',
+  'command.help': 'Omonat qanday ishlaydi',
+  'command.about': 'Omonat haqida',
   'command.support': 'Qoʻllab-quvvatlash',
   'command.privacy': 'Maxfiylik siyosati',
   'command.language': 'Tilni oʻzgartirish',
   'command.phone': 'Telefon raqamni ulashish',
-  'menu.button': 'TOPDIM',
+  'menu.button': 'Omonat',
   'currency.uzs': 'soʻm',
 } as const;
 

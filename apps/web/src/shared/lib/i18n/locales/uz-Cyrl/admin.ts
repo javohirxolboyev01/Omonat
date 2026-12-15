@@ -2,7 +2,7 @@ import type { Dictionary } from '../../types';
 import type en from '../en/admin';
 
 export default {
-  title: 'TOPDIM бошқаруви',
+  title: 'Omonat бошқаруви',
   nav: {
     dashboard: 'Панел',
     moderation: 'Модерация',
@@ -25,7 +25,7 @@ export default {
     paymentsToReview: 'Текшириладиган тўловлар',
     activeListings: 'Фаол эълонлар',
     lostListings: 'Йўқолган эълонлари',
-    foundListings: 'Топилган эълонлари',
+    foundListings: 'Топиб олинган эълонлари',
     resolved: 'Қайтарилган',
     matches: 'Мосликлар (тасдиқланган / жами)',
     users: 'Фойдаланувчилар',

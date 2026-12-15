@@ -1,4 +1,4 @@
-import { ListingType } from '@topdim/constants';
+import { ListingType } from '@omonat/constants';
 import { TypeFeedPage } from '@/pages/lost';
 
 export function FoundPage() {

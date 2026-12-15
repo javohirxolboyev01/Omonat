@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ClaimStatus, compactUuid, ErrorCode, ListingType, type Language } from '@topdim/constants';
+import { ClaimStatus, compactUuid, ErrorCode, ListingType, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { ListingStatusBadge, ListingTypeBadge, useListing, useSimilarListings } from '@/entities/listing';
 import { PublicUserCard } from '@/entities/user';
 import { FavoriteButton } from '@/features/add-favorites';
-import { ContactRequestSheet } from '@/features/contact-owner';
 import { RewardNote } from '@/features/offer-reward';
 import { ReportDialog } from '@/features/report-listing';
 import { ClaimForm, ClaimStatusBadge } from '@/features/verify-ownership';
@@ -18,15 +17,18 @@ import {
   Button,
   CalendarIcon,
   Card,
+  ChatIcon,
   EmptyState,
   ErrorState,
   FlagIcon,
   GiftIcon,
   IconButton,
   MapPinIcon,
+  PhoneIcon,
   Section,
   ShareIcon,
   Skeleton,
+  formatUzPhone,
 } from '@/shared/ui';
 import { Gallery } from './ui/Gallery';
 import { OwnerPanel } from './ui/OwnerPanel';
@@ -39,7 +41,6 @@ export function ListingDetailsPage() {
   const { data: listing, isLoading, isError, error, refetch } = useListing(id);
   const similar = useSimilarListings(listing && !listing.isOwner ? id : undefined);
   const [reportOpen, setReportOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [claimOpen, setClaimOpen] = useState(false);
 
   const isFound = listing?.type === ListingType.FOUND;
@@ -52,10 +53,10 @@ export function ListingDetailsPage() {
     : isFound
       ? t('listing:thisIsMine')
       : t('listing:iFoundIt');
+  const openChat = () => navigate(hasConversation ? `/conversations/${listing!.viewerConversationId}` : `/listings/${listing!.id}/chat`);
   const primaryAction = () => {
-    if (hasConversation) navigate(`/conversations/${listing!.viewerConversationId}`);
-    else if (isFound) setClaimOpen(true);
-    else setContactOpen(true);
+    if (hasConversation || !isFound) openChat();
+    else setClaimOpen(true);
   };
   const native = useMainButton({
     text: primaryLabel,
@@ -141,6 +142,33 @@ export function ListingDetailsPage() {
       <Card className="space-y-3">
         <h2 className="text-sm font-medium text-hint">{t(`listing:postedBy.${listing.type}`)}</h2>
         <PublicUserCard user={listing.author} />
+        {canAct ? (
+          <Button block variant="outline" leftIcon={<ChatIcon size={18} />} onClick={openChat}>
+            {hasConversation ? t('conversations:open') : t('listing:writeInChat')}
+          </Button>
+        ) : null}
+        {listing.contactPhone ? (
+          <div className="space-y-2 border-t border-separator pt-3">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs text-hint">{t('listing:contactPhone')}</p>
+                <p className="font-semibold whitespace-nowrap tabular-nums" translate="no">
+                  {formatUzPhone(listing.contactPhone)}
+                </p>
+              </div>
+              {!listing.isOwner ? (
+                <a
+                  href={`tel:${listing.contactPhone}`}
+                  className="pressable inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl bg-brand px-4 font-semibold text-white"
+                >
+                  <PhoneIcon size={18} />
+                  {t('listing:call')}
+                </a>
+              ) : null}
+            </div>
+            {!listing.isOwner ? <p className="text-xs text-hint">{t('listing:callSafety')}</p> : null}
+          </div>
+        ) : null}
       </Card>
 
       {listing.isOwner && listing.ownerView ? <OwnerPanel listing={listing} /> : null}
@@ -182,7 +210,6 @@ export function ListingDetailsPage() {
       </p>
 
       <ReportDialog open={reportOpen} onClose={() => setReportOpen(false)} target={{ listingId: listing.id }} />
-      <ContactRequestSheet open={contactOpen} onClose={() => setContactOpen(false)} listingId={listing.id} />
       <ClaimForm open={claimOpen} onClose={() => setClaimOpen(false)} listingId={listing.id} fields={listing.verificationFields} />
     </div>
   );

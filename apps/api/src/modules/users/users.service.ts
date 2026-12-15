@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, UserStatus } from '@topdim/constants';
-import type { CurrentUser, PublicUser } from '@topdim/shared-types';
-import type { UpdateMeInput } from '@topdim/validation';
+import { ErrorCode, UserStatus } from '@omonat/constants';
+import type { CurrentUser, PublicUser } from '@omonat/shared-types';
+import type { UpdateMeInput } from '@omonat/validation';
 import { AppException } from '../../common/exceptions/app.exception';
 import { toDbLanguage } from '../../database/prisma/mappers';
 import { UserSessionService } from '../auth/user-session.service';

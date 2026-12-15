@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, RegionType, type Language } from '@topdim/constants';
-import type { AdminCategory, Region } from '@topdim/shared-types';
-import type { UpsertCategoryInput, UpsertRegionInput } from '@topdim/validation';
+import { ErrorCode, RegionType, type Language } from '@omonat/constants';
+import type { AdminCategory, Region } from '@omonat/shared-types';
+import type { UpsertCategoryInput, UpsertRegionInput } from '@omonat/validation';
 import type { Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { PrismaService } from '../../database/prisma/prisma.service';

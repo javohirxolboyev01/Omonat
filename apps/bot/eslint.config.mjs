@@ -1,1 +1,1 @@
-export { default } from '@topdim/eslint-config';
+export { default } from '@omonat/eslint-config';

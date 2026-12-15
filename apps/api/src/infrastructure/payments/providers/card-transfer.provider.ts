@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { PaymentProvider } from '@topdim/constants';
-import type { CardTransferDetails } from '@topdim/shared-types';
+import { PaymentProvider } from '@omonat/constants';
+import type { CardTransferDetails } from '@omonat/shared-types';
 import type { Payment } from '@prisma/client';
 import { AppConfig } from '../../../config/app-config.service';
 import type { PaymentProviderAdapter } from '../payment-provider.interface';

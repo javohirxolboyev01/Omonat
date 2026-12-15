@@ -1,4 +1,4 @@
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { initI18n, setLanguage } from '@/shared/lib/i18n';
 
 /** Loads real translations for component tests. */

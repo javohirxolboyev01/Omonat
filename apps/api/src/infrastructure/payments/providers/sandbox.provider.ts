@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PaymentProvider } from '@topdim/constants';
+import { PaymentProvider } from '@omonat/constants';
 import { AppConfig } from '../../../config/app-config.service';
 import type { PaymentProviderAdapter } from '../payment-provider.interface';
 

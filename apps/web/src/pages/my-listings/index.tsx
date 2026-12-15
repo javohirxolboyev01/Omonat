@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ListingStatus } from '@topdim/constants';
+import { ListingStatus } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { useMyListings } from '@/entities/listing';
 import { ListingFeed } from '@/widgets/listing-feed';

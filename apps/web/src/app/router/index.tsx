@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
-import { UserRole } from '@topdim/constants';
+import { UserRole } from '@omonat/constants';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { MainLayout } from '../layouts/MainLayout';
 import { RequireRole } from '../guards/RequireRole';
@@ -24,6 +24,7 @@ const FavoritesPage = page(() => import('@/pages/favorites'), 'FavoritesPage');
 const NotificationsPage = page(() => import('@/pages/notifications'), 'NotificationsPage');
 const ConversationsPage = page(() => import('@/pages/conversations'), 'ConversationsPage');
 const ConversationPage = page(() => import('@/pages/conversations'), 'ConversationPage');
+const NewChatPage = page(() => import('@/pages/conversations'), 'NewChatPage');
 const ClaimsPage = page(() => import('@/pages/claims'), 'ClaimsPage');
 const ProfilePage = page(() => import('@/pages/profile'), 'ProfilePage');
 const SettingsPage = page(() => import('@/pages/settings'), 'SettingsPage');
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: 'listings/:id', element: <ListingDetailsPage /> },
       { path: 'listings/:id/edit', element: <EditListingPage /> },
       { path: 'listings/:id/pay', element: <PaymentPage /> },
+      { path: 'listings/:id/chat', element: <NewChatPage /> },
       { path: 'create/:kind', element: <CreateListingPage /> },
       { path: 'my-listings', element: <MyListingsPage /> },
       { path: 'favorites', element: <FavoritesPage /> },

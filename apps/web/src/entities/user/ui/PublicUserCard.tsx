@@ -1,5 +1,5 @@
-import type { PublicUser } from '@topdim/shared-types';
-import type { Language } from '@topdim/constants';
+import type { PublicUser } from '@omonat/shared-types';
+import type { Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { Avatar, Badge, ShieldIcon } from '@/shared/ui';
 import { formatDate } from '@/shared/lib/format';

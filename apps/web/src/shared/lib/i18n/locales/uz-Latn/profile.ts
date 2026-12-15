@@ -12,6 +12,6 @@ export default {
   phoneSaved: 'Telefon raqami saqlandi. Suhbatda ulashmaguningizcha u yopiq qoladi.',
   phoneUnsupported: 'Raqamni ulashish uchun Telegramʼni yangilang.',
   telegramNotifications: 'Telegram bildirishnomalari',
-  telegramNotificationsHint: 'TOPDIM botidan mosliklar, xabarlar va eʼlon yangiliklari.',
-  dataNote: 'Biz faqat TOPDIM ishlashi uchun zarur maʼlumotlarni saqlaymiz. Batafsil — maxfiylik siyosatida.',
+  telegramNotificationsHint: 'Omonat botidan mosliklar, xabarlar va eʼlon yangiliklari.',
+  dataNote: 'Biz faqat Omonat ishlashi uchun zarur maʼlumotlarni saqlaymiz. Batafsil — maxfiylik siyosatida.',
 } satisfies Dictionary<typeof en>;

@@ -12,7 +12,7 @@ describe('/start and deep links', () => {
     await h.bot.handleUpdate(commandUpdate('/start'));
     expect(h.api.syncUser).toHaveBeenCalledWith(expect.objectContaining({ id: 42, first_name: 'Aziza' }));
     const [msg] = h.sent();
-    expect(msg?.payload.text).toContain('<b>TOPDIM</b>');
+    expect(msg?.payload.text).toContain('<b>Omonat</b>');
     expect(msg?.payload.parse_mode).toBe('HTML');
     const b = buttons(msg);
     expect(b.find((x) => x.text === en['btn.open'])?.web_app?.url).toBe('https://app.topdim.test');
@@ -21,6 +21,17 @@ describe('/start and deep links', () => {
     expect(b.find((x) => x.text === en['btn.search'])?.web_app?.url).toBe('https://app.topdim.test?startapp=search');
     expect(b.find((x) => x.text === en['btn.help'])?.callback_data).toBe('help');
     expect(b.find((x) => x.text === en['btn.support'])?.url).toBe('https://t.me/topdim_support');
+  });
+
+  it('plain /start sends the verse picture with the welcome text as its caption', async () => {
+    const h = makeHarness();
+    await h.bot.handleUpdate(commandUpdate('/start'));
+    await h.bot.handleUpdate(commandUpdate('/start'));
+    const photos = h.calls.filter((c) => c.method === 'sendPhoto');
+    expect(photos).toHaveLength(2);
+    expect(photos[0]?.payload.caption).toContain('<b>Omonat</b>');
+    expect(photos[0]?.payload.parse_mode).toBe('HTML');
+    expect(photos[1]?.payload.photo).toBe('verse-file-id'); // re-uses Telegram's file_id, no second upload
   });
 
   it('/start always re-syncs (bypasses the cache) so a returning user unblocks the bot', async () => {

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import {
   notificationTarget,

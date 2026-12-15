@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { ConversationStatus, ErrorCode, ListingStatus, ListingType, NotificationType, type Language } from '@topdim/constants';
-import type { ConversationDetails, ConversationMessage, ConversationParticipant, ConversationSummary } from '@topdim/shared-types';
-import type { ConversationActionInput, CreateConversationInput } from '@topdim/validation';
+import { ConversationStatus, ErrorCode, ListingStatus, NotificationType, type Language } from '@omonat/constants';
+import type { ConversationDetails, ConversationMessage, ConversationParticipant, ConversationSummary } from '@omonat/shared-types';
+import type { ConversationActionInput, CreateConversationInput } from '@omonat/validation';
 import type { Conversation, ConversationMessage as DbMessage, Listing, Media, User } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';
@@ -47,16 +47,17 @@ export class ConversationsService {
     private readonly signer: MediaUrlSigner,
   ) {}
 
-  /** Contact request about a LOST listing ("I think I found your item"). Found items go through ownership claims. */
+  /**
+   * Opens a chat with the author of any listing (lost or found), straight from the listing page.
+   * The chat is active at once: no accept step. Owners can still close or block it, and report the sender.
+   * Found items additionally have ownership claims ("this is mine") for the verified handover.
+   */
   async create(user: AuthenticatedUser, input: CreateConversationInput, lang: Language): Promise<ConversationDetails> {
     const listing = await this.prisma.listing.findUnique({ where: { id: input.listingId } });
     if (!listing || (listing.status !== ListingStatus.ACTIVE && listing.status !== ListingStatus.MATCHED)) {
       throw AppException.notFound(ErrorCode.LISTING_NOT_FOUND);
     }
     if (listing.userId === user.id) throw AppException.badRequest(ErrorCode.CANNOT_CONTACT_OWN_LISTING);
-    if (listing.listingType === ListingType.FOUND) {
-      throw AppException.badRequest(ErrorCode.CLAIM_NOT_ALLOWED, 'Use an ownership claim to contact the finder');
-    }
     await this.assertNotBlocked(listing.userId, user.id);
     this.assertNoSecrets(input.message);
 
@@ -67,6 +68,10 @@ export class ConversationsService {
       if (existing.status === ConversationStatus.DECLINED || existing.status === ConversationStatus.BLOCKED) {
         throw AppException.forbidden(ErrorCode.CONVERSATION_CLOSED);
       }
+      // A request made before chats opened directly: it becomes a normal chat. Closed chats stay closed.
+      if (existing.status === ConversationStatus.PENDING) {
+        await this.prisma.conversation.update({ where: { id: existing.id }, data: { status: ConversationStatus.ACTIVE } });
+      }
       await this.send(user, existing.id, input.message);
       return this.details(user, existing.id, lang);
     }
@@ -76,7 +81,7 @@ export class ConversationsService {
         listingId: listing.id,
         ownerId: listing.userId,
         participantId: user.id,
-        status: ConversationStatus.PENDING,
+        status: ConversationStatus.ACTIVE,
         lastMessageAt: new Date(),
         participantLastReadAt: new Date(),
         messages: { create: { senderId: user.id, body: input.message } },
@@ -85,7 +90,7 @@ export class ConversationsService {
     const sender = await this.prisma.user.findUniqueOrThrow({ where: { id: user.id }, select: { firstName: true } });
     await this.notifications.notify({
       userId: listing.userId,
-      type: NotificationType.CONTACT_REQUEST,
+      type: NotificationType.NEW_MESSAGE,
       params: { listingTitle: listing.title, senderName: sender.firstName },
       payload: { listingId: listing.id, conversationId: conversation.id },
       dedupeKey: `contact:${conversation.id}`,

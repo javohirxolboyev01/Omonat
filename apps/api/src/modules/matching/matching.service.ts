@@ -1,6 +1,6 @@
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
-import { ErrorCode, ListingStatus, ListingType, MatchStatus, NotificationType, type Language } from '@topdim/constants';
-import type { ListingMatch, MatchScoreBreakdown } from '@topdim/shared-types';
+import { ErrorCode, ListingStatus, ListingType, MatchStatus, NotificationType, type Language } from '@omonat/constants';
+import type { ListingMatch, MatchScoreBreakdown } from '@omonat/shared-types';
 import { Prisma } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';

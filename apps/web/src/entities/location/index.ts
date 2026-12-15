@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { RegionType } from '@topdim/constants';
-import type { Region } from '@topdim/shared-types';
+import { RegionType } from '@omonat/constants';
+import type { Region } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';

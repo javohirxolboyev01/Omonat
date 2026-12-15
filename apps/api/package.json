@@ -1,5 +1,5 @@
 {
-  "name": "@topdim/api",
+  "name": "@omonat/api",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -32,9 +32,9 @@
     "@nestjs/schedule": "^6.1.3",
     "@nestjs/throttler": "^6.4.0",
     "@prisma/client": "^6.19.0",
-    "@topdim/constants": "workspace:*",
-    "@topdim/shared-types": "workspace:*",
-    "@topdim/validation": "workspace:*",
+    "@omonat/constants": "workspace:*",
+    "@omonat/shared-types": "workspace:*",
+    "@omonat/validation": "workspace:*",
     "helmet": "^8.1.0",
     "image-size": "^2.0.2",
     "multer": "^2.0.2",
@@ -49,7 +49,7 @@
     "@nestjs/cli": "^11.0.0",
     "@nestjs/schematics": "^11.0.0",
     "@nestjs/testing": "^11.1.0",
-    "@topdim/eslint-config": "workspace:*",
+    "@omonat/eslint-config": "workspace:*",
     "@types/express": "^5.0.3",
     "@types/jest": "^30.0.0",
     "@types/multer": "^2.0.0",

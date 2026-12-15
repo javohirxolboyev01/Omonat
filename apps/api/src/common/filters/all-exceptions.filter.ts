@@ -1,8 +1,8 @@
 import { ArgumentsHost, Catch, ExceptionFilter, HttpException, HttpStatus, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { ThrottlerException } from '@nestjs/throttler';
-import { ErrorCode } from '@topdim/constants';
-import type { ApiErrorBody } from '@topdim/shared-types';
+import { ErrorCode } from '@omonat/constants';
+import type { ApiErrorBody } from '@omonat/shared-types';
 import type { Request, Response } from 'express';
 import { ZodError } from 'zod';
 import { AppException } from '../exceptions/app.exception';

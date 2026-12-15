@@ -1,5 +1,5 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { UuidPipe } from '../../common/pipes/parse-uuid.pipe';

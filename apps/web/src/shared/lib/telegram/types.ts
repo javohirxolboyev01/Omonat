@@ -1,4 +1,4 @@
-/** Subset of the official Telegram WebApp API (https://core.telegram.org/bots/webapps) that TOPDIM uses. */
+/** Subset of the official Telegram WebApp API (https://core.telegram.org/bots/webapps) that Omonat uses. */
 
 export interface TelegramThemeParams {
   bg_color?: string;
@@ -81,6 +81,7 @@ export interface TelegramWebApp {
   close(): void;
   setHeaderColor?(color: string): void;
   setBackgroundColor?(color: string): void;
+  setBottomBarColor?(color: string): void;
   enableClosingConfirmation?(): void;
   disableClosingConfirmation?(): void;
   disableVerticalSwipes?(): void;

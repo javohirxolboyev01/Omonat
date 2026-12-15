@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { ListingStatus, PaymentProvider, PaymentStatus, type Language } from '@topdim/constants';
-import type { MediaItem, PaymentCheckout } from '@topdim/shared-types';
+import { ListingStatus, PaymentProvider, PaymentStatus, type Language } from '@omonat/constants';
+import type { MediaItem, PaymentCheckout } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { useListing } from '@/entities/listing';
 import { MediaImage } from '@/entities/media';
@@ -25,7 +25,6 @@ import {
   PageHeader,
   PageSpinner,
   Spinner,
-  Textarea,
   WalletIcon,
   toast,
 } from '@/shared/ui';
@@ -97,13 +96,14 @@ export function PaymentPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title={t('payments:pageTitle')} subtitle={l.title} />
-      <Card className="space-y-2">
-        <div className="flex items-center justify-between text-lg font-bold">
-          <span>{t('payments:publicationFee')}</span>
-          <span>{formatMoney(fee, lang)}</span>
+      <PageHeader title={t('payments:pageTitle')} subtitle={t('payments:forListing', { title: l.title })} />
+      <Card className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm text-hint">{t('payments:amountLabel')}</p>
+          <p className="text-sm">{t('payments:feeExplain')}</p>
         </div>
-        <p className="text-sm text-hint">{t('payments:feeExplain')}</p>
+        {/* The amount never wraps: "5 000" and "so'm" stay on one line. */}
+        <span className="shrink-0 whitespace-nowrap text-2xl font-bold text-brand-strong">{formatMoney(fee, lang)}</span>
       </Card>
 
       {!payment ? (
@@ -143,7 +143,24 @@ export function PaymentPage() {
       ) : (
         <PaymentState payment={payment} flow={flow} />
       )}
-      <p className="text-center text-xs text-hint">{t('payments:secureNote')}</p>
+    </div>
+  );
+}
+
+/** Numbered step heading: a green circle with the step number (or a tick once done) and a title. */
+function StepTitle({ n, done, children }: { n: number; done?: boolean; children: ReactNode }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span
+        className={cn(
+          'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold',
+          done ? 'bg-brand text-white' : 'bg-brand-soft text-brand-strong',
+        )}
+        aria-hidden
+      >
+        {done ? <CheckIcon size={16} /> : n}
+      </span>
+      <h2 className="font-semibold">{children}</h2>
     </div>
   );
 }
@@ -155,25 +172,31 @@ function PaymentState({ payment, flow }: { payment: PaymentCheckout; flow: Retur
 
   return (
     <div className="space-y-4" aria-live="polite">
-      <div className="flex items-center justify-between px-1">
-        <span className="text-sm">{t('payments:currentStatus')}</span>
-        <PaymentStatusBadge status={payment.status} />
-      </div>
-
       {payment.status === PaymentStatus.PENDING && payment.cardTransfer ? (
         <>
           <CardTransferDetailsCard payment={payment} />
           <ProofForm flow={flow} />
+          <div className="space-y-2 rounded-3xl bg-muted p-4">
+            <StepTitle n={3}>{t('payments:step3Title')}</StepTitle>
+            <p className="text-sm text-hint">{t('payments:step3Text')}</p>
+          </div>
         </>
       ) : null}
 
       {payment.status === PaymentStatus.PROCESSING ? (
-        <Card className="space-y-3">
-          <div className="flex items-center gap-2 font-semibold">
-            <Spinner size={18} />
+        <Card className="space-y-4">
+          <StepTitle n={2} done>
             {t('payments:underReviewTitle')}
+          </StepTitle>
+          <div className="flex items-start gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+              <Spinner size={18} />
+            </span>
+            <div className="space-y-1">
+              <p className="font-semibold">{t('payments:step3Title')}</p>
+              <p className="text-sm text-hint">{t('payments:underReviewText')}</p>
+            </div>
           </div>
-          <p className="text-sm text-hint">{t('payments:underReviewText')}</p>
           {payment.proof ? (
             <div className="flex gap-3 rounded-xl bg-muted p-3 text-sm">
               {payment.proof.receiptImage ? (
@@ -191,6 +214,10 @@ function PaymentState({ payment, flow }: { payment: PaymentCheckout; flow: Retur
 
       {payment.status === PaymentStatus.FAILED || payment.status === PaymentStatus.EXPIRED || payment.status === PaymentStatus.CANCELLED ? (
         <Card className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm">{t('payments:currentStatus')}</span>
+            <PaymentStatusBadge status={payment.status} />
+          </div>
           <Notice tone="danger">
             {payment.status === PaymentStatus.FAILED ? t('payments:rejectedTitle') : t(`payments:status.${payment.status}`)}
             {payment.rejectionReason ? (
@@ -244,47 +271,30 @@ function CardTransferDetailsCard({ payment }: { payment: PaymentCheckout }) {
   };
   return (
     <Card className="space-y-3">
-      <h2 className="font-semibold">{t('payments:transferTitle')}</h2>
-      <p className="text-sm text-hint">{t('payments:transferIntro', { amount: formatMoney(ct.amount, lang) })}</p>
-      <div className="rounded-xl bg-muted p-3">
+      <StepTitle n={1}>{t('payments:step1Title', { amount: formatMoney(ct.amount, lang) })}</StepTitle>
+      <p className="text-sm text-hint">{t('payments:step1Text', { amount: formatMoney(ct.amount, lang) })}</p>
+      <div className="space-y-2 rounded-2xl bg-muted p-3">
         <p className="text-xs text-hint">{t('payments:cardNumber')}</p>
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-lg font-semibold tracking-wider" translate="no">
-            {ct.cardNumber}
-          </p>
-          <Button size="sm" variant="outline" onClick={() => void copy(ct.cardNumber.replace(/\s/g, ''))}>
+        {/* One line: the 16 digits must never wrap. */}
+        <p className="whitespace-nowrap font-mono text-xl font-semibold" translate="no">
+          {ct.cardNumber}
+        </p>
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0 text-sm">
+            <p>
+              {t('payments:cardHolder')}: <span className="font-medium">{ct.cardHolder}</span>
+            </p>
+            {ct.bankName ? (
+              <p>
+                {t('payments:bank')}: <span className="font-medium">{ct.bankName}</span>
+              </p>
+            ) : null}
+          </div>
+          <Button size="sm" variant="outline" className="shrink-0" onClick={() => void copy(ct.cardNumber.replace(/\s/g, ''))}>
             {t('payments:copy')}
           </Button>
         </div>
-        <p className="mt-2 text-sm">
-          {t('payments:cardHolder')}: <span className="font-medium">{ct.cardHolder}</span>
-        </p>
-        {ct.bankName ? (
-          <p className="text-sm">
-            {t('payments:bank')}: <span className="font-medium">{ct.bankName}</span>
-          </p>
-        ) : null}
       </div>
-      <div className="flex items-center justify-between rounded-xl bg-lost-soft p-3">
-        <div>
-          <p className="text-xs text-hint">{t('payments:exactAmount')}</p>
-          <p className="text-lg font-bold">{formatMoney(ct.amount, lang)}</p>
-        </div>
-        <Button size="sm" variant="outline" onClick={() => void copy(String(ct.amount))}>
-          {t('payments:copy')}
-        </Button>
-      </div>
-      <div className="flex items-center justify-between rounded-xl bg-muted p-3">
-        <div>
-          <p className="text-xs text-hint">{t('payments:reference')}</p>
-          <p className="font-mono font-semibold">{ct.reference}</p>
-          <p className="text-xs text-hint">{t('payments:referenceHint')}</p>
-        </div>
-        <Button size="sm" variant="outline" onClick={() => void copy(ct.reference)}>
-          {t('payments:copy')}
-        </Button>
-      </div>
-      <Notice tone="warning">{t('payments:exactAmountWarning')}</Notice>
     </Card>
   );
 }
@@ -293,13 +303,25 @@ function ProofForm({ flow }: { flow: ReturnType<typeof usePaymentFlow> }) {
   const { t } = useTranslation();
   const [receipt, setReceipt] = useState<MediaItem[]>([]);
   const [last4, setLast4] = useState('');
-  const [note, setNote] = useState('');
-  const valid = receipt.length === 1 && /^\d{4}$/.test(last4);
+  // Errors show only after the first tap, so the form does not open covered in red.
+  const [tried, setTried] = useState(false);
+  const receiptRef = useRef<HTMLDivElement>(null);
+  const last4Ref = useRef<HTMLDivElement>(null);
+  const receiptMissing = receipt.length !== 1;
+  const last4Invalid = !/^\d{4}$/.test(last4);
 
+  // The button is never disabled: Telegram's disabled main button looks the same on iOS, so a tap that
+  // did nothing was confusing. Instead a tap on an incomplete form says what is missing and scrolls to it.
   const submit = () => {
-    if (!valid) return;
+    if (receiptMissing || last4Invalid) {
+      setTried(true);
+      haptic.error();
+      toast.error(t(receiptMissing ? 'payments:receiptMissing' : 'validation:cardLast4'));
+      (receiptMissing ? receiptRef : last4Ref).current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     flow.submitProof.mutate(
-      { receiptMediaId: receipt[0]!.id, payerCardLast4: last4, note: note.trim() || undefined },
+      { receiptMediaId: receipt[0]!.id, payerCardLast4: last4 },
       {
         onSuccess: () => {
           haptic.success();
@@ -309,41 +331,47 @@ function ProofForm({ flow }: { flow: ReturnType<typeof usePaymentFlow> }) {
       },
     );
   };
-  const native = useMainButton({ text: t('payments:submitProof'), onClick: submit, disabled: !valid, loading: flow.submitProof.isPending });
+  const native = useMainButton({ text: t('payments:submitProof'), onClick: submit, loading: flow.submitProof.isPending });
 
   return (
     <Card className="space-y-4">
-      <h2 className="font-semibold">{t('payments:proofTitle')}</h2>
-      <p className="text-sm text-hint">{t('payments:proofIntro')}</p>
-      <div className="space-y-1.5">
-        <p className="px-1 text-sm font-medium">
+      <StepTitle n={2}>{t('payments:step2Title')}</StepTitle>
+      <p className="text-sm text-hint">{t('payments:step2Text')}</p>
+      <div ref={receiptRef} className="space-y-1.5">
+        <p className="px-1 text-sm font-semibold">
           {t('payments:receipt')} <span className="text-danger">*</span>
         </p>
-        <PhotoUploader value={receipt} onChange={setReceipt} max={1} hint={t('payments:receiptHint')} />
+        <div className={cn('rounded-2xl', tried && receiptMissing && 'ring-2 ring-danger ring-offset-2')}>
+          <PhotoUploader value={receipt} onChange={setReceipt} max={1} hint={t('payments:receiptHint')} />
+        </div>
+        {tried && receiptMissing ? (
+          <p className="px-1 text-[13px] font-medium text-danger" role="alert">
+            {t('payments:receiptMissing')}
+          </p>
+        ) : null}
       </div>
-      <FormField
-        label={t('payments:payerCardLast4')}
-        hint={t('payments:payerCardLast4Hint')}
-        required
-        error={last4 && !/^\d{4}$/.test(last4) ? 'validation:cardLast4' : undefined}
-      >
-        {(p) => (
-          <Input
-            {...p}
-            inputMode="numeric"
-            autoComplete="off"
-            maxLength={4}
-            placeholder="1234"
-            value={last4}
-            onChange={(e) => setLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
-          />
-        )}
-      </FormField>
-      <FormField label={t('payments:note')}>
-        {(p) => <Textarea {...p} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />}
-      </FormField>
+      <div ref={last4Ref}>
+        <FormField
+          label={t('payments:payerCardLast4')}
+          hint={t('payments:payerCardLast4Hint')}
+          required
+          error={(tried || last4.length === 4) && last4Invalid ? 'validation:cardLast4' : undefined}
+        >
+          {(p) => (
+            <Input
+              {...p}
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={4}
+              placeholder="1234"
+              value={last4}
+              onChange={(e) => setLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
+            />
+          )}
+        </FormField>
+      </div>
       {!native ? (
-        <Button block size="lg" disabled={!valid} loading={flow.submitProof.isPending} onClick={submit}>
+        <Button block size="lg" loading={flow.submitProof.isPending} onClick={submit}>
           {t('payments:submitProof')}
         </Button>
       ) : null}

@@ -1,6 +1,6 @@
 import { Controller, HttpCode, HttpStatus, Post, Req } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { refreshTokenSchema, telegramAuthSchema, z, type RefreshTokenInput, type TelegramAuthInput } from '@topdim/validation';
+import { refreshTokenSchema, telegramAuthSchema, z, type RefreshTokenInput, type TelegramAuthInput } from '@omonat/validation';
 import type { Request } from 'express';
 import { Public } from '../../common/decorators/auth.decorators';
 import { ZodBody } from '../../common/decorators/zod.decorators';

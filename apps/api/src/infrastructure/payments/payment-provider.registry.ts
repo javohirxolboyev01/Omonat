@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, PaymentProvider } from '@topdim/constants';
-import type { PaymentProviderInfo } from '@topdim/shared-types';
+import { ErrorCode, PaymentProvider } from '@omonat/constants';
+import type { PaymentProviderInfo } from '@omonat/shared-types';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { PaymentProviderAdapter } from './payment-provider.interface';
 import { CardTransferProvider } from './providers/card-transfer.provider';

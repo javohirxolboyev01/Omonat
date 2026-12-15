@@ -18,7 +18,7 @@ import type {
   UserRole,
   UserStatus,
   MatchingWeights,
-} from '@topdim/constants';
+} from '@omonat/constants';
 
 /**
  * API response contracts (JSON over /api/v1).
@@ -167,6 +167,8 @@ export interface ListingDetails extends ListingSummary {
   verificationFields: VerificationField[];
   /** Only present for the owner (and moderators). */
   privateDetails?: string | null;
+  /** "+998XXXXXXXXX", public so people can call the author. Null on older listings. */
+  contactPhone: string | null;
   ownerView?: OwnerListingView;
   /** For non-owners: the viewer's existing conversation / claim on this listing. */
   viewerConversationId?: string | null;
@@ -408,6 +410,7 @@ export interface AdminUser {
 export interface AdminListing extends ListingSummary {
   description: string;
   privateDetails: string | null;
+  contactPhone: string | null;
   isModerated: boolean;
   moderationNote: string | null;
   categoryIsSensitive: boolean;

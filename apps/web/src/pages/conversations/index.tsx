@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { ConversationStatus, type Language } from '@topdim/constants';
-import type { ConversationDetails } from '@topdim/shared-types';
+import { ConversationStatus, type Language } from '@omonat/constants';
+import type { ConversationDetails } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
+import { useListing } from '@/entities/listing';
 import { useCurrentUser } from '@/entities/user';
 import {
   CLOSED_CONVERSATION_STATUSES,
@@ -11,6 +12,7 @@ import {
   useConversations,
   useSendMessage,
   useSharePhone,
+  useStartChat,
 } from '@/features/contact-owner';
 import { ReportDialog } from '@/features/report-listing';
 import { errorMessage } from '@/shared/api';
@@ -82,6 +84,86 @@ export function ConversationsPage() {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** Message box pinned above the tab bar. */
+function Composer({ text, onText, onSubmit, sending }: { text: string; onText: (v: string) => void; onSubmit: () => void; sending: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <form
+      className="sticky bottom-[calc(4.5rem+var(--app-safe-bottom))] flex items-end gap-2 rounded-2xl bg-surface p-2 shadow"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit();
+      }}
+    >
+      <Textarea
+        rows={1}
+        value={text}
+        maxLength={2000}
+        onChange={(e) => onText(e.target.value)}
+        placeholder={t('conversations:messagePlaceholder')}
+        aria-label={t('conversations:messagePlaceholder')}
+        className="max-h-32 min-h-11 resize-none border-0 focus:ring-0"
+      />
+      <Button type="submit" loading={sending} disabled={!text.trim()}>
+        {t('conversations:send')}
+      </Button>
+    </form>
+  );
+}
+
+/**
+ * "Write" on a listing: an empty chat with its author. The chat is created by the first message,
+ * then the user lands in the normal conversation. An existing chat opens directly.
+ */
+export function NewChatPage() {
+  const { id = '' } = useParams<{ id: string }>();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const listing = useListing(id);
+  const start = useStartChat(id);
+  const [text, setText] = useState('');
+  const existing = listing.data?.viewerConversationId;
+
+  useEffect(() => {
+    if (existing) navigate(`/conversations/${existing}`, { replace: true });
+  }, [existing, navigate]);
+
+  if (listing.isLoading || existing) return <PageSpinner />;
+  if (listing.isError || !listing.data) return <ErrorState message={errorMessage(listing.error, t)} onRetry={() => void listing.refetch()} />;
+  const l = listing.data;
+  if (l.isOwner) return <EmptyState icon={<ChatIcon />} title={t('conversations:ownListing')} />;
+
+  const submit = () => {
+    const body = text.trim();
+    if (!body) return;
+    start.mutate(body, {
+      onSuccess: (conv) => navigate(`/conversations/${conv.id}`, { replace: true }),
+      onError: (e) => toast.error(errorMessage(e, t)),
+    });
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center gap-3 rounded-2xl bg-surface p-3">
+        <Avatar name={l.author.firstName} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold">{l.author.firstName}</p>
+          <Link to={`/listings/${l.id}`} className="block truncate text-xs text-link">
+            {l.title}
+          </Link>
+        </div>
+      </div>
+      <Notice icon={<ShieldIcon size={18} />}>{t('conversations:safetyTip')}</Notice>
+      <div className="py-8 text-center">
+        <ChatIcon size={36} className="mx-auto text-hint" />
+        <p className="mt-2 font-medium">{t('conversations:firstMessageTitle')}</p>
+        <p className="mt-1 text-sm text-hint">{t(`conversations:firstMessageHint.${l.type}`)}</p>
+      </div>
+      <Composer text={text} onText={setText} onSubmit={submit} sending={start.isPending} />
     </div>
   );
 }
@@ -200,26 +282,7 @@ function Thread({ conversation: c }: { conversation: ConversationDetails }) {
       <div ref={bottom} />
 
       {c.canSendMessages ? (
-        <form
-          className="sticky bottom-[calc(4.5rem+var(--app-safe-bottom))] flex items-end gap-2 rounded-2xl bg-surface p-2 shadow"
-          onSubmit={(e) => {
-            e.preventDefault();
-            submit();
-          }}
-        >
-          <Textarea
-            rows={1}
-            value={text}
-            maxLength={2000}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={t('conversations:messagePlaceholder')}
-            aria-label={t('conversations:messagePlaceholder')}
-            className="max-h-32 min-h-11 resize-none border-0 focus:ring-0"
-          />
-          <Button type="submit" loading={send.isPending} disabled={!text.trim()}>
-            {t('conversations:send')}
-          </Button>
-        </form>
+        <Composer text={text} onText={setText} onSubmit={submit} sending={send.isPending} />
       ) : closed ? (
         <p className="text-center text-sm text-hint">{t('conversations:closedNote')}</p>
       ) : null}

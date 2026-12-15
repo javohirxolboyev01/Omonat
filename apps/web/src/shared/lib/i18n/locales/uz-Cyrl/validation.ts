@@ -20,4 +20,5 @@ export default {
   weightsSum: 'Вазнлар йиғиндиси 1 га тенг бўлиши керак',
   approverRequired: 'Ким тасдиқлаганини киритинг',
   cardLast4: 'Айнан 4 та рақам киритинг',
+  phoneUz: '+998 дан кейин 9 та рақам киритинг',
 } satisfies Dictionary<typeof en>;

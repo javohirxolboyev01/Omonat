@@ -17,4 +17,5 @@ export default {
   weightsSum: 'Weights must add up to 1',
   approverRequired: 'Enter who approved it',
   cardLast4: 'Enter exactly 4 digits',
+  phoneUz: 'Enter 9 digits after +998',
 };

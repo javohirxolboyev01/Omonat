@@ -1,4 +1,4 @@
-import { DB_TO_LANGUAGE, LANGUAGE_TO_DB, type DbLanguage, type Language, type LocalizedText } from '@topdim/constants';
+import { DB_TO_LANGUAGE, LANGUAGE_TO_DB, type DbLanguage, type Language, type LocalizedText } from '@omonat/constants';
 import type { Language as PrismaLanguage, Prisma } from '@prisma/client';
 
 export const toLanguage = (db: PrismaLanguage): Language => DB_TO_LANGUAGE[db as DbLanguage];

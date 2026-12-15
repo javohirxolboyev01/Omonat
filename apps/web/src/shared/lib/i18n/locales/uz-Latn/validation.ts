@@ -20,4 +20,5 @@ export default {
   weightsSum: 'Vaznlar yigʻindisi 1 ga teng boʻlishi kerak',
   approverRequired: 'Kim tasdiqlaganini kiriting',
   cardLast4: 'Aynan 4 ta raqam kiriting',
+  phoneUz: '+998 dan keyin 9 ta raqam kiriting',
 } satisfies Dictionary<typeof en>;

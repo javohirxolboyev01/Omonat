@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { LANGUAGES } from '@topdim/constants';
+import { LANGUAGES } from '@omonat/constants';
 
 /**
  * Environment schema. The API refuses to start with an invalid configuration

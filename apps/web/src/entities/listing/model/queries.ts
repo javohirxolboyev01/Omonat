@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import type { ListingStatus, ListingType } from '@topdim/constants';
-import type { SearchListingsInput } from '@topdim/validation';
+import type { ListingStatus, ListingType } from '@omonat/constants';
+import type { SearchListingsInput } from '@omonat/validation';
 import { api, qk } from '@/shared/api';
 
 export function useListing(id: string | undefined) {

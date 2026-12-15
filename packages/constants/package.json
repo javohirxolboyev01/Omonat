@@ -1,5 +1,5 @@
 {
-  "name": "@topdim/constants",
+  "name": "@omonat/constants",
   "version": "0.1.0",
   "private": true,
   "main": "dist/index.js",
@@ -10,5 +10,5 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src"
   },
-  "devDependencies": { "@topdim/eslint-config": "workspace:*", "eslint": "^9.39.0", "typescript": "~5.9.3" }
+  "devDependencies": { "@omonat/eslint-config": "workspace:*", "eslint": "^9.39.0", "typescript": "~5.9.3" }
 }

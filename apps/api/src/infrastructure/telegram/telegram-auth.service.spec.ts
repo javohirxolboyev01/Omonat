@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AppConfig } from '../../config/app-config.service';
 import { TelegramAuthService } from './telegram-auth.service';

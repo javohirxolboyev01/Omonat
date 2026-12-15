@@ -1,4 +1,4 @@
-import type { DeepLink } from '@topdim/constants';
+import type { DeepLink } from '@omonat/constants';
 import { create } from 'zustand';
 
 export type AuthStatus = 'loading' | 'authenticated' | 'no-telegram' | 'suspended' | 'error';

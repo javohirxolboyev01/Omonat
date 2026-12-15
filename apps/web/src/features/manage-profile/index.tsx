@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { LANGUAGE_LABELS, LANGUAGES, type Language } from '@topdim/constants';
+import { LANGUAGE_LABELS, LANGUAGES, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser, useUpdateMe } from '@/entities/user';
 import { api, errorMessage, qk } from '@/shared/api';

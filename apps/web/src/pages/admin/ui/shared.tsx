@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { LANGUAGE_LABELS, LANGUAGES, type Language, type LocalizedText } from '@topdim/constants';
+import { LANGUAGE_LABELS, LANGUAGES, type Language, type LocalizedText } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib/cn';
 import { ConfirmDialog, FormField, Input, Textarea } from '@/shared/ui';

@@ -1,5 +1,5 @@
-import type { MatchingWeights } from '@topdim/constants';
-import type { MatchScoreBreakdown } from '@topdim/shared-types';
+import type { MatchingWeights } from '@omonat/constants';
+import type { MatchScoreBreakdown } from '@omonat/shared-types';
 
 /**
  * Explainable match scoring between a LOST and a FOUND listing.

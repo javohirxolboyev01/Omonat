@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ErrorCode, MEDIA_DEFAULTS } from '@topdim/constants';
-import type { MediaItem } from '@topdim/shared-types';
+import { ErrorCode, MEDIA_DEFAULTS } from '@omonat/constants';
+import type { MediaItem } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage } from '@/shared/api';
 import { cn } from '@/shared/lib/cn';
 import { CameraIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageWithFallback, Spinner, toast } from '@/shared/ui';
 import { compressImage } from './compress';
-import { validateImageFile } from './validate';
+import { precheckImageFile, validateImageFile } from './validate';
 
 interface PendingUpload {
   key: string;
@@ -44,7 +44,7 @@ export function PhotoUploader({
     if (!files) return;
     let count = latest.current.length + pending.length;
     for (const file of Array.from(files)) {
-      const problem = count >= max ? ErrorCode.MEDIA_LIMIT_REACHED : validateImageFile(file, count);
+      const problem = count >= max ? ErrorCode.MEDIA_LIMIT_REACHED : precheckImageFile(file, count);
       if (problem) {
         toast.error(t(`errors:${problem}`, { max }));
         continue;
@@ -54,7 +54,13 @@ export function PhotoUploader({
       const upload: PendingUpload = { key, previewUrl: URL.createObjectURL(file) };
       setPending((p) => [...p, upload]);
       try {
+        // Size/type are checked after compression: a 12 MB phone photo shrinks to a few hundred KB.
         const small = await compressImage(file);
+        const invalid = validateImageFile(small);
+        if (invalid) {
+          toast.error(t(`errors:${invalid}`, { max }));
+          continue;
+        }
         const media = await api.media.upload(small, small.name);
         sessionUploads.current.add(media.id);
         onChange([...latest.current, media]);
@@ -154,7 +160,8 @@ export function PhotoUploader({
       <input
         ref={input}
         type="file"
-        accept={MEDIA_DEFAULTS.ALLOWED_MIME_TYPES.join(',')}
+        // "image/*", not a MIME list: Telegram's Android WebView opens no picker for a comma-separated list.
+        accept="image/*"
         multiple={max > 1}
         hidden
         onChange={(e) => void onFiles(e.target.files)}

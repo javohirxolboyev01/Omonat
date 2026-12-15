@@ -1,5 +1,5 @@
 import type { User } from '@prisma/client';
-import type { CurrentUser, PublicUser } from '@topdim/shared-types';
+import type { CurrentUser, PublicUser } from '@omonat/shared-types';
 import { toLanguage } from '../../database/prisma/mappers';
 
 export function toCurrentUser(user: User): CurrentUser {

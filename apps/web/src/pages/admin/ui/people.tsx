@@ -11,8 +11,8 @@ import {
   type UserRole,
   UserStatus,
   type Language,
-} from '@topdim/constants';
-import type { AdminPayment, AdminReport, AdminUser } from '@topdim/shared-types';
+} from '@omonat/constants';
+import type { AdminPayment, AdminReport, AdminUser } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { isAdmin, useCurrentUser } from '@/entities/user';
 import { MediaImage } from '@/entities/media';

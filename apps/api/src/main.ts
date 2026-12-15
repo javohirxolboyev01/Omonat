@@ -52,7 +52,7 @@ async function bootstrap(): Promise<void> {
 
   app.enableShutdownHooks();
   await app.listen(config.get('API_PORT'), '0.0.0.0');
-  app.get(Logger).log(`TOPDIM API listening on :${config.get('API_PORT')} (workers: ${config.get('WORKERS_ENABLED')})`);
+  app.get(Logger).log(`Omonat API listening on :${config.get('API_PORT')} (workers: ${config.get('WORKERS_ENABLED')})`);
 }
 
 bootstrap().catch((err: unknown) => {

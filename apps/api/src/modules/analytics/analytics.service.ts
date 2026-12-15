@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import { ListingStatus, PaymentStatus, pickLocalized, ReportStatus, UserStatus, type Language } from '@topdim/constants';
-import type { AdminAnalytics, AdminDashboard } from '@topdim/shared-types';
+import { ListingStatus, PaymentStatus, pickLocalized, ReportStatus, UserStatus, type Language } from '@omonat/constants';
+import type { AdminAnalytics, AdminDashboard } from '@omonat/shared-types';
 import { Prisma } from '@prisma/client';
 import { DAY_MS } from '../../common/utils/dates';
 import { asLocalized } from '../../database/prisma/mappers';

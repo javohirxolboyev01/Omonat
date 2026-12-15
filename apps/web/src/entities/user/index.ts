@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ROLE_RANK, UserRole, type Language } from '@topdim/constants';
-import type { CurrentUser } from '@topdim/shared-types';
-import type { UpdateMeInput } from '@topdim/validation';
+import { ROLE_RANK, UserRole, type Language } from '@omonat/constants';
+import type { CurrentUser } from '@omonat/shared-types';
+import type { UpdateMeInput } from '@omonat/validation';
 import { api, qk } from '@/shared/api';
 import { setLanguage } from '@/shared/lib/i18n';
 

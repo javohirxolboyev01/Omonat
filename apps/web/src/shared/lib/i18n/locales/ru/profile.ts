@@ -13,6 +13,6 @@ export default {
   phoneSaved: 'Номер сохранён. Он остаётся скрытым, пока вы не поделитесь им в диалоге.',
   phoneUnsupported: 'Обновите Telegram, чтобы поделиться номером.',
   telegramNotifications: 'Уведомления в Telegram',
-  telegramNotificationsHint: 'Совпадения, сообщения и новости по объявлениям от бота TOPDIM.',
-  dataNote: 'Мы храним только данные, необходимые для работы TOPDIM. Подробнее — в политике конфиденциальности.',
+  telegramNotificationsHint: 'Совпадения, сообщения и новости по объявлениям от бота Omonat.',
+  dataNote: 'Мы храним только данные, необходимые для работы Omonat. Подробнее — в политике конфиденциальности.',
 } satisfies Dictionary<typeof en>;

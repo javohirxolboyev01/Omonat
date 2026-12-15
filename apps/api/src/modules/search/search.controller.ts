@@ -1,7 +1,7 @@
 import { Controller, Get, Param } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import type { Language } from '@topdim/constants';
-import { searchListingsSchema, suggestionsQuerySchema, type SearchListingsQuery } from '@topdim/validation';
+import type { Language } from '@omonat/constants';
+import { searchListingsSchema, suggestionsQuerySchema, type SearchListingsQuery } from '@omonat/validation';
 import { OptionalUser, Public } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { ZodQuery } from '../../common/decorators/zod.decorators';

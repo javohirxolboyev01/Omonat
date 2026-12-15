@@ -66,19 +66,26 @@ export const ShirtIcon = make(<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-
 export const GemIcon = make(<><path d="M6 3h12l3 6-9 12L3 9z" /><path d="M3 9h18M9 3l3 18 3-18" /></>);
 export const BoxIcon = make(<><path d="M3 7l9-4 9 4v10l-9 4-9-4z" /><path d="M3 7l9 4 9-4M12 11v10" /></>);
 export const SparkIcon = make(<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" />);
+export const IdCardIcon = make(<><rect x="3" y="5" width="18" height="14" rx="2.5" /><circle cx="9" cy="11" r="2.2" /><path d="M5.8 16c.6-1.5 1.8-2.2 3.2-2.2s2.6.7 3.2 2.2M14.5 10h4M14.5 13.5h3" /></>);
+export const LaptopIcon = make(<><rect x="5" y="5" width="14" height="10" rx="1.5" /><path d="M2.5 18.5h19" /></>);
+export const BriefcaseIcon = make(<><rect x="3" y="7.5" width="18" height="12.5" rx="2" /><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18" /></>);
+
+// Brand emblem (apps/web/public/logo.png): an Uzbek arch framing a gold pin, the city skyline and a
+// handshake: the moment an omonat (something entrusted) is returned to its owner.
 export const LogoMark = ({ size = 32 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-    <rect width="64" height="64" rx="16" fill="var(--brand)" />
-    <circle cx="28" cy="28" r="13" fill="none" stroke="#fff" strokeWidth="6" />
-    <path d="M38 38l12 12" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
-    <path d="M22 28l5 5 8-10" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
+  <img src="/logo.png" width={size} height={size} alt="" aria-hidden="true" className="shrink-0 rounded-[22%] bg-[#fcfbf7]" draggable={false} />
 );
 
 const CATEGORY_ICONS: Record<string, (p: IconProps) => React.ReactElement> = {
   phone: DeviceIcon,
+  smartphone: DeviceIcon,
+  laptop: LaptopIcon,
+  'id-card': IdCardIcon,
+  briefcase: BriefcaseIcon,
+  'paw-print': PawIcon,
+  package: BoxIcon,
   device: DeviceIcon,
-  electronics: DeviceIcon,
+  electronics: LaptopIcon,
   document: DocumentIcon,
   documents: DocumentIcon,
   passport: DocumentIcon,

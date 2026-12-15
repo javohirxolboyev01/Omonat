@@ -15,7 +15,7 @@ import {
   ReportStatus,
   UserRole,
   UserStatus,
-} from '@topdim/constants';
+} from '@omonat/constants';
 
 /**
  * Shared request schemas. Used by:
@@ -77,6 +77,12 @@ const coordinates = {
   longitude: z.number().min(-180).max(180).nullish(),
 };
 
+/** Uzbek mobile number in full international form: "+998" and 9 digits, e.g. "+998901234567". */
+export const uzPhoneSchema = z
+  .string({ error: 'validation:phoneUz' })
+  .trim()
+  .regex(/^\+998\d{9}$/, { message: 'validation:phoneUz' });
+
 const listingContentShape = {
   title: trimmed(LIMITS.TITLE_MIN, LIMITS.TITLE_MAX),
   description: trimmed(LIMITS.DESCRIPTION_MIN, LIMITS.DESCRIPTION_MAX),
@@ -86,6 +92,8 @@ const listingContentShape = {
   addressDescription: z.string().trim().max(LIMITS.ADDRESS_MAX).nullish(),
   ...coordinates,
   eventDate: isoDateSchema,
+  /** Shown publicly on the listing so people can call the author. */
+  contactPhone: uzPhoneSchema,
   /**
    * Identifying details that are NEVER shown publicly (e.g. serial number, wallpaper, contents).
    * Visible only to the author; used when reviewing ownership claims.
@@ -148,6 +156,7 @@ export const updateListingSchema = z
     ...coordinates,
     eventDate: isoDateSchema.optional(),
     privateDetails: listingContentShape.privateDetails,
+    contactPhone: uzPhoneSchema.optional(),
     mediaIds: z.array(uuidSchema).max(MEDIA_DEFAULTS.MAX_IMAGES_PER_LISTING).optional(),
     rewardEnabled: z.boolean().optional(),
     rewardAmount: listingContentShape.rewardAmount,

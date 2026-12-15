@@ -1,4 +1,4 @@
-import type { Paginated } from '@topdim/shared-types';
+import type { Paginated } from '@omonat/shared-types';
 
 export interface PageParams {
   page: number;

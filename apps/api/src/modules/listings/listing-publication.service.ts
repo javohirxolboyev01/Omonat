@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ListingStatus, ListingType, type TransitionActor } from '@topdim/constants';
+import { ListingStatus, ListingType, type TransitionActor } from '@omonat/constants';
 import type { Listing } from '@prisma/client';
 import type { Tx } from '../../database/prisma/prisma.service';
 import { SettingsService } from '../settings/settings.service';

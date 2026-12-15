@@ -1,4 +1,4 @@
-import type { Language, NotificationType } from '@topdim/constants';
+import type { Language, NotificationType } from '@omonat/constants';
 
 export interface TemplateParams {
   listingTitle?: string;
@@ -33,8 +33,8 @@ const uzLatn: Dictionary = {
   CONTACT_REQUEST: (p) => ({ title: "Yangi murojaat", message: `${p.senderName ?? 'Foydalanuvchi'} ${q(p.listingTitle)} e'loningiz bo'yicha siz bilan bog'lanmoqchi.`, button: "Murojaatni ochish" }),
   CONTACT_ACCEPTED: (p) => ({ title: "Murojaat qabul qilindi", message: `${q(p.listingTitle)} bo'yicha murojaatingiz qabul qilindi. Endi yozishishingiz mumkin.`, button: "Suhbatni ochish" }),
   NEW_MESSAGE: (p) => ({ title: "Yangi xabar", message: `${p.senderName ?? 'Foydalanuvchi'} ${q(p.listingTitle)} bo'yicha sizga xabar yubordi.`, button: "Suhbatni ochish" }),
-  ACCOUNT_SUSPENDED: (p) => ({ title: "Hisob to'xtatildi", message: `Hisobingiz vaqtincha to'xtatildi.${p.reason ? `\nSabab: ${p.reason}` : ''}\nSavollar bo'lsa, qo'llab-quvvatlash xizmatiga yozing.`, button: "TOPDIM" }),
-  SYSTEM: (p) => ({ title: 'TOPDIM', message: p.reason ?? '', button: 'TOPDIM' }),
+  ACCOUNT_SUSPENDED: (p) => ({ title: "Hisob to'xtatildi", message: `Hisobingiz vaqtincha to'xtatildi.${p.reason ? `\nSabab: ${p.reason}` : ''}\nSavollar bo'lsa, qo'llab-quvvatlash xizmatiga yozing.`, button: "Omonat" }),
+  SYSTEM: (p) => ({ title: 'Omonat', message: p.reason ?? '', button: 'Omonat' }),
 };
 
 const uzCyrl: Dictionary = {
@@ -55,8 +55,8 @@ const uzCyrl: Dictionary = {
   CONTACT_REQUEST: (p) => ({ title: 'Янги мурожаат', message: `${p.senderName ?? 'Фойдаланувчи'} ${q(p.listingTitle)} эълонингиз бўйича сиз билан боғланмоқчи.`, button: 'Мурожаатни очиш' }),
   CONTACT_ACCEPTED: (p) => ({ title: 'Мурожаат қабул қилинди', message: `${q(p.listingTitle)} бўйича мурожаатингиз қабул қилинди. Энди ёзишишингиз мумкин.`, button: 'Суҳбатни очиш' }),
   NEW_MESSAGE: (p) => ({ title: 'Янги хабар', message: `${p.senderName ?? 'Фойдаланувчи'} ${q(p.listingTitle)} бўйича сизга хабар юборди.`, button: 'Суҳбатни очиш' }),
-  ACCOUNT_SUSPENDED: (p) => ({ title: 'Ҳисоб тўхтатилди', message: `Ҳисобингиз вақтинча тўхтатилди.${p.reason ? `\nСабаб: ${p.reason}` : ''}\nСаволлар бўлса, қўллаб-қувватлаш хизматига ёзинг.`, button: 'TOPDIM' }),
-  SYSTEM: (p) => ({ title: 'TOPDIM', message: p.reason ?? '', button: 'TOPDIM' }),
+  ACCOUNT_SUSPENDED: (p) => ({ title: 'Ҳисоб тўхтатилди', message: `Ҳисобингиз вақтинча тўхтатилди.${p.reason ? `\nСабаб: ${p.reason}` : ''}\nСаволлар бўлса, қўллаб-қувватлаш хизматига ёзинг.`, button: 'Omonat' }),
+  SYSTEM: (p) => ({ title: 'Omonat', message: p.reason ?? '', button: 'Omonat' }),
 };
 
 const ru: Dictionary = {
@@ -77,8 +77,8 @@ const ru: Dictionary = {
   CONTACT_REQUEST: (p) => ({ title: 'Новое обращение', message: `${p.senderName ?? 'Пользователь'} хочет связаться с вами по объявлению ${q(p.listingTitle)}.`, button: 'Открыть обращение' }),
   CONTACT_ACCEPTED: (p) => ({ title: 'Обращение принято', message: `Ваше обращение по ${q(p.listingTitle)} принято. Теперь можно переписываться.`, button: 'Открыть чат' }),
   NEW_MESSAGE: (p) => ({ title: 'Новое сообщение', message: `${p.senderName ?? 'Пользователь'} написал(а) вам по ${q(p.listingTitle)}.`, button: 'Открыть чат' }),
-  ACCOUNT_SUSPENDED: (p) => ({ title: 'Аккаунт приостановлен', message: `Ваш аккаунт временно приостановлен.${p.reason ? `\nПричина: ${p.reason}` : ''}\nЕсли есть вопросы, напишите в поддержку.`, button: 'TOPDIM' }),
-  SYSTEM: (p) => ({ title: 'TOPDIM', message: p.reason ?? '', button: 'TOPDIM' }),
+  ACCOUNT_SUSPENDED: (p) => ({ title: 'Аккаунт приостановлен', message: `Ваш аккаунт временно приостановлен.${p.reason ? `\nПричина: ${p.reason}` : ''}\nЕсли есть вопросы, напишите в поддержку.`, button: 'Omonat' }),
+  SYSTEM: (p) => ({ title: 'Omonat', message: p.reason ?? '', button: 'Omonat' }),
 };
 
 const en: Dictionary = {
@@ -99,8 +99,8 @@ const en: Dictionary = {
   CONTACT_REQUEST: (p) => ({ title: 'New contact request', message: `${p.senderName ?? 'Someone'} wants to contact you about ${q(p.listingTitle)}.`, button: 'Open request' }),
   CONTACT_ACCEPTED: (p) => ({ title: 'Contact request accepted', message: `Your request about ${q(p.listingTitle)} was accepted. You can now chat.`, button: 'Open chat' }),
   NEW_MESSAGE: (p) => ({ title: 'New message', message: `${p.senderName ?? 'Someone'} sent you a message about ${q(p.listingTitle)}.`, button: 'Open chat' }),
-  ACCOUNT_SUSPENDED: (p) => ({ title: 'Account suspended', message: `Your account has been temporarily suspended.${p.reason ? `\nReason: ${p.reason}` : ''}\nContact support if you have questions.`, button: 'TOPDIM' }),
-  SYSTEM: (p) => ({ title: 'TOPDIM', message: p.reason ?? '', button: 'TOPDIM' }),
+  ACCOUNT_SUSPENDED: (p) => ({ title: 'Account suspended', message: `Your account has been temporarily suspended.${p.reason ? `\nReason: ${p.reason}` : ''}\nContact support if you have questions.`, button: 'Omonat' }),
+  SYSTEM: (p) => ({ title: 'Omonat', message: p.reason ?? '', button: 'Omonat' }),
 };
 
 const DICTIONARIES: Record<Language, Dictionary> = { 'uz-Latn': uzLatn, 'uz-Cyrl': uzCyrl, ru, en };

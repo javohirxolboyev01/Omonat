@@ -5,10 +5,10 @@
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
       "@/*": ["src/*"],
-      "@topdim/constants": ["../../packages/constants/src/index.ts"],
-      "@topdim/validation": ["../../packages/validation/src/index.ts"],
-      "@topdim/shared-types": ["../../packages/shared-types/src/index.ts"],
-      "@topdim/api-client": ["../../packages/api-client/src/index.ts"]
+      "@omonat/constants": ["../../packages/constants/src/index.ts"],
+      "@omonat/validation": ["../../packages/validation/src/index.ts"],
+      "@omonat/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@omonat/api-client": ["../../packages/api-client/src/index.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

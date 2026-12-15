@@ -31,7 +31,7 @@ describe('validateEnv', () => {
 
   it('normalizes the payment card number and requires a holder', () => {
     expect(() => validateEnv({ ...base, PAYMENT_CARD_NUMBER: '8600 1234 5678 9012' })).toThrow(/PAYMENT_CARD_HOLDER/);
-    const env = validateEnv({ ...base, PAYMENT_CARD_NUMBER: '8600 1234 5678 9012', PAYMENT_CARD_HOLDER: 'TOPDIM' });
+    const env = validateEnv({ ...base, PAYMENT_CARD_NUMBER: '8600 1234 5678 9012', PAYMENT_CARD_HOLDER: 'Omonat' });
     expect(env.PAYMENT_CARD_NUMBER).toBe('8600123456789012');
     expect(() => validateEnv({ ...base, PAYMENT_CARD_NUMBER: '1234', PAYMENT_CARD_HOLDER: 'X' })).toThrow(/16 digits/);
   });

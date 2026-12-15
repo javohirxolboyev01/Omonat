@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { ErrorCode, UserStatus, type UserRole } from '@topdim/constants';
+import { ErrorCode, UserStatus, type UserRole } from '@omonat/constants';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AccessTokenPayload, AuthenticatedUser } from '../../common/types/request-context';
 import { CacheService } from '../../infrastructure/cache/cache.service';

@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { ErrorCode, ListingStatus, ModerationAction, NotificationType } from '@topdim/constants';
-import type { ModerationDecisionInput } from '@topdim/validation';
+import { ErrorCode, ListingStatus, ModerationAction, NotificationType } from '@omonat/constants';
+import type { ModerationDecisionInput } from '@omonat/validation';
 import type { Listing } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import { PrismaService } from '../../database/prisma/prisma.service';

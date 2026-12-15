@@ -1,4 +1,4 @@
-import base from '@topdim/eslint-config';
+import base from '@omonat/eslint-config';
 
 export default [
   ...base,

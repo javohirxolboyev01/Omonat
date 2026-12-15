@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ROLE_RANK, type UserRole } from '@topdim/constants';
+import { ROLE_RANK, type UserRole } from '@omonat/constants';
 import { MIN_ROLE_KEY } from '../decorators/auth.decorators';
 import { AppException } from '../exceptions/app.exception';
 import type { AuthenticatedUser } from '../types/request-context';

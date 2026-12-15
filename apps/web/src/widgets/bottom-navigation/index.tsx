@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router';
-import { BUSINESS_RULES, type Language } from '@topdim/constants';
+import { BUSINESS_RULES, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '@/shared/lib/format';
 import { cn } from '@/shared/lib/cn';
 import { haptic } from '@/shared/lib/telegram';
-import { HeartIcon, HomeIcon, PlusIcon, SearchIcon, Sheet, UserIcon } from '@/shared/ui';
+import { ChevronRightIcon, HeartIcon, HomeIcon, PlusIcon, SearchIcon, Sheet, UserIcon } from '@/shared/ui';
 
 const items = [
   { to: '/', icon: HomeIcon, key: 'home' },
@@ -22,21 +22,37 @@ export function BottomNavigation() {
     <>
       <nav
         aria-label={t('common:mainNavigation')}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-separator/60 bg-bg/95 backdrop-blur pb-safe"
+        data-hide-on-keyboard
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-separator bg-white/95 backdrop-blur-md pb-safe transition-transform duration-200"
       >
-        <ul className="mx-auto grid h-16 max-w-2xl grid-cols-5">
+        <ul className="mx-auto grid h-16 max-w-2xl grid-cols-5 px-1">
           {items.map((item, i) =>
             item ? (
               <li key={item.key}>
                 <NavLink
                   to={item.to}
                   end={item.to === '/'}
+                  onClick={() => haptic.selection()}
                   className={({ isActive }) =>
-                    cn('flex h-full flex-col items-center justify-center gap-0.5 text-[11px]', isActive ? 'text-brand' : 'text-hint')
+                    cn(
+                      'pressable flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold',
+                      isActive ? 'text-brand-strong' : 'text-hint',
+                    )
                   }
                 >
-                  <item.icon size={24} />
-                  <span>{t(`common:nav.${item.key}`)}</span>
+                  {({ isActive }) => (
+                    <>
+                      <span
+                        className={cn(
+                          'flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200',
+                          isActive && 'bg-brand-soft',
+                        )}
+                      >
+                        <item.icon size={23} strokeWidth={isActive ? 2.2 : 1.8} />
+                      </span>
+                      <span>{t(`common:nav.${item.key}`)}</span>
+                    </>
+                  )}
                 </NavLink>
               </li>
             ) : (
@@ -44,13 +60,13 @@ export function BottomNavigation() {
                 <button
                   type="button"
                   onClick={() => {
-                    haptic.impact('light');
+                    haptic.impact('medium');
                     setAddOpen(true);
                   }}
                   aria-label={t('common:nav.add')}
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white shadow-md transition active:scale-95"
+                  className="pressable -mt-5 flex h-14 w-14 items-center justify-center rounded-[20px] bg-gradient-to-br from-[#12a06f] to-[#0a6b49] text-white shadow-[0_10px_24px_-10px_rgba(10,107,73,0.9)] ring-4 ring-white outline outline-1 outline-gold/50"
                 >
-                  <PlusIcon size={26} />
+                  <PlusIcon size={28} strokeWidth={2.4} />
                 </button>
               </li>
             ),
@@ -87,26 +103,33 @@ export function LostFoundChoice({ kind, onClick, compact }: { kind: 'lost' | 'fo
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => {
+        haptic.impact('medium');
+        onClick();
+      }}
       className={cn(
-        'flex w-full items-center gap-3 rounded-2xl p-4 text-left transition active:scale-[0.99]',
-        lost ? 'bg-lost-soft' : 'bg-found-soft',
+        'pressable group relative flex w-full items-center gap-3.5 overflow-hidden rounded-3xl border p-4 text-left',
+        lost ? 'border-lost/15 bg-lost-soft' : 'border-found/15 bg-found-soft',
       )}
     >
+      <span aria-hidden className="bg-girih pointer-events-none absolute -right-4 -bottom-4 h-24 w-24 opacity-25" />
       <span
         className={cn(
-          'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white',
-          lost ? 'bg-[var(--lost)]' : 'bg-[var(--found)]',
+          'relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_6px_14px_-6px_currentColor]',
+          lost ? 'bg-[var(--lost)] text-[var(--lost)]' : 'bg-[var(--found)] text-[var(--found)]',
         )}
       >
-        {lost ? <SearchIcon /> : <HeartIcon />}
+        <span className="text-white">{lost ? <SearchIcon /> : <HeartIcon />}</span>
       </span>
-      <span className="min-w-0">
-        <span className="block font-semibold">{t(lost ? 'common:iLost' : 'common:iFound')}</span>
+      <span className="relative min-w-0 flex-1">
+        <span className="block text-[16px] font-bold">{t(lost ? 'common:iLost' : 'common:iFound')}</span>
         {!compact ? (
-          <span className="block text-xs text-hint">{t(lost ? 'common:iLostHint' : 'common:iFoundHint', { fee })}</span>
+          <span className="mt-0.5 block text-[13px] leading-snug text-hint">
+            {t(lost ? 'common:iLostHint' : 'common:iFoundHint', { fee })}
+          </span>
         ) : null}
       </span>
+      <ChevronRightIcon size={20} className={cn('relative shrink-0', lost ? 'text-lost' : 'text-found')} />
     </button>
   );
 }

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { ErrorCode, NotificationType, ROLE_RANK, UserRole, UserStatus } from '@topdim/constants';
-import type { AdminUser, Paginated } from '@topdim/shared-types';
-import type { AdminUpdateUserInput, AdminUsersQuery } from '@topdim/validation';
+import { ErrorCode, NotificationType, ROLE_RANK, UserRole, UserStatus } from '@omonat/constants';
+import type { AdminUser, Paginated } from '@omonat/shared-types';
+import type { AdminUpdateUserInput, AdminUsersQuery } from '@omonat/validation';
 import type { Prisma, User } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';

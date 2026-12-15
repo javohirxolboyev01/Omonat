@@ -1,5 +1,5 @@
 import { HttpStatus, Injectable, PipeTransform } from '@nestjs/common';
-import { ErrorCode } from '@topdim/constants';
+import { ErrorCode } from '@omonat/constants';
 import type { ZodError, ZodType } from 'zod';
 import { AppException } from '../exceptions/app.exception';
 

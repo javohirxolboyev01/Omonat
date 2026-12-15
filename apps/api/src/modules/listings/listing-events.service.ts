@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ListingStatus, NotificationType } from '@topdim/constants';
+import { ListingStatus, NotificationType } from '@omonat/constants';
 import type { Listing } from '@prisma/client';
 import { BackgroundTasks } from '../../infrastructure/background/background-tasks.service';
 import { NotificationsService } from '../notifications/notifications.service';

@@ -1,6 +1,6 @@
 import { Controller, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { createClaimSchema, decideClaimSchema, type CreateClaimInput, type DecideClaimInput } from '@topdim/validation';
+import { createClaimSchema, decideClaimSchema, type CreateClaimInput, type DecideClaimInput } from '@omonat/validation';
 import { CurrentUser } from '../../common/decorators/auth.decorators';
 import { ZodBody } from '../../common/decorators/zod.decorators';
 import { UuidPipe } from '../../common/pipes/parse-uuid.pipe';

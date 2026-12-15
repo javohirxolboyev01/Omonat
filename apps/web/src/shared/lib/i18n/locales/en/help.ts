@@ -1,6 +1,6 @@
 export default {
   title: 'Help',
-  subtitle: 'How TOPDIM works',
+  subtitle: 'How Omonat works',
   summaryLost: 'Lost-item listing',
   summaryFound: 'Found-item listing',
   summaryReward: 'Commission on rewards',
@@ -20,7 +20,7 @@ export default {
     },
     reward: {
       q: 'How do rewards work?',
-      a: 'Rewards are optional. The owner and the finder agree on it and settle it directly. TOPDIM never handles reward money and takes {{commission}}% commission.',
+      a: 'Rewards are optional. The owner and the finder agree on it and settle it directly. Omonat never handles reward money and takes {{commission}}% commission.',
     },
     verify: {
       q: 'How is ownership verified?',
@@ -28,7 +28,7 @@ export default {
     },
     contact: {
       q: 'Will my phone number be visible?',
-      a: 'No. Conversations happen inside TOPDIM. You decide in each conversation whether to share your number.',
+      a: 'No. Conversations happen inside Omonat. You decide in each conversation whether to share your number.',
     },
     matches: {
       q: 'What are matches?',
@@ -40,7 +40,7 @@ export default {
     },
     privacy: {
       q: 'What data do you store?',
-      a: 'Only what TOPDIM needs: your Telegram profile, your listings and messages, and your phone number if you choose to share it.',
+      a: 'Only what Omonat needs: your Telegram profile, your listings and messages, and your phone number if you choose to share it.',
     },
   },
   safetyTitle: 'Safety tips',
@@ -54,7 +54,7 @@ export default {
   },
   valuesTitle: 'Our values',
   valuesText:
-    'TOPDIM is built on honesty, trustworthiness and respect for other people’s property. It is open to everyone. Policies about found property are being prepared for review by qualified scholars.',
+    'Omonat (Uzbek for “something entrusted that must be returned to its owner”) is built on honesty, trustworthiness and respect for other people’s property. It is open to everyone. Policies about found property are being prepared for review by qualified scholars.',
   policies: 'Rules and policies',
   noPolicies: 'No published documents yet.',
   version: 'Version {{version}}',

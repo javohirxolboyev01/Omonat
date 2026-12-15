@@ -41,7 +41,7 @@ async function main() {
   if (gz.length > MAX_BYTES) throw new Error(`Backup is ${(gz.length / 1048576).toFixed(1)} MB, over the 50 MB Telegram limit`);
 
   const stamp = new Date().toISOString().replace(/[:T]/g, '-').slice(0, 16);
-  const filename = `topdim-backup-${stamp}.sql.gz`;
+  const filename = `omonat-backup-${stamp}.sql.gz`;
   const form = new FormData();
   form.set('chat_id', TELEGRAM_STORAGE_CHAT_ID);
   form.set('caption', `DB backup ${stamp} (${(gz.length / 1024).toFixed(0)} KB)`);

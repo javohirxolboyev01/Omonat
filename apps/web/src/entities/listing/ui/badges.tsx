@@ -1,4 +1,4 @@
-import { type ListingStatus, ListingType } from '@topdim/constants';
+import { type ListingStatus, ListingType } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { Badge, GiftIcon } from '@/shared/ui';
 

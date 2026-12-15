@@ -1,3 +1,3 @@
-import react from '@topdim/eslint-config/react';
+import react from '@omonat/eslint-config/react';
 
 export default [...react, { ignores: ['dist/**'] }];

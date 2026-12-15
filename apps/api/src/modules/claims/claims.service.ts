@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
-import { ClaimStatus, ConversationStatus, ErrorCode, ListingStatus, ListingType, NotificationType } from '@topdim/constants';
-import type { OwnershipClaim } from '@topdim/shared-types';
-import type { CreateClaimInput, DecideClaimInput } from '@topdim/validation';
+import { ClaimStatus, ConversationStatus, ErrorCode, ListingStatus, ListingType, NotificationType } from '@omonat/constants';
+import type { OwnershipClaim } from '@omonat/shared-types';
+import type { CreateClaimInput, DecideClaimInput } from '@omonat/validation';
 import type { OwnershipClaim as DbClaim, Prisma, User } from '@prisma/client';
 import { AppException } from '../../common/exceptions/app.exception';
 import type { AuthenticatedUser } from '../../common/types/request-context';
@@ -17,7 +17,7 @@ const CLAIMABLE: string[] = [ListingStatus.ACTIVE, ListingStatus.MATCHED];
 /**
  * Ownership verification for FOUND items: the claimant answers the category's verification
  * questions; the finder compares them with the hidden details only they know, then approves
- * (which opens a conversation) or rejects. TOPDIM never asks for PINs, passwords or codes.
+ * (which opens a conversation) or rejects. Omonat never asks for PINs, passwords or codes.
  */
 @Injectable()
 export class ClaimsService {

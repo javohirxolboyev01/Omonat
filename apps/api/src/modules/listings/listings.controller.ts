@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import {
   archiveListingSchema,
   createListingSchema,
@@ -9,7 +9,7 @@ import {
   type CreateListingData,
   type MyListingsQuery,
   type UpdateListingInput,
-} from '@topdim/validation';
+} from '@omonat/validation';
 import { CurrentUser, OptionalUser, Public } from '../../common/decorators/auth.decorators';
 import { Lang } from '../../common/decorators/lang.decorator';
 import { ZodBody, ZodQuery } from '../../common/decorators/zod.decorators';

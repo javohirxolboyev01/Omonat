@@ -1,4 +1,4 @@
-import { ListingType, publicationFeeUzs } from '@topdim/constants';
+import { ListingType, publicationFeeUzs } from '@omonat/constants';
 
 /** Found listings are always free. No payment step exists in this flow. */
 export const FOUND_LISTING_FLOW = {

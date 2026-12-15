@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { PaymentProvider, PaymentStatus } from '@topdim/constants';
-import type { PaymentSummary } from '@topdim/shared-types';
-import type { SubmitPaymentProofInput } from '@topdim/validation';
+import { PaymentProvider, PaymentStatus } from '@omonat/constants';
+import type { PaymentSummary } from '@omonat/shared-types';
+import type { SubmitPaymentProofInput } from '@omonat/validation';
 import { api, qk } from '@/shared/api';
 import { isTerminalPayment, usePaymentStatus } from '@/entities/payment';
 

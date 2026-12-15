@@ -1,6 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import { LANGUAGES, type Language } from '@topdim/constants';
+import { LANGUAGES, type Language } from '@omonat/constants';
 import type { Resources } from './types';
 
 export const NAMESPACES = [

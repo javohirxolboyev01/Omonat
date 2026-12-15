@@ -1,4 +1,4 @@
-import type { TelegramLocationData, TelegramThemeParams, TelegramWebApp } from './types';
+import type { TelegramLocationData, TelegramWebApp } from './types';
 
 /**
  * Typed, null-safe wrapper over Telegram.WebApp.
@@ -32,32 +32,21 @@ export function supports(version: string): boolean {
   return Boolean(app && isInTelegram() && app.isVersionAtLeast(version));
 }
 
-const THEME_VARS: Array<[keyof TelegramThemeParams, string]> = [
-  ['bg_color', '--tg-bg'],
-  ['secondary_bg_color', '--tg-secondary-bg'],
-  ['section_bg_color', '--tg-section-bg'],
-  ['text_color', '--tg-text'],
-  ['hint_color', '--tg-hint'],
-  ['link_color', '--tg-link'],
-  ['button_color', '--tg-button'],
-  ['button_text_color', '--tg-button-text'],
-  ['accent_text_color', '--tg-accent'],
-  ['destructive_text_color', '--tg-destructive'],
-  ['section_separator_color', '--tg-separator'],
-  ['subtitle_text_color', '--tg-subtitle'],
-];
+/** The app has one, always-light palette (see styles/index.css); Telegram's own colors are matched to it. */
+export const APP_BACKGROUND = '#ffffff';
 
-/** Copy Telegram theme params into CSS custom properties (consumed by the Tailwind theme). */
+/** Pin the light theme and paint Telegram's header, background and bottom bar white to match the app. */
 export function applyTheme(root: HTMLElement = document.documentElement): void {
+  root.dataset.theme = 'light';
+  root.style.colorScheme = 'light';
   const app = getWebApp();
-  const scheme = app && isInTelegram() ? app.colorScheme : matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.dataset.theme = scheme;
-  root.style.colorScheme = scheme;
   if (!app || !isInTelegram()) return;
-  for (const [param, cssVar] of THEME_VARS) {
-    const value = app.themeParams[param];
-    if (value) root.style.setProperty(cssVar, value);
-    else root.style.removeProperty(cssVar);
+  try {
+    app.setHeaderColor?.(APP_BACKGROUND);
+    app.setBackgroundColor?.(APP_BACKGROUND);
+    app.setBottomBarColor?.(APP_BACKGROUND);
+  } catch {
+    // Older clients reject custom colors; the defaults are fine.
   }
 }
 
@@ -75,18 +64,54 @@ function applyInsets(root: HTMLElement = document.documentElement): void {
   root.style.setProperty('--app-viewport-height', `${app.viewportStableHeight || window.innerHeight}px`);
 }
 
+function isTextField(el: EventTarget | null): el is HTMLElement {
+  if (!(el instanceof HTMLElement)) return false;
+  if (el instanceof HTMLTextAreaElement || el.isContentEditable) return true;
+  return el instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'range', 'file', 'color'].includes(el.type);
+}
+
+/**
+ * Keep the page still and the field in view:
+ * - block pinch and double-tap zoom (iOS ignores user-scalable=no, so cancel its gesture events);
+ * - flag <html data-keyboard> while a text field is focused, so fixed bars can step aside;
+ * - once the keyboard has opened, scroll the focused field to the middle of what is left of the screen.
+ */
+export function initViewportGuards(root: HTMLElement = document.documentElement): void {
+  const block = (e: Event) => e.preventDefault();
+  for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(type, block, { passive: false });
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false },
+  );
+
+  document.addEventListener('focusin', (e) => {
+    if (!isTextField(e.target)) return;
+    const field = e.target;
+    root.dataset.keyboard = 'open';
+    window.setTimeout(() => field.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300);
+  });
+  document.addEventListener('focusout', () => {
+    // Moving focus between fields fires focusout then focusin; only clear when nothing editable is focused.
+    window.setTimeout(() => {
+      if (!isTextField(document.activeElement)) delete root.dataset.keyboard;
+    }, 50);
+  });
+}
+
 /** Call once on boot. */
 export function initTelegram(): void {
   const app = getWebApp();
   applyTheme();
+  initViewportGuards();
   if (!app || !isInTelegram()) return;
   app.ready();
   app.expand();
   app.disableVerticalSwipes?.();
   applyInsets();
-  const refreshTheme = () => applyTheme();
   const refreshInsets = () => applyInsets();
-  app.onEvent('themeChanged', refreshTheme);
   app.onEvent('viewportChanged', refreshInsets);
   app.onEvent('safeAreaChanged', refreshInsets);
   app.onEvent('contentSafeAreaChanged', refreshInsets);

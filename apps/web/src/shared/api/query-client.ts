@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
-import { ApiError } from '@topdim/api-client';
+import { ApiError } from '@omonat/api-client';
 
 export function createQueryClient(): QueryClient {
   return new QueryClient({

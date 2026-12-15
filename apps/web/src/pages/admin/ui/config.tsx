@@ -8,8 +8,8 @@ import {
   type Language,
   type LocalizedText,
   type MatchingWeights,
-} from '@topdim/constants';
-import type { AdminCategory, AdminPolicy, AdminSetting, Region, VerificationField } from '@topdim/shared-types';
+} from '@omonat/constants';
+import type { AdminCategory, AdminPolicy, AdminSetting, Region, VerificationField } from '@omonat/shared-types';
 import {
   policyApprovalSchema,
   settingValueSchemas,
@@ -18,7 +18,7 @@ import {
   upsertRegionSchema,
   type UpsertCategoryInput,
   type UpsertRegionInput,
-} from '@topdim/validation';
+} from '@omonat/validation';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage, qk } from '@/shared/api';
 import { formatDate } from '@/shared/lib/format';

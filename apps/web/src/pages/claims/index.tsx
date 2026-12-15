@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ClaimStatus, type Language } from '@topdim/constants';
+import { ClaimStatus, type Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { ClaimStatusBadge, useMyClaims } from '@/features/verify-ownership';
 import { api, errorMessage, qk } from '@/shared/api';

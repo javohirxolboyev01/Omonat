@@ -1,6 +1,6 @@
-import type { ListingType } from '@topdim/constants';
-import type { MediaItem } from '@topdim/shared-types';
-import type { CreateListingInput } from '@topdim/validation';
+import type { ListingType } from '@omonat/constants';
+import type { MediaItem } from '@omonat/shared-types';
+import type { CreateListingInput } from '@omonat/validation';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 

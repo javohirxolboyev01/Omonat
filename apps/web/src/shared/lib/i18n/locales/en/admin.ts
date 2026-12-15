@@ -1,5 +1,5 @@
 export default {
-  title: 'TOPDIM Admin',
+  title: 'Omonat Admin',
   nav: {
     dashboard: 'Dashboard',
     moderation: 'Moderation',

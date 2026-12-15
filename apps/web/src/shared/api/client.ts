@@ -1,5 +1,5 @@
-import { ApiClient } from '@topdim/api-client';
-import { isLanguage, type Language } from '@topdim/constants';
+import { ApiClient } from '@omonat/api-client';
+import { isLanguage, type Language } from '@omonat/constants';
 import i18n from 'i18next';
 import { ENV } from '../lib/env';
 import { createTokenStore } from './token-store';

@@ -1,4 +1,4 @@
-import type { PaymentStatus } from '@topdim/constants';
+import type { PaymentStatus } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { Badge } from '@/shared/ui';
 

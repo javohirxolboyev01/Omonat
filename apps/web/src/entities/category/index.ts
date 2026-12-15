@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Category } from '@topdim/shared-types';
+import type { Category } from '@omonat/shared-types';
 import { useTranslation } from 'react-i18next';
 import { api, qk } from '@/shared/api';
 
@@ -9,7 +9,9 @@ export function useCategories() {
   return useQuery({
     queryKey: [...qk.categories, i18n.language],
     queryFn: () => api.categories.list(),
-    staleTime: 30 * 60_000,
+    // Short enough that a renamed or hidden category shows up soon; the API caches this list anyway.
+    staleTime: 5 * 60_000,
+    refetchOnWindowFocus: true,
   });
 }
 

@@ -1,4 +1,4 @@
-import { BUSINESS_RULES } from '@topdim/constants';
+import { BUSINESS_RULES } from '@omonat/constants';
 import type { BotContext, BotDeps } from '../context';
 import { formatUzs } from '../i18n';
 import { supportOnlyKeyboard } from '../keyboards';

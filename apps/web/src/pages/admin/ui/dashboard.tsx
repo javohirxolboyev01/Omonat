@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import type { Language } from '@topdim/constants';
+import type { Language } from '@omonat/constants';
 import { useTranslation } from 'react-i18next';
 import { api, errorMessage, qk } from '@/shared/api';
 import { formatMoney } from '@/shared/lib/format';
